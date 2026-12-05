@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pontes Design System</title>
+<script>
+  // Aplica o tema antes de pintar a página (evita piscar)
+  (function () {
+    var t = localStorage.getItem("pontes-theme") ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<link rel="stylesheet" href="tokens/tokens.css">
+<style>
+  :root { --display-weight: 600; --display-tracking: -0.035em; --page-x: 32px; }
+  @media (max-width: 767px) { :root { --page-x: 16px; } }
+
+  /* =========================================================
+     BASE
+     ========================================================= */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    background: var(--canvas); color: var(--text);
+    font-family: var(--font-ui); font-size: 15px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    transition: background var(--slow) var(--ease), color var(--slow) var(--ease);
+  }
+  a { color: inherit; text-decoration: none; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  svg.lucide { width: 16px; height: 16px; stroke-width: 1.5; flex-shrink: 0; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 var(--page-x); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Tipografia */
+  .display { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(40px, 6vw, 56px); line-height: 1.05; letter-spacing: var(--display-tracking); }
+  .h1 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(28px, 4vw, 36px); line-height: 1.15; letter-spacing: -0.03em; }
+  .h2 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 28px; line-height: 1.2; letter-spacing: -0.025em; }
+  .h3 { font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; }
+  .h4 { font-size: 16px; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; }
+  .body-lg { font-size: 17px; line-height: 1.6; }
+  .body { font-size: 15px; }
+  .body-sm { font-size: 14px; line-height: 1.5; }
+  .label { font-size: 14px; font-weight: 500; line-height: 1.4; }
+  .caption { font-size: 13px; line-height: 1.45; }
+  .overline { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.4; }
+  .numeric-xl { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 32px; line-height: 1.1; letter-spacing: -0.03em; font-feature-settings: "tnum" 1; }
+  .mono { font-family: var(--font-mono); font-size: 13px; }
+  .tnum { font-feature-settings: "tnum" 1; }
+  .t-mute { color: var(--text-mute); }
+  .t-sec { color: var(--text-secondary); }
+  .t-accent { color: var(--accent); }
+
+  kbd {
+    font-family: var(--font-mono); font-size: 11px; line-height: 1;
+    padding: 3px 5px; border-radius: var(--r-xs);
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-mute);
+  }
+
+  /* =========================================================
+     TOPO
+     ========================================================= */
+  .topbar {
+    position: sticky; top: 0; z-index: 20; height: 64px;
+    /* Header acompanha o tema: surface do claro no claro, surface do escuro no escuro */
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    backdrop-filter: saturate(1.4) blur(12px);
+    color: var(--text);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .topbar .container { height: 100%; display: flex; align-items: center; gap: 32px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.02em; font-size: 16px; }
+  .mark {
+    width: 28px; height: 28px; border-radius: var(--r-sm);
+    background: var(--primary); color: var(--on-primary);
+    display: grid; place-items: center; font-family: var(--font-display); font-weight: 600; font-size: 15px;
+    position: relative;
+  }
+  .mark::after { content: ""; position: absolute; right: 5px; bottom: 5px; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+  .nav-links { display: flex; gap: 4px; list-style: none; flex: 1; }
+  .nav-links a { display: block; padding: 6px 10px; border-radius: var(--r-sm); font-size: 14px; color: var(--text-mute); transition: color var(--fast) var(--ease), background var(--fast) var(--ease); }
+  .nav-links a:hover { color: var(--text); background: var(--surface); }
+  .nav-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  @media (max-width: 1023px) { .nav-links { display: none; } }
+
+  /* =========================================================
+     BOTÕES
+     ========================================================= */
+  .btn {
+    --h: 40px; --px: 16px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: var(--h); padding: 0 var(--px); border-radius: var(--r-sm);
+    font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap;
+    border: 1px solid transparent; background: none; position: relative;
+    transition: background var(--fast) var(--ease), color var(--fast) var(--ease), border-color var(--fast) var(--ease), transform var(--fast) var(--ease);
+  }
+  .btn:active:not(:disabled) { transform: scale(0.98); }
+  .btn-primary:active:not(:disabled) { background: var(--primary-active); }
+  .btn-secondary:active:not(:disabled) { background: var(--surface-deep); }
+  .btn-ghost:active:not(:disabled) { background: var(--surface-press); color: var(--text); }
+  .btn-danger:active:not(:disabled) { filter: brightness(1.16); }
+  .btn-sm { --h: 32px; --px: 12px; font-size: 13px; }
+  .btn-lg { --h: 48px; --px: 20px; font-size: 15px; }
+  .btn-lg svg.lucide { width: 20px; height: 20px; }
+  .btn-primary { background: var(--primary); color: var(--on-primary); }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-secondary { background: var(--surface-raised); color: var(--text); border-color: var(--border); box-shadow: var(--shadow-raised); }
+  .btn-secondary:hover { background: var(--surface); }
+  .btn-ghost { color: var(--text-secondary); }
+  .btn-ghost:hover { background: var(--surface-deep); color: var(--text); }
+  .btn-danger { background: var(--danger); color: #fff; }
+  [data-theme="dark"] .btn-danger { color: #0C0C0B; }
+  .btn-danger:hover { filter: brightness(1.08); }
+  .btn:disabled { background: var(--surface-deep); color: var(--text-disabled); border-color: transparent; box-shadow: none; cursor: not-allowed; }
+  .btn-icon { width: var(--h); padding: 0; }
+  .btn kbd { margin-left: 4px; background: transparent; }
+  .btn-primary kbd { border-color: color-mix(in srgb, var(--on-primary) 25%, transparent); color: color-mix(in srgb, var(--on-primary) 70%, transparent); }
+  .spinner { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid currentColor; border-right-color: transparent; animation: spin 0.7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* =========================================================
+     SEÇÕES
+     ========================================================= */
+  section.block { padding: 96px 0; border-top: 1px solid var(--border-soft); }
+  .sec-head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; margin-bottom: 48px; align-items: end; }
+  .sec-head .overline { color: var(--accent); margin-bottom: 12px; display: block; }
+  .sec-head p { color: var(--text-secondary); max-width: 52ch; }
+  @media (max-width: 1023px) { .sec-head { grid-template-columns: 1fr; } }
+  .sub { color: var(--text-mute); display: block; margin: 48px 0 16px; }
+  .sub:first-child { margin-top: 0; }
+  .panel { background: var(--surface-raised); border: 1px solid var(--border-soft); border-radius: var(--r-md); box-shadow: var(--shadow-raised); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+  /* Hero / Sobre */
+  .hero { padding: 56px 0 96px; position: relative; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; align-items: center; }
+  @media (max-width: 1023px) { .hero-grid { grid-template-columns: 1fr; } }
+  .pill { display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px 0 6px; border-radius: var(--r-full); border: 1px solid var(--border); background: var(--surface-raised); font-size: 13px; color: var(--text-secondary); margin-bottom: 24px; }
+  .pill .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--accent-soft); display: grid; place-items: center; }
+  .pill .dot::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .hero h1 { margin-bottom: 24px; max-width: 14ch; }
+  .hero h1 .soft { color: var(--text-mute); }
+  .hero p.body-lg { color: var(--text-secondary); max-width: 50ch; margin-bottom: 32px; }
+  .projects { display: grid; gap: 12px; }
+  .project {
+    display: flex; align-items: center; gap: 16px; padding: 16px;
+    transition: border-color var(--fast) var(--ease), transform var(--base) var(--ease-enter);
+  }
+  .project:hover { border-color: var(--border); background: var(--surface); transform: translateY(-2px); }
+  .project .ico { width: 40px; height: 40px; border-radius: var(--r-sm); background: var(--surface); border: 1px solid var(--border-soft); display: grid; place-items: center; }
+  .project .ico svg.lucide { width: 20px; height: 20px; }
+  .project .meta { flex: 1; }
+  .project .arrow { color: var(--text-mute); }
+  .project.next { border-style: dashed; box-shadow: none; background: transparent; }
+
+  /* Princípios */
+  .principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 1023px) { .principles { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 599px) { .principles { grid-template-columns: 1fr; } }
+  .principle { padding: 24px; }
+  .principle .num { font-family: var(--font-mono); font-size: 12px; color: var(--text-mute); margin-bottom: 32px; display: block; }
+  .principle .h4 { margin-bottom: 8px; }
+  .principle p { color: var(--text-secondary); font-size: 14px; }
+
+  /* Cores */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+  .swatch { overflow: hidden; text-align: left; padding: 0; border-radius: var(--r-md); }
+  .swatch .chip { height: 88px; border-bottom: 1px solid var(--border-soft); display: flex; align-items: flex-end; padding: 10px; }
+  .swatch .chip span { font-family: var(--font-mono); font-size: 11px; padding: 2px 6px; border-radius: var(--r-xs); background: var(--surface-raised); color: var(--text); opacity: 0; transition: opacity var(--fast); }
+  .swatch.copied .chip span { opacity: 1; }
+  .swatch .info { padding: 12px; }
+  .swatch .name { font-size: 13px; font-weight: 500; font-family: var(--font-mono); }
+  .swatch .vals { display: flex; gap: 10px; margin-top: 4px; font-family: var(--font-mono); font-size: 11px; color: var(--text-mute); }
+  .swatch .vals b { font-weight: 400; display: inline-flex; align-items: center; gap: 4px; }
+  .swatch .vals b.on { color: var(--text); }
+  .swatch .vals i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; border: 1px solid var(--border); }
+
+  .theme-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  @media (max-width: 767px) { .theme-compare { grid-template-columns: 1fr; } }
+  .mini { padding: 24px; border-radius: var(--r-md); border: 1px solid var(--border-soft); }
+  .mini .mini-card { margin-top: 16px; padding: 16px; border-radius: var(--r-md); }
+  .mini .row { margin-top: 16px; }
+
+  /* Tipografia */
+  .fonts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 767px) { .fonts { grid-template-columns: 1fr; } }
+  .font-card { padding: 32px; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+  .font-card .aa { font-size: 112px; line-height: 0.9; letter-spacing: -0.05em; font-weight: 600; }
+  .font-card.mono-card .aa { font-family: var(--font-mono); font-weight: 500; letter-spacing: -0.04em; }
+  .font-card .foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+  .font-card .weights { display: flex; gap: 14px; font-size: 18px; }
+  .type-scale { margin-top: 32px; }
+  .type-row { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--border-soft); }
+  .type-row .spec { font-family: var(--font-mono); font-size: 12px; color: var(--text-mute); line-height: 1.6; }
+  .type-row .spec b { display: block; color: var(--text); font-weight: 500; }
+  @media (max-width: 767px) { .type-row { grid-template-columns: 1fr; gap: 6px; } }
+
+  /* Ícones */
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+  .icon-cell { height: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border-radius: var(--r-md); border: 1px solid var(--border-soft); background: var(--surface-raised); color: var(--text-secondary); transition: all var(--fast) var(--ease); }
+  .icon-cell:hover { color: var(--text); border-color: var(--border); }
+  .icon-cell svg.lucide { width: 20px; height: 20px; }
+  .icon-cell span { font-family: var(--font-mono); font-size: 11px; color: var(--text-mute); }
+  .icon-sizes { display: flex; gap: 32px; align-items: flex-end; padding: 24px; flex-wrap: wrap; }
+  .icon-sizes div { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .icon-sizes span { font-family: var(--font-mono); font-size: 11px; color: var(--text-mute); }
+
+  /* Matriz de botões */
+  .btn-matrix { display: grid; grid-template-columns: 110px repeat(3, auto) 1fr; gap: 16px 24px; align-items: center; padding: 24px; overflow-x: auto; }
+  .btn-matrix .lbl { font-family: var(--font-mono); font-size: 12px; color: var(--text-mute); }
+
+  /* Formulários */
+  .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 32px; padding: 32px; }
+  @media (max-width: 767px) { .form-grid { grid-template-columns: 1fr; padding: 20px; } }
+  .field label.label { display: block; margin-bottom: 6px; }
+  .field .help { margin-top: 6px; font-size: 13px; color: var(--text-mute); display: flex; gap: 6px; align-items: center; }
+  .field.error .help { color: var(--danger); }
+  .input {
+    display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px;
+    background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-sm);
+    transition: border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+  }
+  .input:focus-within { border-color: var(--text); background: var(--surface-raised); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .field.error .input { border-color: var(--danger); }
+  .field.error .input:focus-within { box-shadow: 0 0 0 3px var(--danger-soft); }
+  .input svg.lucide { color: var(--text-mute); }
+  .input input, .input select { flex: 1; min-width: 0; height: 100%; border: none; background: none; outline: none; font-size: 14px; }
+  .input select { appearance: none; cursor: pointer; }
+  .input input::placeholder { color: var(--text-disabled); }
+  .input .prefix { font-size: 14px; color: var(--text-mute); }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; padding: 24px 32px; border-top: 1px solid var(--border-soft); }
+  .switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; }
+  .switch input { display: none; }
+  .switch .track { width: 36px; height: 20px; border-radius: var(--r-full); background: var(--surface-deep); border: 1px solid var(--border); position: relative; transition: background var(--fast) var(--ease); }
+  .switch .track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface-raised); box-shadow: 0 1px 2px rgba(0,0,0,0.2); transition: transform var(--base) var(--ease); }
+  .switch input:checked + .track { background: var(--primary); border-color: var(--primary); }
+  .switch input:checked + .track::after { transform: translateX(16px); background: var(--on-primary); }
+  .check { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; }
+  .check input { display: none; }
+  .check .box { width: 18px; height: 18px; border-radius: var(--r-xs); border: 1px solid var(--border); background: var(--surface-raised); display: grid; place-items: center; transition: all var(--fast) var(--ease); }
+  .check .box svg.lucide { width: 12px; height: 12px; stroke-width: 2.5; opacity: 0; color: var(--on-primary); }
+  .check input:checked + .box { background: var(--primary); border-color: var(--primary); }
+  .check input:checked + .box svg.lucide { opacity: 1; }
+  .segmented { display: inline-flex; padding: 3px; gap: 2px; background: var(--surface-deep); border-radius: var(--r-sm); }
+  .segmented button { height: 30px; padding: 0 12px; border: none; background: none; border-radius: 6px; font-size: 13px; font-weight: 500; color: var(--text-mute); display: inline-flex; align-items: center; gap: 6px; transition: all var(--fast) var(--ease); }
+  .segmented button.on { background: var(--surface-raised); color: var(--text); box-shadow: var(--shadow-raised), 0 0 0 1px var(--border-soft); }
+
+  /* Status */
+  .badge { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px 0 7px; border-radius: var(--r-full); font-size: 13px; font-weight: 500; white-space: nowrap; }
+  .badge svg.lucide { width: 13px; height: 13px; stroke-width: 2; }
+  .b-neutral { background: var(--surface-deep); color: var(--text-secondary); }
+  .b-info { background: var(--info-tint); color: var(--info); }
+  .b-warning { background: var(--warning-tint); color: var(--warning); }
+  .b-success { background: var(--success-tint); color: var(--success); }
+  .b-danger { background: var(--danger-tint); color: var(--danger); }
+  .b-p1 { background: var(--process-1-bg); color: var(--process-1-fg); }
+  .b-p2 { background: var(--process-2-bg); color: var(--process-2-fg); }
+  .b-p3 { background: var(--process-3-bg); color: var(--process-3-fg); }
+  .b-p4 { background: var(--process-4-bg); color: var(--process-4-fg); }
+  .b-violet { background: var(--violet-tint); color: var(--violet); }
+  .b-accent { background: var(--accent-soft); color: var(--accent); }
+
+  .alerts { display: grid; gap: 12px; max-width: 640px; }
+  .alert { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--r-sm); font-size: 14px; border: 1px solid var(--status-border); }
+  .alert svg.lucide { width: 20px; height: 20px; }
+  .alert b { font-weight: 600; display: block; }
+  .a-success { background: var(--success-soft); color: var(--success); }
+  .a-warning { background: var(--warning-soft); color: var(--warning); }
+  .a-danger { background: var(--danger-soft); color: var(--danger); }
+  .alert .txt { color: var(--text-secondary); }
+
+  /* Dados */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 1023px) { .stats { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 499px) { .stats { grid-template-columns: 1fr; } }
+  .stat { padding: 20px; }
+  .stat .lbl { display: flex; align-items: center; gap: 8px; color: var(--text-mute); font-size: 13px; margin-bottom: 12px; }
+  .stat .delta { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 13px; color: var(--text-secondary); }
+  .stat .delta .up { color: var(--success); }
+  .stat .delta .down { color: var(--danger); }
+  .stat .delta .tnum { font-weight: 500; color: var(--text); }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; padding: 12px 16px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-mute); border-bottom: 1px solid var(--border-soft); white-space: nowrap; }
+  td { padding: 0 16px; height: 52px; border-bottom: 1px solid var(--border-soft); white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  tbody tr { transition: background var(--fast) var(--ease); }
+  tbody tr:hover { background: var(--surface); }
+  .company { display: flex; align-items: center; gap: 12px; }
+  .logo-sq { width: 28px; height: 28px; border-radius: var(--r-sm); background: var(--surface-deep); display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+  .right { text-align: right; }
+  .table-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px; border-bottom: 1px solid var(--border-soft); flex-wrap: wrap; }
+
+  /* Exemplo de app */
+  .window { border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-overlay); background: var(--canvas); }
+  .window-bar { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: var(--surface); border-bottom: 1px solid var(--border-soft); }
+  .window-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--surface-deep); border: 1px solid var(--border); }
+  .window-bar .url { margin: 0 auto; font-family: var(--font-mono); font-size: 12px; color: var(--text-mute); display: flex; align-items: center; gap: 6px; }
+  .app { display: grid; grid-template-columns: 220px 1fr; min-height: 640px; }
+  @media (max-width: 767px) { .app { grid-template-columns: 1fr; } .sidebar { display: none !important; } }
+  .sidebar { background: var(--surface); border-right: 1px solid var(--border-soft); padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; }
+  .sidebar .brand { padding: 4px 8px 16px; font-size: 15px; }
+  .sidebar .grp { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-mute); padding: 16px 10px 6px; }
+  .nav-item { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: var(--r-sm); font-size: 14px; color: var(--text-secondary); position: relative; transition: all var(--fast) var(--ease); }
+  .nav-item:hover { background: var(--surface-deep); color: var(--text); }
+  .nav-item.on { background: var(--surface-raised); color: var(--text); box-shadow: var(--shadow-raised), 0 0 0 1px var(--border-soft); }
+  .nav-item.on::before { content: ""; position: absolute; left: -12px; top: 9px; bottom: 9px; width: 2px; border-radius: 2px; background: var(--accent); }
+  .nav-item .count { margin-left: auto; font-family: var(--font-mono); font-size: 11px; color: var(--text-mute); }
+  .sidebar .user { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 10px; border-top: 1px solid var(--border-soft); font-size: 13px; }
+  .avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-size: 12px; font-weight: 600; }
+  .main { padding: 28px 32px; display: grid; gap: 24px; align-content: start; }
+  @media (max-width: 599px) { .main { padding: 20px 16px; } }
+  .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+  .search { width: 260px; }
+  .two-col { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; }
+  @media (max-width: 1099px) { .two-col { grid-template-columns: 1fr; } }
+  .card-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--border-soft); }
+  .tx { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--border-soft); font-size: 14px; }
+  .tx:last-child { border-bottom: none; }
+  .tx .ic { --c: var(--text-secondary); width: 32px; height: 32px; border-radius: var(--r-sm); display: grid; place-items: center;
+    color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+  .tx .d { flex: 1; min-width: 0; }
+  .tx .amt { font-feature-settings: "tnum" 1; font-weight: 500; }
+  .tx .amt.in { color: var(--success); }
+  .tx .amt.out { color: var(--danger); }
+  .budget { padding: 14px 20px; border-bottom: 1px solid var(--border-soft); }
+  .budget:last-child { border-bottom: none; }
+  .budget .top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; margin-bottom: 8px; gap: 8px; }
+  .budget .bar { height: 6px; border-radius: 3px; background: var(--surface-deep); overflow: hidden; }
+  .budget .bar div { height: 100%; border-radius: 3px; background: var(--text-secondary); }
+  .budget.warn .bar div { background: var(--warning); }
+  .budget.over .bar div { background: var(--danger); }
+  .budget .foot { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; color: var(--text-mute); }
+
+  /* Tokens visuais */
+  .tok-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 899px) { .tok-grid { grid-template-columns: 1fr; } }
+  .space-list { padding: 24px; display: grid; gap: 10px; }
+  .space-row { display: grid; grid-template-columns: 40px 48px 1fr; gap: 16px; align-items: center; font-family: var(--font-mono); font-size: 12px; color: var(--text-mute); }
+  .space-row .bar { height: 10px; border-radius: 2px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+  .radius-list { padding: 24px; display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-end; }
+  .radius-list > div { display: flex; flex-direction: column; gap: 8px; align-items: center; font-family: var(--font-mono); font-size: 11px; color: var(--text-mute); text-align: center; }
+  .radius-list .sq { width: 64px; height: 64px; background: var(--surface); border: 1px solid var(--border); }
+  .elev { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 24px; background: var(--surface); border-radius: var(--r-md); }
+  @media (max-width: 599px) { .elev { grid-template-columns: 1fr; } }
+  .elev div { height: 96px; border-radius: var(--r-md); display: flex; align-items: flex-end; padding: 12px; font-family: var(--font-mono); font-size: 12px; color: var(--text-mute); background: var(--surface-raised); }
+
+  .dodont { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 767px) { .dodont { grid-template-columns: 1fr; } }
+  .dd { padding: 24px; }
+  .dd .h4 { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .dd li { list-style: none; padding: 10px 0; border-bottom: 1px solid var(--border-soft); font-size: 14px; color: var(--text-secondary); }
+  .dd li:last-child { border-bottom: none; }
+
+  /* Modal + toast */
+  .overlay { position: fixed; inset: 0; z-index: 50; background: var(--overlay-bg); display: grid; place-items: center; padding: 16px; opacity: 0; pointer-events: none; transition: opacity var(--base) var(--ease); }
+  .overlay.open { opacity: 1; pointer-events: auto; }
+  .modal { width: 100%; max-width: 440px; background: var(--surface-raised); border-radius: var(--r-lg); box-shadow: var(--shadow-overlay); padding: 24px; transform: translateY(8px) scale(0.98); transition: transform var(--base) var(--ease-enter); }
+  .overlay.open .modal { transform: none; }
+  .modal .ico-danger { width: 40px; height: 40px; border-radius: var(--r-sm); background: var(--danger-soft); border: 1px solid var(--status-border); color: var(--danger); display: grid; place-items: center; margin-bottom: 16px; }
+  .modal .ico-danger svg.lucide { width: 20px; height: 20px; }
+  .modal p { color: var(--text-secondary); font-size: 14px; margin: 8px 0 24px; }
+  .modal .actions { display: flex; justify-content: flex-end; gap: 8px; }
+  .toasts { position: fixed; right: 24px; bottom: 24px; z-index: 60; display: grid; gap: 8px; }
+  .toast { display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 16px; border-radius: var(--r-md); background: var(--primary); color: var(--on-primary); font-size: 14px; box-shadow: var(--shadow-overlay); min-width: 300px; animation: toastIn var(--base) var(--ease-enter); }
+  .toast .ok { width: 20px; height: 20px; border-radius: 50%; background: var(--success); color: var(--canvas); display: grid; place-items: center; }
+  .toast .ok svg.lucide { width: 12px; height: 12px; stroke-width: 2.5; }
+  .toast .undo {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
+    height: 28px; padding: 0 10px; border-radius: var(--r-sm); border: none;
+    background: none; color: inherit; font-size: 13px; font-weight: 600;
+    position: relative; transition: background var(--fast) var(--ease);
+  }
+  .toast .undo::before { content: ""; position: absolute; left: -6px; top: 4px; bottom: 4px; width: 1px; background: color-mix(in srgb, currentColor 20%, transparent); }
+  .toast .undo:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+  .toast .undo:active { background: color-mix(in srgb, currentColor 18%, transparent); }
+  .toast .undo:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .toast .undo svg.lucide { width: 14px; height: 14px; stroke-width: 2; }
+  .toast.out { opacity: 0; transform: translateY(8px); transition: all var(--base) var(--ease); }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(8px); } }
+
+  /* =========================================================
+     TABS
+     ========================================================= */
+  .tabs { display: flex; gap: 4px; box-shadow: inset 0 -1px 0 var(--border-soft); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border: none; background: none; font-size: 14px; font-weight: 500; color: var(--text-mute); white-space: nowrap; transition: color var(--fast) var(--ease); }
+  .tab:hover { color: var(--text); }
+  .tab::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; height: 2px; border-radius: 2px; background: var(--text); transform: scaleX(0); transition: transform var(--base) var(--ease); }
+  .tab[aria-selected="true"] { color: var(--text); }
+  .tab[aria-selected="true"]::after { transform: scaleX(1); }
+  .tab .count { font-family: var(--font-mono); font-size: 11px; min-width: 20px; height: 18px; padding: 0 5px; border-radius: var(--r-full); background: var(--surface-deep); color: var(--text-mute); display: inline-grid; place-items: center; }
+  .tab[aria-selected="true"] .count { background: var(--primary); color: var(--on-primary); }
+  .tab-panel { padding: 24px 0 0; }
+  .tab-panel[hidden] { display: none; }
+
+  /* =========================================================
+     DROPDOWN / MENU
+     ========================================================= */
+  .dd-wrap { position: relative; display: inline-block; }
+  .menu {
+    position: absolute; top: calc(100% + 6px); left: 0; z-index: 30; min-width: 220px;
+    background: var(--surface-raised); border: 1px solid var(--border-soft); border-radius: var(--r-md);
+    box-shadow: var(--shadow-overlay); padding: 4px;
+    opacity: 0; visibility: hidden; transform: translateY(-4px) scale(0.98); transform-origin: top left; pointer-events: none;
+    transition: opacity var(--fast) var(--ease), transform var(--base) var(--ease-enter), visibility 0s linear var(--base);
+  }
+  .dd-wrap.open .menu { visibility: visible; transition-delay: 0s; }
+  .menu.right { left: auto; right: 0; transform-origin: top right; }
+  .dd-wrap.open .menu { opacity: 1; transform: none; pointer-events: auto; }
+  .menu-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-mute); padding: 8px 10px 4px; }
+  .menu-item { width: 100%; display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border: none; background: none; border-radius: var(--r-sm); font-size: 14px; color: var(--text-secondary); text-align: left; outline: none; transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
+  .menu-item:hover, .menu-item:focus-visible { background: var(--surface-deep); color: var(--text); }
+  .menu-item kbd { margin-left: auto; }
+  .menu-item .chk { margin-left: auto; color: var(--text); opacity: 0; }
+  .menu-item[aria-checked="true"] .chk { opacity: 1; }
+  .menu-item.danger { color: var(--danger); }
+  .menu-item.danger:hover, .menu-item.danger:focus-visible { background: var(--danger-tint); color: var(--danger); }
+  .menu-sep { height: 1px; background: var(--border-soft); margin: 4px -4px; }
+  .menu-item:disabled { color: var(--text-disabled); pointer-events: none; }
+
+  /* Botão de filtro: neutro sem seleção, destacado com seleção */
+  .btn-filter .f-count { display: none; }
+  .btn-filter.is-filtered { background: var(--surface-deep); border-color: var(--text); color: var(--text); }
+  .btn-filter.is-filtered:hover { background: var(--surface-deep); border-color: var(--text); }
+  .btn-filter.is-filtered .f-ico, .btn-filter.is-filtered > svg:first-child { fill: currentColor; }
+  .btn-filter.is-filtered .f-count {
+    display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; margin-right: -6px;
+    border-radius: var(--r-full); background: var(--primary); color: var(--on-primary);
+    font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+  }
+
+  /* Grupos de etiquetas */
+  .tag-groups { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 24px 40px; padding: 24px; }
+  @media (max-width: 1023px) { .tag-groups { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 599px) { .tag-groups { grid-template-columns: 1fr; } }
+  .tg-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 12px; }
+  .tg-head .caption { width: 100%; padding-left: 16px; }
+  .tg-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .menu .dotc { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* =========================================================
+     DATE PICKER
+     ========================================================= */
+  .dp-trigger { min-width: 280px; justify-content: flex-start; }
+  .dp-trigger .chev { margin-left: auto; color: var(--text-mute); }
+  .datepicker { display: flex; width: max-content; padding: 0; }
+  .dp-presets { display: flex; flex-direction: column; gap: 2px; padding: 8px; border-right: 1px solid var(--border-soft); min-width: 150px; }
+  .dp-presets button { height: 32px; padding: 0 10px; border: none; background: none; border-radius: var(--r-sm); text-align: left; font-size: 13px; color: var(--text-secondary); }
+  .dp-presets button:hover { background: var(--surface-deep); color: var(--text); }
+  .dp-presets button.on { background: var(--surface-deep); color: var(--text); font-weight: 500; }
+  .dp-cal { padding: 12px; }
+  .dp-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .dp-head .label { text-transform: capitalize; }
+  .dp-grid { display: grid; grid-template-columns: repeat(7, 36px); }
+  .dp-grid .wd { height: 28px; display: grid; place-items: center; font-family: var(--font-mono); font-size: 11px; color: var(--text-mute); text-transform: uppercase; }
+  .day { height: 36px; border: none; background: none; font-size: 13px; color: var(--text); font-feature-settings: "tnum" 1; position: relative; border-radius: var(--r-sm); }
+  .day:hover { background: var(--surface-deep); }
+  .day.out { color: var(--text-disabled); }
+  .day.today::after { content: ""; position: absolute; bottom: 5px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--accent); }
+  .day.in-range { background: var(--surface-deep); border-radius: 0; }
+  .day.start, .day.end { background: var(--primary); color: var(--on-primary); border-radius: var(--r-sm); }
+  .day.start.today::after, .day.end.today::after { background: var(--on-primary); }
+  .dp-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px; border-top: 1px solid var(--border-soft); }
+  .dp-body { display: flex; flex-direction: column; }
+  @media (max-width: 599px) { .dp-presets { display: none; } .dp-trigger { min-width: 0; } }
+
+  /* =========================================================
+     ESTADO VAZIO
+     ========================================================= */
+  .empty-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+  @media (max-width: 899px) { .empty-grid { grid-template-columns: 1fr; } }
+  .empty { padding: 56px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .empty .em-ico { width: 56px; height: 56px; border-radius: var(--r-md); border: 1px solid var(--border); background: var(--surface); display: grid; place-items: center; margin-bottom: 20px; color: var(--text-secondary); position: relative; }
+  .empty .em-ico svg.lucide { width: 24px; height: 24px; }
+  .empty .em-ico::after { content: ""; position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface-raised); }
+  .empty .h3 { margin-bottom: 8px; }
+  .empty p { color: var(--text-mute); font-size: 14px; max-width: 38ch; margin-bottom: 24px; }
+  .empty.compact { padding: 40px 24px; }
+  .empty.compact .em-ico { width: 44px; height: 44px; margin-bottom: 16px; }
+  .empty.compact .em-ico::after { display: none; }
+  .empty.compact .em-ico svg.lucide { width: 20px; height: 20px; }
+
+  /* =========================================================
+     GRÁFICOS
+     ========================================================= */
+  .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .charts .wide { grid-column: 1 / -1; }
+  @media (max-width: 899px) { .charts { grid-template-columns: 1fr; } }
+  .chart-card { padding: 20px; position: relative; }
+  .chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+  .chart-head .caption { color: var(--text-mute); }
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--text-secondary); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .chart { position: relative; width: 100%; }
+  .chart svg { display: block; width: 100%; overflow: visible; }
+  .chart text { font-family: var(--font-mono); font-size: 11px; fill: var(--text-mute); }
+  .chart text.val { font-family: var(--font-ui); font-size: 12px; font-weight: 500; fill: var(--text-secondary); font-feature-settings: "tnum" 1; }
+  .chart .grid { stroke: var(--chart-grid); stroke-width: 1; }
+  .chart .axis { stroke: var(--chart-axis); stroke-width: 1; }
+  .chart .s1 { fill: var(--chart-1); } .chart .s2 { fill: var(--chart-2); }
+  .chart .inc { fill: var(--chart-income); } .chart .exp { fill: var(--chart-expense); }
+  .chart .l1 { stroke: var(--chart-1); stroke-width: 2; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+  .chart .area1 { fill: url(#gradArea); }
+  .chart .stop1 { stop-color: var(--chart-1); }
+  .chart .hover-band { fill: var(--surface-deep); opacity: 0; transition: opacity var(--fast); }
+  .chart .hover-band.on { opacity: 0.6; }
+  .chart .xhair { stroke: var(--text-mute); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0; }
+  .chart .xdot { fill: var(--chart-1); stroke: var(--surface-raised); stroke-width: 2; opacity: 0; }
+  .chart .hit { fill: transparent; cursor: default; }
+  .chart svg { position: relative; z-index: 0; }
+  .chart-tip {
+    position: absolute; pointer-events: none; z-index: 10; min-width: 160px; white-space: nowrap;
+    background: var(--surface-raised); border: 1px solid var(--border-soft); border-radius: var(--r-sm);
+    box-shadow: var(--shadow-overlay); padding: 10px 12px; font-size: 13px;
+    opacity: 0; transform: translateY(4px); transition: opacity var(--fast), transform var(--fast);
+  }
+  .chart-tip.on { opacity: 1; transform: none; }
+  .chart-tip .t { font-family: var(--font-mono); font-size: 11px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+  .chart-tip .r { display: flex; align-items: center; gap: 16px; justify-content: space-between; }
+  .chart-tip .r + .r { margin-top: 4px; }
+  .chart-tip .r span:first-child { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); }
+  .chart-tip .r b { font-weight: 600; font-feature-settings: "tnum" 1; }
+  .chart-tip i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+  .hero-num { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  details.data-table { margin-top: 12px; font-size: 13px; }
+  details.data-table summary { cursor: pointer; color: var(--text-mute); display: inline-flex; align-items: center; gap: 6px; list-style: none; }
+  details.data-table summary::-webkit-details-marker { display: none; }
+  details.data-table table { margin-top: 8px; }
+  details.data-table td, details.data-table th { height: 36px; padding: 0 10px; }
+
+
+  /* =========================================================
+     ESTADOS DE INTERAÇÃO (vitrine) — .is-* força o estado para visualização
+     ========================================================= */
+  /* Campo: padrão → hover (borda text-mute + fundo surface) → foco (borda text + anel bronze) */
+  .input:hover:not(:focus-within), .input.is-hover { border-color: var(--text-mute); background: var(--surface); }
+  .input.is-focus { border-color: var(--text); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .field.error .input:hover:not(:focus-within) { border-color: var(--danger); }
+  /* Checkbox e controle segmentado */
+  .check:hover .box, .check.is-hover .box { background: var(--primary); border-color: var(--primary); }
+  .check:hover input:checked + .box { background: var(--primary-hover); border-color: var(--primary-hover); }
+  .segmented button:not(.on):hover { color: var(--text); background: color-mix(in srgb, var(--surface-raised) 50%, transparent); }
+  .input.is-disabled { background: var(--surface); border-color: var(--border-soft); color: var(--text-disabled); }
+  .input.is-disabled svg.lucide { color: var(--text-disabled); }
+  .btn-primary.is-hover { background: var(--primary-hover); }
+  .btn-secondary.is-hover { background: var(--surface); }
+  .btn-ghost.is-hover { background: var(--surface-deep); color: var(--text); }
+  .btn-danger.is-hover { filter: brightness(1.08); }
+  .btn.is-active { transform: scale(0.98); }
+  .btn-primary.is-active { background: var(--primary-active); }
+  .btn-secondary.is-active { background: var(--surface-deep); }
+  .btn-ghost.is-active { background: var(--surface-press); color: var(--text); }
+  .btn-danger.is-active { filter: brightness(1.16); }
+  .is-focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .menu-item.is-hover { background: var(--surface-deep); color: var(--text); }
+  .nav-item.is-hover { background: var(--surface-deep); color: var(--text); }
+  .tab.is-hover { color: var(--text); }
+  .link { color: var(--text); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 4px; text-decoration-thickness: 1px; transition: text-decoration-color var(--fast) var(--ease); }
+  .link:hover, .link.is-hover { text-decoration-color: currentColor; }
+  .row-demo { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: var(--r-sm); font-size: 14px; width: 100%; border-bottom: 1px solid var(--border-soft); }
+  .row-demo.is-hover, .row-demo:hover { background: var(--surface); }
+  .card-demo { padding: 14px; width: 100%; transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease), transform var(--base) var(--ease); }
+  .card-demo:hover, .card-demo.is-hover { background: var(--surface); border-color: var(--border); transform: translateY(-2px); }
+  .switch.is-hover .track { border-color: var(--text-mute); }
+  .switch:hover .track { border-color: var(--text-mute); }
+
+
+  .states-groups { display: grid; gap: 12px; }
+  .state-group summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 16px 20px; cursor: pointer; border-radius: var(--r-md); transition: background var(--fast) var(--ease); }
+  .state-group summary::-webkit-details-marker { display: none; }
+  .state-group summary:hover { background: var(--surface); }
+  .state-group[open] summary { border-bottom: 1px solid var(--border-soft); border-radius: var(--r-md) var(--r-md) 0 0; }
+  .state-group .sg-ico { width: 32px; height: 32px; border-radius: var(--r-sm); background: var(--surface); border: 1px solid var(--border-soft); display: grid; place-items: center; color: var(--text-secondary); }
+  .state-group .sg-chev { margin-left: auto; color: var(--text-mute); transition: transform var(--base) var(--ease); }
+  .state-group[open] .sg-chev { transform: rotate(180deg); }
+  .states { overflow-x: auto; }
+  .states-grid { display: grid; grid-template-columns: 150px repeat(5, minmax(150px, 1fr)); min-width: 920px; }
+  .states-grid > div { padding: 16px; display: flex; align-items: center; border-bottom: 1px solid var(--border-soft); }
+  .states-grid .sh { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-mute); padding-top: 14px; padding-bottom: 14px; }
+  .states-grid .rl { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
+  .states-grid .rl b { font-size: 14px; font-weight: 500; }
+  .states-grid .rl span { font-size: 12px; color: var(--text-mute); }
+  .states-grid > div:nth-last-child(-n+6) { border-bottom: none; }
+  .states-grid .na { font-family: var(--font-mono); font-size: 12px; color: var(--text-disabled); }
+
+
+  /* =========================================================
+     DISTRIBUIÇÃO DE CORES 60 · 30 · 10
+     ========================================================= */
+  .ratio-wrap { padding: 24px; display: grid; gap: 20px; }
+  .ratio-theme { padding: 16px; border-radius: var(--r-md); background: var(--canvas); color: var(--text); border: 1px solid var(--border-soft); }
+  .ratio-bar { display: flex; height: 56px; border-radius: var(--r-sm); overflow: hidden; border: 1px solid var(--border); margin-top: 10px; }
+  .ratio-bar > div { display: flex; align-items: flex-end; padding: 6px 8px; font-family: var(--font-mono); font-size: 11px; white-space: nowrap; overflow: hidden; }
+  .ratio-legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 767px) { .ratio-legend { grid-template-columns: 1fr; } }
+  .ratio-legend .pct { font-family: var(--font-display); font-weight: 600; font-size: 28px; letter-spacing: -0.03em; }
+  .ratio-legend p { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+  .ratio-legend code { font-family: var(--font-mono); font-size: 12px; color: var(--text-mute); }
+
+  /* =========================================================
+     RESPONSIVO
+     ========================================================= */
+  .bp-table td, .bp-table th { height: 48px; }
+  .devices { display: grid; grid-template-columns: 2.2fr 1.4fr 0.8fr; gap: 16px; align-items: end; }
+  @media (max-width: 899px) { .devices { grid-template-columns: 1fr 1fr; } .devices .dev:first-child { grid-column: 1 / -1; } }
+  .dev { display: flex; flex-direction: column; gap: 10px; }
+  .dev-frame { border: 1px solid var(--border); border-radius: var(--r-md); background: var(--canvas); overflow: hidden; display: flex; flex-direction: column; }
+  .dev-frame.desk { aspect-ratio: 16 / 10; }
+  .dev-frame.tab { aspect-ratio: 3 / 4; }
+  .dev-frame.mob { aspect-ratio: 9 / 18; border-radius: 18px; }
+  .wf-top { height: 12%; max-height: 22px; min-height: 14px; background: var(--surface); border-bottom: 1px solid var(--border-soft); display: flex; align-items: center; gap: 4px; padding: 0 6px; flex-shrink: 0; }
+  .wf-top i { display: block; height: 5px; border-radius: 3px; background: var(--surface-deep); }
+  .wf-body { flex: 1; display: flex; min-height: 0; }
+  .wf-side { background: var(--surface); border-right: 1px solid var(--border-soft); padding: 6px; display: flex; flex-direction: column; gap: 5px; }
+  .wf-side i { display: block; height: 6px; border-radius: 3px; background: var(--surface-deep); }
+  .wf-side i.on { background: var(--accent); opacity: 0.7; }
+  .wf-main { flex: 1; padding: 8px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .wf-row { display: grid; gap: 6px; }
+  .wf-card { border-radius: 4px; background: var(--surface-raised); border: 1px solid var(--border-soft); min-height: 16px; }
+  .wf-card.tall { flex: 1; min-height: 40px; }
+  .wf-btn { height: 8px; width: 34%; border-radius: 3px; background: var(--primary); align-self: flex-end; }
+  .wf-tabbar { height: 11%; max-height: 26px; border-top: 1px solid var(--border-soft); background: var(--surface); display: flex; justify-content: space-around; align-items: center; flex-shrink: 0; }
+  .wf-tabbar i { width: 10px; height: 10px; border-radius: 3px; background: var(--surface-deep); }
+  .wf-tabbar i.on { background: var(--accent); opacity: 0.7; }
+  .dev-meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .resp-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 899px) { .resp-rules { grid-template-columns: 1fr; } }
+  .resp-rules .dd ul li b { color: var(--text); font-weight: 500; }
+
+  /* Exemplo do app: sidebar vira trilho de ícones no tablet */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .app { grid-template-columns: 64px 1fr; }
+    .sidebar { padding: 16px 10px; align-items: center; }
+    .sidebar .brand { font-size: 0; gap: 0; padding: 4px 0 16px; }
+    .sidebar .grp, .sidebar .nav-item .count, .sidebar .user > div { display: none; }
+    .sidebar .nav-item { font-size: 0; gap: 0; width: 40px; justify-content: center; padding: 0; }
+    .sidebar .nav-item svg.lucide { width: 18px; height: 18px; }
+    .sidebar .nav-item.on::before { left: -10px; }
+    .sidebar .user { padding: 10px 0; justify-content: center; }
+  }
+
+
+
+  /* Select próprio (substitui o <select> nativo) */
+  .dd-block { display: block; width: 100%; }
+  .select-trigger { width: 100%; cursor: pointer; text-align: left; font-size: 14px; color: var(--text); }
+  .select-trigger .chev { margin-left: auto; color: var(--text-mute); transition: transform var(--base) var(--ease); }
+  .dd-wrap.open .select-trigger { border-color: var(--text); background: var(--surface-raised); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .dd-wrap.open .select-trigger .chev { transform: rotate(180deg); }
+  .cat-ic { --c: var(--text-secondary); width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0; display: grid; place-items: center; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+  .cat-ic svg.lucide { width: 14px; height: 14px; }
+  .select-trigger .cat-ic { margin-left: -4px; }
+
+  .lib-card { display: flex; align-items: center; gap: 16px; padding: 20px; margin-bottom: 16px; flex-wrap: wrap; }
+  .lib-logo { width: 48px; height: 48px; border-radius: var(--r-md); background: var(--primary); color: var(--on-primary); display: grid; place-items: center; flex-shrink: 0; }
+  .lib-logo svg.lucide { width: 24px; height: 24px; }
+  .lib-info { flex: 1; min-width: 220px; display: grid; gap: 4px; }
+  .lib-info code { margin-top: 4px; font-size: 12px; }
+  .lib-actions { margin-left: auto; }
+  /* Faça e não faça em pares visuais */
+  .dd-pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+  @media (max-width: 1023px) { .dd-pairs { grid-template-columns: 1fr; } }
+  .dd-pair-title { margin-bottom: 10px; }
+  .dd-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 599px) { .dd-pair { grid-template-columns: 1fr; } }
+  .dd-ex { border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--border-soft); background: var(--surface-raised); display: flex; flex-direction: column; }
+  .dd-stage { height: 140px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 16px; background: var(--surface); pointer-events: none; }
+  .dd-verdict { display: flex; gap: 10px; padding: 12px 14px; border-top: 3px solid; flex: 1; }
+  .dd-verdict svg.lucide { margin-top: 2px; }
+  .dd-verdict b { display: block; font-size: 14px; font-weight: 600; }
+  .dd-verdict span { font-size: 13px; color: var(--text-secondary); line-height: 1.45; }
+  .dd-verdict code { font-family: var(--font-mono); font-size: 12px; }
+  .dd-ex.do .dd-verdict { border-color: var(--success); }
+  .dd-ex.do .dd-verdict svg.lucide, .dd-ex.do .dd-verdict b { color: var(--success); }
+  .dd-ex.dont .dd-verdict { border-color: var(--danger); }
+  .dd-ex.dont .dd-verdict svg.lucide, .dd-ex.dont .dd-verdict b { color: var(--danger); }
+  .dd-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dd-money { display: grid; gap: 4px; text-align: right; font-feature-settings: "tnum" 1; font-weight: 500; font-size: 14px; min-width: 130px; }
+  .dd-money.bad { text-align: left; font-feature-settings: normal; font-family: Georgia, serif; font-weight: 400; }
+  .dd-nav { width: 100%; max-width: 190px; background: var(--surface-raised); border: 1px solid var(--border-soft); border-radius: var(--r-sm); padding: 6px 6px 6px 14px; display: grid; gap: 2px; }
+  .dd-nav .nav-item.on::before { left: -14px; }
+  .dd-icons { display: flex; gap: 18px; align-items: center; color: var(--text-secondary); }
+  .dd-icons svg.lucide { width: 20px; height: 20px; }
+  .dd-card-sample { display: grid; gap: 2px; padding: 14px 16px; border-radius: var(--r-md); border: 1px solid var(--border-soft); font-size: 14px; min-width: 160px; }
+  .dd-card-sample span { font-size: 12px; }
+
+  footer { background: var(--surface); border-top: 1px solid var(--border-soft); padding: 48px 0; }
+  footer .container { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+  .reveal { opacity: 0; transform: translateY(12px); transition: opacity var(--slow) var(--ease-enter), transform var(--slow) var(--ease-enter); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    /* Reduz só o movimento: as trocas de cor do hover continuam */
+    *, *::before, *::after { animation-duration: 0ms !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .project:hover, .card-demo:hover, .card-demo.is-hover, .btn:active:not(:disabled), .btn.is-active { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= TOPO ================= -->
+<header class="topbar">
+  <div class="container">
+    <a href="#" class="brand"><span class="mark">P</span>Pontes</a>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#cores">Cores</a></li>
+      <li><a href="#tipografia">Tipografia</a></li>
+      <li><a href="#icones">Ícones</a></li>
+      <li><a href="#componentes">Componentes</a></li>
+      <li><a href="#estados">Estados</a></li>
+      <li><a href="#selecao">Seleção</a></li>
+      <li><a href="#graficos">Gráficos</a></li>
+      <li><a href="#exemplo">Exemplo</a></li>
+      <li><a href="#responsivo">Responsivo</a></li>
+      <li><a href="#tokens">Tokens</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn btn-ghost btn-icon" id="themeBtn" aria-label="Alternar tema"><i data-lucide="moon"></i></button>
+      <a href="DESIGN.md" class="btn btn-secondary btn-sm"><i data-lucide="file-text"></i>DESIGN.md</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= SOBRE ================= -->
+<section class="hero" id="sobre">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="pill"><span class="dot"></span>Design system pessoal · v0.4</span>
+      <h1 class="display">Ferramentas pessoais com <span class="soft">acabamento de produto.</span></h1>
+      <p class="body-lg">Sou desenvolvedor frontend. O Pontes é o sistema que dá a mesma identidade a todos os meus projetos: premium, moderno e meu. Cada projeto é uma ponte entre um problema real e uma solução bem construída.</p>
+      <div class="row">
+        <a href="#componentes" class="btn btn-primary btn-lg">Ver componentes<i data-lucide="arrow-right"></i></a>
+        <button class="btn btn-secondary btn-lg" id="themeBtn2"><i data-lucide="sun-moon"></i>Trocar tema</button>
+      </div>
+    </div>
+    <div class="projects reveal">
+      <span class="overline t-mute" style="margin-bottom:4px">Projetos que usam o Pontes</span>
+      <a href="#exemplo" class="panel project">
+        <span class="ico"><i data-lucide="briefcase"></i></span>
+        <span class="meta"><span class="h4" style="display:block">Job Application Tracker</span><span class="caption t-mute">Candidaturas, entrevistas e propostas</span></span>
+        <i data-lucide="arrow-up-right" class="arrow"></i>
+      </a>
+      <a href="#exemplo" class="panel project">
+        <span class="ico"><i data-lucide="wallet"></i></span>
+        <span class="meta"><span class="h4" style="display:block">Sistema de Finanças</span><span class="caption t-mute">Receitas, despesas e orçamentos</span></span>
+        <i data-lucide="arrow-up-right" class="arrow"></i>
+      </a>
+      <div class="panel project next">
+        <span class="ico"><i data-lucide="plus"></i></span>
+        <span class="meta"><span class="h4 t-mute" style="display:block">Próximo projeto</span><span class="caption t-mute">Mesma base, nova ponte</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRINCÍPIOS ================= -->
+<section class="block">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div><span class="overline">00 — Princípios</span><h2 class="h1">Quatro regras para decidir qualquer detalhe.</h2></div>
+      <p>Quando uma decisão de design não estiver no documento, ela deve passar por estes quatro filtros.</p>
+    </div>
+    <div class="principles reveal">
+      <div class="panel principle"><span class="num">01</span><div class="h4">Silencioso</div><p>A interface não disputa atenção com os dados. Neutros, um acento, nenhum enfeite.</p></div>
+      <div class="panel principle"><span class="num">02</span><div class="h4">Preciso</div><p>Grade de 4px, números tabulares, ícones com o mesmo traço. Detalhes pequenos, feitos certo.</p></div>
+      <div class="panel principle"><span class="num">03</span><div class="h4">Rápido</div><p>Transições de 120 a 200ms. Ninguém deve esperar por uma animação.</p></div>
+      <div class="panel principle"><span class="num">04</span><div class="h4">Meu</div><p>Antes de copiar um padrão popular, ver se ele combina com o resto do sistema.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CORES ================= -->
+<section class="block" id="cores">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div><span class="overline">01 — Cores</span><h2 class="h1">Uma paleta, dois temas.</h2></div>
+      <p>Tokens semânticos: o nome diz o que a cor faz, e cada tema define o valor. O tema escuro foi escolhido à mão, não invertido. Clique em uma cor para copiar o valor do tema atual.</p>
+    </div>
+
+    <span class="overline sub">Neutros</span>
+    <div class="swatches reveal" data-group="neutral"></div>
+    <span class="overline sub">Marca</span>
+    <div class="swatches reveal" data-group="brand"></div>
+    <span class="overline sub">Semânticas</span>
+    <div class="swatches reveal" data-group="semantic"></div>
+
+    <span class="overline sub">Distribuição 60 · 30 · 10</span>
+    <div class="panel ratio-wrap reveal">
+      <div class="ratio-legend">
+        <div><div class="pct">60%</div><div class="label">Base neutra</div><p>Fundos de página e áreas de apoio. É o que dá o ar calmo.</p><code>canvas · surface</code></div>
+        <div><div class="pct">30%</div><div class="label">Estrutura</div><p>Cards, bordas, texto e ícones. Organiza o conteúdo sem chamar atenção.</p><code>surface-raised · border · text</code></div>
+        <div><div class="pct">10%</div><div class="label">Cor com função</div><p>Botão primário e switches (~6%), status, gráficos e categorias (~3%), bronze (~1%).</p><code>primary · success/danger… · chart-* · accent</code></div>
+      </div>
+      <div class="ratio-theme" data-theme="light">
+        <div class="overline t-mute">Tema claro</div>
+        <div class="ratio-bar">
+          <div style="flex:60;background:var(--canvas);color:var(--text-mute)">60 canvas · surface</div>
+          <div style="flex:30;background:var(--surface-deep);color:var(--text-secondary)">30 estrutura</div>
+          <div style="flex:6;background:var(--primary);color:var(--on-primary)">6</div>
+          <div style="flex:3;background:linear-gradient(90deg,var(--success) 0 25%,var(--info) 25% 50%,var(--warning) 50% 75%,var(--danger) 75%)"></div>
+          <div style="flex:1;background:var(--accent)"></div>
+        </div>
+      </div>
+      <div class="ratio-theme" data-theme="dark">
+        <div class="overline t-mute">Tema escuro</div>
+        <div class="ratio-bar">
+          <div style="flex:60;background:var(--canvas);color:var(--text-mute)">60 canvas · surface</div>
+          <div style="flex:30;background:var(--surface-deep);color:var(--text-secondary)">30 estrutura</div>
+          <div style="flex:6;background:var(--primary);color:var(--on-primary)">6</div>
+          <div style="flex:3;background:linear-gradient(90deg,var(--success) 0 25%,var(--info) 25% 50%,var(--warning) 50% 75%,var(--danger) 75%)"></div>
+          <div style="flex:1;background:var(--accent)"></div>
+        </div>
+      </div>
+      <p class="caption t-mute">Regra prática: se uma tela tem mais de 10% de cor, algum status, gráfico ou destaque está sobrando. O bronze nunca passa de 1%.</p>
+    </div>
+
+    <span class="overline sub">Lado a lado</span>
+    <div class="theme-compare reveal">
+      <div class="mini" data-theme="light" style="background:var(--canvas);color:var(--text)">
+        <div class="overline t-mute">Claro</div>
+        <div class="mini-card panel">
+          <div class="caption t-mute" style="display:flex;gap:6px;align-items:center"><i data-lucide="wallet"></i>Saldo atual</div>
+          <div class="numeric-xl" style="margin-top:8px">R$ 18.420,50</div>
+        </div>
+        <div class="row"><button class="btn btn-primary btn-sm"><i data-lucide="plus"></i>Nova</button><button class="btn btn-secondary btn-sm">Filtrar</button><span class="badge b-success"><i data-lucide="check"></i>Pago</span><span class="badge b-accent">Pro</span></div>
+      </div>
+      <div class="mini" data-theme="dark" style="background:var(--canvas);color:var(--text)">
+        <div class="overline t-mute">Escuro</div>
+        <div class="mini-card panel">
+          <div class="caption t-mute" style="display:flex;gap:6px;align-items:center"><i data-lucide="wallet"></i>Saldo atual</div>
+          <div class="numeric-xl" style="margin-top:8px">R$ 18.420,50</div>
+        </div>
+        <div class="row"><button class="btn btn-primary btn-sm"><i data-lucide="plus"></i>Nova</button><button class="btn btn-secondary btn-sm">Filtrar</button><span class="badge b-success"><i data-lucide="check"></i>Pago</span><span class="badge b-accent">Pro</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TIPOGRAFIA ================= -->
+<section class="block" id="tipografia">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div><span class="overline">02 — Tipografia</span><h2 class="h1">Uma família, duas vozes.</h2></div>
+      <p>Geist em títulos e interface, Geist Mono para rótulos técnicos, códigos e atalhos. Por serem da mesma família, as duas combinam naturalmente.</p>
+    </div>
+
+    <div class="fonts reveal">
+      <div class="panel font-card">
+        <div class="row" style="justify-content:space-between"><span class="label">Geist</span><span class="overline t-accent">Títulos · Interface</span></div>
+        <div class="aa">Aa</div>
+        <div class="foot">
+          <div class="weights"><span style="font-weight:400">Regular</span><span style="font-weight:500">Medium</span><span style="font-weight:600">Semibold</span></div>
+          <span class="caption t-mute">Aa Bb Cc 0123456789</span>
+        </div>
+      </div>
+      <div class="panel font-card mono-card">
+        <div class="row" style="justify-content:space-between"><span class="label">Geist Mono</span><span class="overline t-mute">Rótulos · Código</span></div>
+        <div class="aa">Aa</div>
+        <div class="foot">
+          <div class="weights mono" style="font-size:16px"><span>Regular</span><span style="font-weight:500">Medium</span></div>
+          <span class="caption t-mute mono">{ R$ 18.420,50 }</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="type-scale reveal">
+      <div class="type-row"><div class="spec"><b>display</b>56 · 600 · -0.035em</div><div class="display">Feito para durar</div></div>
+      <div class="type-row"><div class="spec"><b>h1</b>36 · 600 · -0.03em</div><div class="h1">Visão geral de dezembro</div></div>
+      <div class="type-row"><div class="spec"><b>h2</b>28 · 600 · -0.025em</div><div class="h2">Candidaturas ativas</div></div>
+      <div class="type-row"><div class="spec"><b>h3</b>20 · 600</div><div class="h3">Orçamento mensal</div></div>
+      <div class="type-row"><div class="spec"><b>h4</b>16 · 600</div><div class="h4">Dados da vaga</div></div>
+      <div class="type-row"><div class="spec"><b>body-lg</b>17 · 400 · 1.6</div><div class="body-lg t-sec">Acompanhe cada candidatura do envio à proposta, sem planilhas espalhadas.</div></div>
+      <div class="type-row"><div class="spec"><b>body</b>15 · 400 · 1.55</div><div class="body">Você gastou 82% do orçamento de alimentação. Faltam 9 dias para fechar o mês.</div></div>
+      <div class="type-row"><div class="spec"><b>label</b>14 · 500</div><div class="label">Salário pretendido</div></div>
+      <div class="type-row"><div class="spec"><b>caption</b>13 · 400</div><div class="caption t-mute">Atualizado há 2 minutos</div></div>
+      <div class="type-row"><div class="spec"><b>overline</b>Mono 12 · 0.08em</div><div class="overline t-mute">Últimas transações</div></div>
+      <div class="type-row"><div class="spec"><b>numeric-xl</b>32 · 600 · tnum</div><div class="numeric-xl">R$ 18.420,50</div></div>
+      <div class="type-row"><div class="spec"><b>mono</b>Mono 13</div><div class="mono t-sec">job_01J8ZQ · <kbd>⌘</kbd> <kbd>K</kbd></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÍCONES ================= -->
+<section class="block" id="icones">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div><span class="overline">03 — Ícones</span><h2 class="h1">Lucide, traço de 1.5px.</h2></div>
+      <p>Uma biblioteca só, um traço só: <a class="link" href="https://lucide.dev/icons" target="_blank" rel="noopener">Lucide</a> (gratuita, licença ISC). No React use o pacote <a class="link mono" href="https://www.npmjs.com/package/lucide-react" target="_blank" rel="noopener">lucide-react</a>. Ícones herdam a cor do texto (currentColor) e ficam a 8px do rótulo. Clique para copiar o nome.</p>
+    </div>
+    <div class="panel lib-card reveal">
+      <span class="lib-logo"><i data-lucide="feather"></i></span>
+      <div class="lib-info">
+        <div class="h4">Lucide</div>
+        <div class="caption t-mute">Biblioteca de ícones gratuita e open source (licença ISC) · mais de 1.500 ícones · traço de 1.5px no Pontes</div>
+        <code class="mono t-sec">npm i lucide-react</code>
+      </div>
+      <div class="row lib-actions" style="gap:8px">
+        <a class="btn btn-primary btn-sm" href="https://lucide.dev/icons" target="_blank" rel="noopener"><i data-lucide="search"></i>Ver catálogo<i data-lucide="arrow-up-right"></i></a>
+        <a class="btn btn-secondary btn-sm" href="https://www.npmjs.com/package/lucide-react" target="_blank" rel="noopener"><i data-lucide="package"></i>lucide-react<i data-lucide="arrow-up-right"></i></a>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/lucide-icons/lucide" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub<i data-lucide="arrow-up-right"></i></a>
+      </div>
+    </div>
+    <div class="icons reveal" id="iconGrid"></div>
+
+    <span class="overline sub">Tamanhos</span>
+    <div class="panel icon-sizes reveal">
+      <div><i data-lucide="wallet" style="width:16px;height:16px"></i><span>16 · botões, tabelas</span></div>
+      <div><i data-lucide="wallet" style="width:20px;height:20px"></i><span>20 · navegação</span></div>
+      <div><i data-lucide="wallet" style="width:24px;height:24px"></i><span>24 · destaques</span></div>
+      <div><i data-lucide="wallet" style="width:40px;height:40px;stroke-width:1.25"></i><span>40 · estado vazio</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPONENTES ================= -->
+<section class="block" id="componentes">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div><span class="overline">04 — Componentes</span><h2 class="h1">Poucas peças, bem acabadas.</h2></div>
+      <p>Tudo usa só tokens, então funciona igual nos dois temas. Passe o mouse, clique e teste com o teclado (Tab).</p>
+    </div>
+
+    <!-- Botões -->
+    <span class="overline sub">Botões — variantes e tamanhos</span>
+    <div class="panel btn-matrix reveal">
+      <span></span><span class="lbl">sm · 32</span><span class="lbl">md · 40</span><span class="lbl">lg · 48</span><span></span>
+      <span class="lbl">primary</span>
+      <button class="btn btn-primary btn-sm">Salvar</button><button class="btn btn-primary">Salvar</button><button class="btn btn-primary btn-lg">Salvar</button><span></span>
+      <span class="lbl">secondary</span>
+      <button class="btn btn-secondary btn-sm">Cancelar</button><button class="btn btn-secondary">Cancelar</button><button class="btn btn-secondary btn-lg">Cancelar</button><span></span>
+      <span class="lbl">ghost</span>
+      <button class="btn btn-ghost btn-sm">Editar</button><button class="btn btn-ghost">Editar</button><button class="btn btn-ghost btn-lg">Editar</button><span></span>
+      <span class="lbl">danger</span>
+      <button class="btn btn-danger btn-sm">Excluir</button><button class="btn btn-danger">Excluir</button><button class="btn btn-danger btn-lg">Excluir</button><span></span>
+    </div>
+
+    <span class="overline sub">Botões com ícone e texto</span>
+    <div class="panel reveal" style="padding:24px;display:grid;gap:20px">
+      <div class="row">
+        <button class="btn btn-primary"><i data-lucide="plus"></i>Nova vaga</button>
+        <button class="btn btn-primary"><i data-lucide="plus"></i>Nova transação<kbd>N</kbd></button>
+        <button class="btn btn-secondary"><i data-lucide="filter"></i>Filtrar</button>
+        <button class="btn btn-secondary"><i data-lucide="download"></i>Exportar CSV</button>
+        <button class="btn btn-ghost"><i data-lucide="calendar"></i>Agendar entrevista</button>
+        <button class="btn btn-ghost">Ver tudo<i data-lucide="arrow-right"></i></button>
+      </div>
+      <div class="row">
+        <button class="btn btn-secondary btn-icon btn-sm" aria-label="Editar"><i data-lucide="pencil"></i></button>
+        <button class="btn btn-secondary btn-icon" aria-label="Mais opções"><i data-lucide="more-horizontal"></i></button>
+        <button class="btn btn-ghost btn-icon" aria-label="Notificações"><i data-lucide="bell"></i></button>
+        <button class="btn btn-ghost btn-icon" aria-label="Configurações"><i data-lucide="settings"></i></button>
+        <button class="btn btn-primary btn-icon btn-lg" aria-label="Adicionar"><i data-lucide="plus"></i></button>
+        <span style="width:1px;height:24px;background:var(--border)"></span>
+        <button class="btn btn-primary" id="loadBtn"><i data-lucide="save"></i>Salvar alterações</button>
+        <button class="btn btn-primary" disabled><i data-lucide="lock"></i>Desabilitado</button>
+        <button class="btn btn-danger" id="openModal"><i data-lucide="trash-2"></i>Excluir vaga</button>
+      </div>
+    </div>
+
+    <!-- Formulários -->
+    <span class="overline sub">Formulários</span>
+    <div class="panel reveal">
+      <div class="form-grid">
+        <div class="field"><label class="label" for="i1">Empresa</label><div class="input"><i data-lucide="building-2"></i><input id="i1" placeholder="Ex.: Nubank"></div></div>
+        <div class="field"><label class="label" for="i2">Valor</label><div class="input"><span class="prefix">R$</span><input id="i2" class="tnum" placeholder="0,00" inputmode="decimal"></div><div class="help">Use vírgula para os centavos.</div></div>
+        <div class="field"><span class="label" id="catLbl" style="display:block;margin-bottom:6px">Categoria</span>
+          <div class="dd-wrap dd-block" data-single>
+            <button type="button" class="input select-trigger" aria-haspopup="menu" aria-expanded="false" aria-labelledby="catLbl"><span class="cat-ic" style="--c:var(--chart-2)"><i data-lucide="shopping-cart"></i></span><span class="val">Alimentação</span><i data-lucide="chevron-down" class="chev"></i></button>
+            <div class="menu" role="menu" style="width:100%;max-height:300px;overflow-y:auto"><div class="menu-label">Despesas</div><button class="menu-item" role="menuitemradio" aria-checked="true"><span class="cat-ic" style="--c:var(--chart-2)"><i data-lucide="shopping-cart"></i></span>Alimentação<i data-lucide="check" class="chk"></i></button><button class="menu-item" role="menuitemradio" aria-checked="false"><span class="cat-ic" style="--c:var(--chart-1)"><i data-lucide="home"></i></span>Moradia<i data-lucide="check" class="chk"></i></button><button class="menu-item" role="menuitemradio" aria-checked="false"><span class="cat-ic" style="--c:var(--chart-3)"><i data-lucide="heart-pulse"></i></span>Saúde<i data-lucide="check" class="chk"></i></button><button class="menu-item" role="menuitemradio" aria-checked="false"><span class="cat-ic" style="--c:var(--chart-4)"><i data-lucide="music"></i></span>Lazer<i data-lucide="check" class="chk"></i></button><button class="menu-item" role="menuitemradio" aria-checked="false"><span class="cat-ic" style="--c:var(--chart-5)"><i data-lucide="graduation-cap"></i></span>Educação<i data-lucide="check" class="chk"></i></button><button class="menu-item" role="menuitemradio" aria-checked="false"><span class="cat-ic" style="--c:var(--chart-6)"><i data-lucide="car"></i></span>Transporte<i data-lucide="check" class="chk"></i></button><button class="menu-item" role="menuitemradio" aria-checked="false"><span class="cat-ic" style="--c:var(--chart-other)"><i data-lucide="repeat"></i></span>Assinaturas<i data-lucide="check" class="chk"></i></button></div>
+          </div></div>
+        <div class="field error"><label class="label" for="i4">Link da vaga</label><div class="input"><i data-lucide="link"></i><input id="i4" value="linkedin.com/jobs/"></div><div class="help"><i data-lucide="alert-circle"></i>Cole o link completo, começando com https://</div></div>
+      </div>
+      <div class="controls">
+        <label class="switch"><input type="checkbox" checked><span class="track"></span>Lembretes de entrevista</label>
+        <label class="check"><input type="checkbox" checked><span class="box"><i data-lucide="check"></i></span>Despesa recorrente</label>
+        <label class="check"><input type="checkbox"><span class="box"><i data-lucide="check"></i></span>Vaga remota</label>
+        <div class="segmented" id="seg1"><button class="on"><i data-lucide="list"></i>Lista</button><button><i data-lucide="kanban"></i>Quadro</button><button><i data-lucide="calendar"></i>Agenda</button></div>
+      </div>
+    </div>
+
+    <!-- Status -->
+    <span class="overline sub">Etiquetas — Job Application Tracker</span>
+    <div class="panel reveal tag-groups">
+      <div class="tag-group">
+        <div class="tg-head"><span class="tg-dot" style="background:var(--warning)"></span><span class="label">Aguardando</span><span class="caption t-mute">Precisa de acompanhamento</span></div>
+        <div class="row" style="gap:8px"><span class="badge b-warning"><i data-lucide="hourglass"></i>Espera</span></div>
+      </div>
+      <div class="tag-group">
+        <div class="tg-head"><span class="tg-dot" style="background:var(--info)"></span><span class="label">Em processo</span><span class="caption t-mute">Quanto mais intenso o azul, mais avançada a etapa</span></div>
+        <div class="row" style="gap:8px">
+          <span class="badge b-p1"><i data-lucide="heart-handshake"></i>Teste Cultural</span>
+          <span class="badge b-p2"><i data-lucide="puzzle"></i>Teste Lógico</span>
+          <span class="badge b-p3"><i data-lucide="users-round"></i>Dinâmica</span>
+          <span class="badge b-p4"><i data-lucide="messages-square"></i>Entrevista</span>
+        </div>
+      </div>
+      <div class="tag-group">
+        <div class="tg-head"><span class="tg-dot" style="background:var(--text-mute)"></span><span class="label">Fora do fluxo</span><span class="caption t-mute">Parado, sem ação agora · desistência em roxo</span></div>
+        <div class="row" style="gap:8px">
+          <span class="badge b-neutral"><i data-lucide="bookmark"></i>Banco de talentos</span>
+          <span class="badge b-violet"><i data-lucide="log-out"></i>Desistência</span>
+        </div>
+      </div>
+      <div class="tag-group">
+        <div class="tg-head"><span class="tg-dot" style="background:var(--success)"></span><span class="label">Resultado</span><span class="caption t-mute">Processo encerrado</span></div>
+        <div class="row" style="gap:8px">
+          <span class="badge b-success"><i data-lucide="circle-check"></i>Aprovado</span>
+          <span class="badge b-danger"><i data-lucide="circle-x"></i>Reprovado</span>
+        </div>
+      </div>
+    </div>
+    <span class="overline sub">Status — Finanças</span>
+    <div class="row reveal">
+      <span class="badge b-success"><i data-lucide="check"></i>Pago</span>
+      <span class="badge b-warning"><i data-lucide="clock"></i>Pendente</span>
+      <span class="badge b-danger"><i data-lucide="alert-circle"></i>Atrasado</span>
+      <span class="badge b-accent"><i data-lucide="sparkles"></i>Pro</span>
+    </div>
+
+    <span class="overline sub">Alertas e toast</span>
+    <div class="alerts reveal">
+      <div class="alert a-success"><i data-lucide="circle-check"></i><div><b>Proposta recebida</b><span class="txt">A Nubank enviou uma proposta. Você tem até sexta para responder.</span></div></div>
+      <div class="alert a-warning"><i data-lucide="triangle-alert"></i><div><b>Orçamento quase no limite</b><span class="txt">Alimentação está em 82%. Faltam 9 dias no mês.</span></div></div>
+      <div class="alert a-danger"><i data-lucide="circle-x"></i><div><b>Conta atrasada</b><span class="txt">A fatura do cartão venceu ontem.</span></div></div>
+      <div><button class="btn btn-secondary" id="toastBtn"><i data-lucide="bell-ring"></i>Mostrar toast</button></div>
+    </div>
+
+    <!-- Dados -->
+    <span class="overline sub">Stat cards</span>
+    <div class="stats reveal">
+      <div class="panel stat"><div class="lbl"><i data-lucide="wallet"></i>Saldo atual</div><div class="numeric-xl">R$ 18.420</div><div class="delta"><i data-lucide="trending-up" class="up"></i><span class="tnum">+12,4%</span>vs. novembro</div></div>
+      <div class="panel stat"><div class="lbl"><i data-lucide="arrow-down-left"></i>Receitas</div><div class="numeric-xl">R$ 9.800</div><div class="delta"><i data-lucide="trending-up" class="up"></i><span class="tnum">+4,1%</span>vs. novembro</div></div>
+      <div class="panel stat"><div class="lbl"><i data-lucide="arrow-up-right"></i>Despesas</div><div class="numeric-xl">R$ 6.215</div><div class="delta"><i data-lucide="trending-down" class="up"></i><span class="tnum">−3,2%</span>vs. novembro</div></div>
+      <div class="panel stat"><div class="lbl"><i data-lucide="send"></i>Candidaturas</div><div class="numeric-xl">24</div><div class="delta"><i data-lucide="calendar" class="t-mute"></i><span class="tnum">5</span>entrevistas marcadas</div></div>
+    </div>
+
+    <span class="overline sub">Tabela — Job Tracker</span>
+    <div class="panel reveal">
+      <div class="table-head">
+        <div class="input search"><i data-lucide="search"></i><input placeholder="Buscar vaga ou empresa"><kbd>⌘K</kbd></div>
+        <div class="row" style="gap:8px"><button class="btn btn-secondary btn-sm"><i data-lucide="filter"></i>Status</button><button class="btn btn-primary btn-sm"><i data-lucide="plus"></i>Nova vaga</button></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Empresa</th><th>Cargo</th><th>Status</th><th>Aplicado em</th><th class="right">Salário</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><div class="company"><span class="logo-sq">NU</span>Nubank</div></td><td class="t-sec">Senior Frontend Engineer</td><td><span class="badge b-success"><i data-lucide="circle-check"></i>Aprovado</span></td><td class="t-mute tnum">28 nov</td><td class="right tnum">R$ 18.000</td><td class="right"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Mais"><i data-lucide="more-horizontal"></i></button></td></tr>
+            <tr><td><div class="company"><span class="logo-sq">IT</span>Itaú</div></td><td class="t-sec">Engenheiro Frontend</td><td><span class="badge b-warning"><i data-lucide="hourglass"></i>Espera</span></td><td class="t-mute tnum">25 nov</td><td class="right tnum">R$ 16.000</td><td class="right"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Mais"><i data-lucide="more-horizontal"></i></button></td></tr>
+            <tr><td><div class="company"><span class="logo-sq">VT</span>Vtex</div></td><td class="t-sec">Frontend Developer</td><td><span class="badge b-p4"><i data-lucide="messages-square"></i>Entrevista</span></td><td class="t-mute tnum">21 nov</td><td class="right tnum">R$ 14.500</td><td class="right"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Mais"><i data-lucide="more-horizontal"></i></button></td></tr>
+            <tr><td><div class="company"><span class="logo-sq">IF</span>iFood</div></td><td class="t-sec">Design Engineer</td><td><span class="badge b-p2"><i data-lucide="puzzle"></i>Teste Lógico</span></td><td class="t-mute tnum">19 nov</td><td class="right tnum">R$ 15.000</td><td class="right"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Mais"><i data-lucide="more-horizontal"></i></button></td></tr>
+            <tr><td><div class="company"><span class="logo-sq">QA</span>QuintoAndar</div></td><td class="t-sec">Frontend Engineer II</td><td><span class="badge b-danger"><i data-lucide="circle-x"></i>Reprovado</span></td><td class="t-mute tnum">10 nov</td><td class="right tnum t-mute">—</td><td class="right"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Mais"><i data-lucide="more-horizontal"></i></button></td></tr>
+            <tr><td><div class="company"><span class="logo-sq">ST</span>Stone</div></td><td class="t-sec">React Developer</td><td><span class="badge b-neutral"><i data-lucide="bookmark"></i>Banco de talentos</span></td><td class="t-mute tnum">02 out</td><td class="right tnum">R$ 12.000</td><td class="right"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Mais"><i data-lucide="more-horizontal"></i></button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ESTADOS ================= -->
+<section class="block" id="estados">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div><span class="overline">04.1 — Estados de interação</span><h2 class="h1">Hover, foco e clique, lado a lado.</h2></div>
+      <p>Cada componente em todos os estados, sem precisar do mouse. A regra geral: o hover <b>aproxima</b> (fundo um degrau acima ou texto mais forte), o foco usa sempre o anel bronze e o clique encolhe 2%. Tudo em 160ms com ease-in-out.</p>
+    </div>
+    <div class="states-groups reveal">
+      <details class="panel state-group" open>
+        <summary><span class="sg-ico"><i data-lucide="mouse-pointer-click"></i></span><span class="h4">Botões</span><span class="caption t-mute">5 componentes</span><i data-lucide="chevron-down" class="sg-chev"></i></summary>
+        <div class="states"><div class="states-grid"><div class="sh">Componente</div><div class="sh">Padrão</div><div class="sh">Hover</div><div class="sh">Foco (Tab)</div><div class="sh">Pressionado / ativo</div><div class="sh">Desabilitado</div><div class="rl"><b>Botão primário</b><span>clareia 1 e 2 degraus</span></div><div><button class="btn btn-primary">Salvar</button></div><div><button class="btn btn-primary is-hover">Salvar</button></div><div><button class="btn btn-primary is-focus">Salvar</button></div><div><button class="btn btn-primary is-active">Salvar</button></div><div><button class="btn btn-primary" disabled>Salvar</button></div><div class="rl"><b>Botão secundário</b><span>fundo surface</span></div><div><button class="btn btn-secondary">Cancelar</button></div><div><button class="btn btn-secondary is-hover">Cancelar</button></div><div><button class="btn btn-secondary is-focus">Cancelar</button></div><div><button class="btn btn-secondary is-active">Cancelar</button></div><div><button class="btn btn-secondary" disabled>Cancelar</button></div><div class="rl"><b>Botão ghost</b><span>ganha fundo</span></div><div><button class="btn btn-ghost"><i data-lucide="pencil"></i>Editar</button></div><div><button class="btn btn-ghost is-hover"><i data-lucide="pencil"></i>Editar</button></div><div><button class="btn btn-ghost is-focus"><i data-lucide="pencil"></i>Editar</button></div><div><button class="btn btn-ghost is-active"><i data-lucide="pencil"></i>Editar</button></div><div><button class="btn btn-ghost" disabled><i data-lucide="pencil"></i>Editar</button></div><div class="rl"><b>Botão perigo</b><span>8% e 16% mais claro</span></div><div><button class="btn btn-danger">Excluir</button></div><div><button class="btn btn-danger is-hover">Excluir</button></div><div><button class="btn btn-danger is-focus">Excluir</button></div><div><button class="btn btn-danger is-active">Excluir</button></div><div><button class="btn btn-danger" disabled>Excluir</button></div><div class="rl"><b>Botão de ícone</b><span>fundo + ícone forte</span></div><div><button class="btn btn-ghost btn-icon" aria-label="Configurações"><i data-lucide="settings"></i></button></div><div><button class="btn btn-ghost btn-icon is-hover" aria-label="Configurações"><i data-lucide="settings"></i></button></div><div><button class="btn btn-ghost btn-icon is-focus" aria-label="Configurações"><i data-lucide="settings"></i></button></div><div><button class="btn btn-ghost btn-icon is-active" aria-label="Configurações"><i data-lucide="settings"></i></button></div><div><button class="btn btn-ghost btn-icon" disabled aria-label="Configurações"><i data-lucide="settings"></i></button></div></div></div>
+      </details>
+      <details class="panel state-group">
+        <summary><span class="sg-ico"><i data-lucide="text-cursor-input"></i></span><span class="h4">Formulário</span><span class="caption t-mute">4 componentes</span><i data-lucide="chevron-down" class="sg-chev"></i></summary>
+        <div class="states"><div class="states-grid"><div class="sh">Componente</div><div class="sh">Padrão</div><div class="sh">Hover</div><div class="sh">Foco (Tab)</div><div class="sh">Pressionado / ativo</div><div class="sh">Desabilitado</div><div class="rl"><b>Campo de texto</b><span>borda + fundo surface</span></div><div><div class="input" style="width:100%"><i data-lucide="search"></i><input placeholder="Buscar" tabindex="-1"></div></div><div><div class="input is-hover" style="width:100%"><i data-lucide="search"></i><input placeholder="Buscar" tabindex="-1"></div></div><div><div class="input is-focus" style="width:100%"><i data-lucide="search"></i><input value="Nubank" tabindex="-1"></div></div><div><span class="na">—</span></div><div><div class="input is-disabled" style="width:100%"><i data-lucide="search"></i><input placeholder="Buscar" disabled></div></div><div class="rl"><b>Checkbox</b><span>fundo de marcado, sem check</span></div><div><label class="check"><input type="checkbox"><span class="box"><i data-lucide="check"></i></span>Recorrente</label></div><div><label class="check is-hover"><input type="checkbox"><span class="box"><i data-lucide="check"></i></span>Recorrente</label></div><div><label class="check"><input type="checkbox"><span class="box is-focus"><i data-lucide="check"></i></span>Recorrente</label></div><div><label class="check"><input type="checkbox" checked><span class="box"><i data-lucide="check"></i></span>Marcado</label></div><div><label class="check" style="opacity:.45;pointer-events:none"><input type="checkbox"><span class="box"><i data-lucide="check"></i></span>Recorrente</label></div><div class="rl"><b>Segmentado</b><span>opção ganha texto forte</span></div><div><div class="segmented"><button class="on" tabindex="-1">Mês</button><button tabindex="-1">Ano</button></div></div><div><div class="segmented"><button class="on" tabindex="-1">Mês</button><button tabindex="-1" style="color:var(--text);background:color-mix(in srgb, var(--surface-raised) 50%, transparent)">Ano</button></div></div><div><div class="segmented"><button class="on" tabindex="-1">Mês</button><button tabindex="-1" class="is-focus">Ano</button></div></div><div><div class="segmented"><button tabindex="-1">Mês</button><button class="on" tabindex="-1">Ano</button></div></div><div><span class="na">—</span></div><div class="rl"><b>Switch</b><span>borda do trilho</span></div><div><label class="switch"><input type="checkbox"><span class="track"></span></label></div><div><label class="switch is-hover"><input type="checkbox"><span class="track"></span></label></div><div><label class="switch"><input type="checkbox"><span class="track is-focus"></span></label></div><div><label class="switch"><input type="checkbox" checked><span class="track"></span>Ligado</label></div><div><label class="switch" style="opacity:.45;pointer-events:none"><input type="checkbox"><span class="track"></span></label></div></div></div>
+      </details>
+      <details class="panel state-group">
+        <summary><span class="sg-ico"><i data-lucide="navigation"></i></span><span class="h4">Navegação</span><span class="caption t-mute">4 componentes</span><i data-lucide="chevron-down" class="sg-chev"></i></summary>
+        <div class="states"><div class="states-grid"><div class="sh">Componente</div><div class="sh">Padrão</div><div class="sh">Hover</div><div class="sh">Foco (Tab)</div><div class="sh">Pressionado / ativo</div><div class="sh">Desabilitado</div><div class="rl"><b>Item de menu</b><span>fundo surface-deep</span></div><div><div class="menu-item" style="pointer-events:none"><i data-lucide="pencil"></i>Editar</div></div><div><div class="menu-item is-hover" style="pointer-events:none"><i data-lucide="pencil"></i>Editar</div></div><div><div class="menu-item is-hover is-focus" style="pointer-events:none;outline-offset:-2px"><i data-lucide="pencil"></i>Editar</div></div><div><span class="na">—</span></div><div><div class="menu-item" style="pointer-events:none;color:var(--text-disabled)"><i data-lucide="pencil"></i>Editar</div></div><div class="rl"><b>Item da sidebar</b><span>fundo + texto forte</span></div><div><div class="nav-item" style="width:100%"><i data-lucide="pie-chart"></i>Orçamentos</div></div><div><div class="nav-item is-hover" style="width:100%"><i data-lucide="pie-chart"></i>Orçamentos</div></div><div><div class="nav-item is-focus" style="width:100%"><i data-lucide="pie-chart"></i>Orçamentos</div></div><div><div class="nav-item on" style="width:100%;margin-left:12px"><i data-lucide="pie-chart"></i>Ativo</div></div><div><span class="na">—</span></div><div class="rl"><b>Aba</b><span>texto escurece</span></div><div><span class="tab" style="pointer-events:none">Aplicadas</span></div><div><span class="tab is-hover" style="pointer-events:none">Aplicadas</span></div><div><span class="tab is-focus" style="pointer-events:none">Aplicadas</span></div><div><span class="tab" aria-selected="true" style="pointer-events:none">Ativa</span></div><div><span class="na">—</span></div><div class="rl"><b>Link</b><span>sublinhado escurece</span></div><div><a href="#" class="link">Ver guia</a></div><div><a href="#" class="link is-hover">Ver guia</a></div><div><a href="#" class="link is-focus">Ver guia</a></div><div><span class="na">—</span></div><div><span style="color:var(--text-disabled)">Ver guia</span></div></div></div>
+      </details>
+      <details class="panel state-group">
+        <summary><span class="sg-ico"><i data-lucide="layout-grid"></i></span><span class="h4">Conteúdo</span><span class="caption t-mute">2 componentes</span><i data-lucide="chevron-down" class="sg-chev"></i></summary>
+        <div class="states"><div class="states-grid"><div class="sh">Componente</div><div class="sh">Padrão</div><div class="sh">Hover</div><div class="sh">Foco (Tab)</div><div class="sh">Pressionado / ativo</div><div class="sh">Desabilitado</div><div class="rl"><b>Linha de tabela</b><span>fundo surface</span></div><div><div class="row-demo"><span class="logo-sq">NU</span>Nubank</div></div><div><div class="row-demo is-hover"><span class="logo-sq">NU</span>Nubank</div></div><div><span class="na">—</span></div><div><span class="na">—</span></div><div><span class="na">—</span></div><div class="rl"><b>Card clicável</b><span>fundo surface + sobe 2px</span></div><div><div class="panel card-demo"><div class="label">Job Tracker</div><div class="caption t-mute">24 vagas</div></div></div><div><div class="panel card-demo is-hover"><div class="label">Job Tracker</div><div class="caption t-mute">24 vagas</div></div></div><div><div class="panel card-demo is-focus"><div class="label">Job Tracker</div><div class="caption t-mute">24 vagas</div></div></div><div><span class="na">—</span></div><div><span class="na">—</span></div></div></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NAVEGAÇÃO E SELEÇÃO ================= -->
+<section class="block" id="selecao">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div><span class="overline">05 — Navegação e seleção</span><h2 class="h1">Abas, menus, datas e telas vazias.</h2></div>
+      <p>Os componentes que todo app precisa. Funcionam com teclado: Tab para focar, setas nos menus e Esc para fechar.</p>
+    </div>
+
+    <!-- Tabs -->
+    <span class="overline sub">Abas</span>
+    <div class="panel reveal" style="padding:8px 24px 24px">
+      <div class="tabs" role="tablist" id="tabs1">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="tp1"><i data-lucide="layers"></i>Todas<span class="count">24</span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tp2"><i data-lucide="send"></i>Aplicadas<span class="count">12</span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tp3"><i data-lucide="calendar"></i>Entrevistas<span class="count">5</span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tp4"><i data-lucide="archive"></i>Arquivadas<span class="count">0</span></button>
+      </div>
+      <div class="tab-panel" id="tp1" role="tabpanel"><p class="body-sm t-sec">24 candidaturas no total. Use abas para dividir a mesma lista por estado. Para trocar a forma de ver (Lista, Quadro), use o controle segmentado.</p></div>
+      <div class="tab-panel" id="tp2" role="tabpanel" hidden><p class="body-sm t-sec">12 candidaturas aguardando resposta. A mais antiga foi enviada há 21 dias.</p></div>
+      <div class="tab-panel" id="tp3" role="tabpanel" hidden><p class="body-sm t-sec">5 entrevistas marcadas. A próxima é terça, às 14h, com a Vtex.</p></div>
+      <div class="tab-panel" id="tp4" role="tabpanel" hidden>
+        <div class="empty compact"><div class="em-ico"><i data-lucide="archive"></i></div><div class="h4" style="margin-bottom:6px">Nada arquivado</div><p style="margin-bottom:0">Vagas recusadas ou encerradas aparecem aqui.</p></div>
+      </div>
+    </div>
+
+    <!-- Dropdowns -->
+    <span class="overline sub">Menus suspensos</span>
+    <div class="panel reveal" style="padding:24px;min-height:320px">
+      <div class="row" style="align-items:flex-start;gap:16px">
+        <div class="dd-wrap">
+          <button class="btn btn-secondary" aria-haspopup="menu" aria-expanded="false">Ações<i data-lucide="chevron-down"></i></button>
+          <div class="menu" role="menu">
+            <button class="menu-item" role="menuitem"><i data-lucide="pencil"></i>Editar<kbd>E</kbd></button>
+            <button class="menu-item" role="menuitem"><i data-lucide="copy"></i>Duplicar<kbd>D</kbd></button>
+            <button class="menu-item" role="menuitem"><i data-lucide="calendar-plus"></i>Agendar entrevista</button>
+            <button class="menu-item" role="menuitem"><i data-lucide="archive"></i>Arquivar</button>
+            <div class="menu-sep"></div>
+            <button class="menu-item danger" role="menuitem"><i data-lucide="trash-2"></i>Excluir<kbd>⌫</kbd></button>
+          </div>
+        </div>
+
+        <div class="dd-wrap" data-multi>
+          <button class="btn btn-secondary btn-filter" aria-haspopup="menu" aria-expanded="false"><i data-lucide="filter" class="f-ico"></i>Status<span class="f-count" id="statusCount" aria-label="filtros ativos"></span></button>
+          <div class="menu" role="menu" style="min-width:240px">
+            <div class="menu-label">Aguardando</div>
+            <button class="menu-item" role="menuitemcheckbox" aria-checked="true"><i data-lucide="hourglass" style="color:var(--warning)"></i>Espera<i data-lucide="check" class="chk"></i></button>
+            <div class="menu-label">Em processo</div>
+            <button class="menu-item" role="menuitemcheckbox" aria-checked="false"><i data-lucide="heart-handshake" style="color:var(--process-1-fg)"></i>Teste Cultural<i data-lucide="check" class="chk"></i></button>
+            <button class="menu-item" role="menuitemcheckbox" aria-checked="true"><i data-lucide="puzzle" style="color:var(--process-2-fg)"></i>Teste Lógico<i data-lucide="check" class="chk"></i></button>
+            <button class="menu-item" role="menuitemcheckbox" aria-checked="false"><i data-lucide="users-round" style="color:var(--process-3-fg)"></i>Dinâmica<i data-lucide="check" class="chk"></i></button>
+            <button class="menu-item" role="menuitemcheckbox" aria-checked="true"><i data-lucide="messages-square" style="color:var(--process-4-bg)"></i>Entrevista<i data-lucide="check" class="chk"></i></button>
+            <div class="menu-label">Fora do fluxo</div>
+            <button class="menu-item" role="menuitemcheckbox" aria-checked="false"><i data-lucide="bookmark" style="color:var(--text-mute)"></i>Banco de talentos<i data-lucide="check" class="chk"></i></button>
+            <button class="menu-item" role="menuitemcheckbox" aria-checked="false"><i data-lucide="log-out" style="color:var(--violet)"></i>Desistência<i data-lucide="check" class="chk"></i></button>
+            <div class="menu-label">Resultado</div>
+            <button class="menu-item" role="menuitemcheckbox" aria-checked="false"><i data-lucide="circle-check" style="color:var(--success)"></i>Aprovado<i data-lucide="check" class="chk"></i></button>
+            <button class="menu-item" role="menuitemcheckbox" aria-checked="false"><i data-lucide="circle-x" style="color:var(--danger)"></i>Reprovado<i data-lucide="check" class="chk"></i></button>
+            <div class="menu-sep"></div>
+            <button class="menu-item" id="clearStatus"><i data-lucide="x"></i>Limpar filtro</button>
+          </div>
+        </div>
+
+        <div class="dd-wrap" data-single id="catSelect">
+          <button class="btn btn-secondary" aria-haspopup="menu" aria-expanded="false" style="min-width:200px;justify-content:flex-start"><i data-lucide="tag"></i><span class="val">Alimentação</span><i data-lucide="chevrons-up-down" style="margin-left:auto;color:var(--text-mute)"></i></button>
+          <div class="menu" role="menu" style="min-width:200px">
+            <button class="menu-item" role="menuitemradio" aria-checked="false"><i data-lucide="home"></i>Moradia<i data-lucide="check" class="chk"></i></button>
+            <button class="menu-item" role="menuitemradio" aria-checked="true"><i data-lucide="shopping-cart"></i>Alimentação<i data-lucide="check" class="chk"></i></button>
+            <button class="menu-item" role="menuitemradio" aria-checked="false"><i data-lucide="car"></i>Transporte<i data-lucide="check" class="chk"></i></button>
+            <button class="menu-item" role="menuitemradio" aria-checked="false"><i data-lucide="music"></i>Lazer<i data-lucide="check" class="chk"></i></button>
+          </div>
+        </div>
+
+        <div class="dd-wrap" style="margin-left:auto">
+          <button class="btn btn-ghost btn-icon" aria-label="Mais opções" aria-haspopup="menu" aria-expanded="false"><i data-lucide="more-horizontal"></i></button>
+          <div class="menu right" role="menu">
+            <button class="menu-item" role="menuitem"><i data-lucide="download"></i>Exportar CSV</button>
+            <button class="menu-item" role="menuitem"><i data-lucide="printer"></i>Imprimir</button>
+            <div class="menu-sep"></div>
+            <button class="menu-item" role="menuitem"><i data-lucide="settings"></i>Configurações<kbd>,</kbd></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Date picker -->
+    <span class="overline sub">Seletor de período</span>
+    <div class="panel reveal" style="padding:24px;min-height:460px">
+      <div class="dd-wrap" id="dp">
+        <button class="btn btn-secondary dp-trigger" aria-haspopup="dialog" aria-expanded="false"><i data-lucide="calendar"></i><span class="val tnum">01 dez — 31 dez 2026</span><i data-lucide="chevron-down" class="chev"></i></button>
+        <div class="menu datepicker" role="dialog" aria-label="Escolher período">
+          <div class="dp-presets" id="dpPresets">
+            <button data-p="today">Hoje</button>
+            <button data-p="7">Últimos 7 dias</button>
+            <button data-p="30">Últimos 30 dias</button>
+            <button data-p="month" class="on">Este mês</button>
+            <button data-p="prev">Mês passado</button>
+            <button data-p="year">Este ano</button>
+          </div>
+          <div class="dp-body">
+            <div class="dp-cal">
+              <div class="dp-head">
+                <button class="btn btn-ghost btn-icon btn-sm" id="dpPrev" aria-label="Mês anterior"><i data-lucide="chevron-left"></i></button>
+                <span class="label" id="dpTitle"></span>
+                <button class="btn btn-ghost btn-icon btn-sm" id="dpNext" aria-label="Próximo mês"><i data-lucide="chevron-right"></i></button>
+              </div>
+              <div class="dp-grid" id="dpGrid"></div>
+            </div>
+            <div class="dp-foot">
+              <span class="caption t-mute tnum" id="dpInfo"></span>
+              <div class="row" style="gap:8px"><button class="btn btn-ghost btn-sm" id="dpCancel">Cancelar</button><button class="btn btn-primary btn-sm" id="dpApply">Aplicar</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty states -->
+    <span class="overline sub">Estados vazios</span>
+    <div class="empty-grid reveal">
+      <div class="panel empty">
+        <div class="em-ico"><i data-lucide="briefcase"></i></div>
+        <div class="h3">Nenhuma candidatura ainda</div>
+        <p>Adicione a primeira vaga para começar a acompanhar envios, entrevistas e propostas em um só lugar.</p>
+        <div class="row" style="justify-content:center"><button class="btn btn-primary"><i data-lucide="plus"></i>Nova vaga</button><button class="btn btn-ghost"><i data-lucide="upload"></i>Importar CSV</button></div>
+      </div>
+      <div class="panel empty compact">
+        <div class="em-ico"><i data-lucide="search-x"></i></div>
+        <div class="h4" style="margin-bottom:6px">Nenhum resultado para “uber”</div>
+        <p>Confira a ortografia ou limpe os filtros.</p>
+        <button class="btn btn-secondary btn-sm"><i data-lucide="x"></i>Limpar filtros</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GRÁFICOS ================= -->
+<section class="block" id="graficos">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div><span class="overline">06 — Gráficos</span><h2 class="h1">Números que se leem rápido.</h2></div>
+      <p>Paleta própria de 6 cores, validada para daltonismo nos dois temas, usada sempre na mesma ordem. Linhas finas, grade discreta, rótulos diretos e detalhes ao passar o mouse. Os dados são de exemplo.</p>
+    </div>
+
+    <div class="overline sub">Paleta de gráficos (ordem fixa)</div>
+    <div class="row reveal" style="gap:8px;margin-bottom:32px" id="chartPalette"></div>
+
+    <div class="charts reveal">
+      <div class="panel chart-card wide">
+        <div class="chart-head">
+          <div><div class="caption">Saldo ao longo de 2026</div><div class="hero-num"><span class="numeric-xl">R$ 18.420</span><span class="badge b-success"><i data-lucide="trending-up"></i>+42% no ano</span></div></div>
+          <div class="segmented"><button>6M</button><button class="on">12M</button></div>
+        </div>
+        <div class="chart" id="chLine"></div>
+      </div>
+
+      <div class="panel chart-card">
+        <div class="chart-head">
+          <div><div class="h4">Receitas x despesas</div><div class="caption">Últimos 6 meses</div></div>
+          <div class="legend"><span><i style="background:var(--chart-income)"></i>Receitas</span><span><i style="background:var(--chart-expense)"></i>Despesas</span></div>
+        </div>
+        <div class="chart" id="chBars"></div>
+        <details class="data-table"><summary><i data-lucide="table-2"></i>Ver como tabela</summary><div id="barsTable"></div></details>
+      </div>
+
+      <div class="panel chart-card">
+        <div class="chart-head">
+          <div><div class="h4">Despesas por categoria</div><div class="caption">Dezembro · R$ 6.215 no total</div></div>
+        </div>
+        <div class="chart" id="chCat"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXEMPLO ================= -->
+<section class="block" id="exemplo">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div><span class="overline">07 — Exemplo</span><h2 class="h1">Sistema de Finanças, montado com o Pontes.</h2></div>
+      <p>Sidebar, cabeçalho, stat cards, lista e orçamentos. Os números são de exemplo. Troque o tema para ver a tela nos dois modos.</p>
+    </div>
+    <div class="window reveal">
+      <div class="window-bar"><i></i><i></i><i></i><span class="url"><i data-lucide="lock" style="width:12px;height:12px"></i>financas.pontes.dev</span></div>
+      <div class="app">
+        <aside class="sidebar" style="display:flex">
+          <div class="brand"><span class="mark">P</span>Finanças</div>
+          <a class="nav-item on" href="#exemplo"><i data-lucide="layout-dashboard"></i>Visão geral</a>
+          <a class="nav-item" href="#exemplo"><i data-lucide="arrow-left-right"></i>Transações<span class="count">128</span></a>
+          <a class="nav-item" href="#exemplo"><i data-lucide="pie-chart"></i>Orçamentos</a>
+          <a class="nav-item" href="#exemplo"><i data-lucide="piggy-bank"></i>Metas</a>
+          <a class="nav-item" href="#exemplo"><i data-lucide="credit-card"></i>Cartões</a>
+          <div class="grp">Projetos</div>
+          <a class="nav-item" href="#exemplo"><i data-lucide="briefcase"></i>Job Tracker</a>
+          <a class="nav-item" href="#exemplo"><i data-lucide="settings"></i>Configurações</a>
+          <div class="user"><span class="avatar">P</span><div><div class="label">Meu perfil</div><div class="caption t-mute">Plano pessoal</div></div></div>
+        </aside>
+        <div class="main">
+          <div class="page-head">
+            <div><div class="caption t-mute">Dezembro de 2026</div><div class="h1">Visão geral</div></div>
+            <div class="row" style="gap:8px">
+              <div class="segmented" id="seg2"><button class="on">Mês</button><button>Trimestre</button><button>Ano</button></div>
+              <button class="btn btn-primary"><i data-lucide="plus"></i>Nova transação</button>
+            </div>
+          </div>
+          <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+            <div class="panel stat"><div class="lbl"><i data-lucide="wallet"></i>Saldo</div><div class="numeric-xl">R$ 18.420</div><div class="delta"><i data-lucide="trending-up" class="up"></i><span class="tnum">+12,4%</span>no mês</div></div>
+            <div class="panel stat"><div class="lbl"><i data-lucide="arrow-down-left"></i>Receitas</div><div class="numeric-xl">R$ 9.800</div><div class="delta"><i data-lucide="trending-up" class="up"></i><span class="tnum">+4,1%</span>no mês</div></div>
+            <div class="panel stat"><div class="lbl"><i data-lucide="arrow-up-right"></i>Despesas</div><div class="numeric-xl">R$ 6.215</div><div class="delta"><i data-lucide="trending-down" class="up"></i><span class="tnum">−3,2%</span>no mês</div></div>
+          </div>
+          <div class="two-col">
+            <div class="panel">
+              <div class="card-head"><span class="h4">Últimas transações</span><button class="btn btn-ghost btn-sm">Ver todas<i data-lucide="arrow-right"></i></button></div>
+              <div class="tx"><span class="ic" style="--c:var(--chart-income)"><i data-lucide="briefcase"></i></span><div class="d"><div class="label">Salário</div><div class="caption t-mute">Receita · 05 dez</div></div><span class="amt in">+ R$ 9.800,00</span></div>
+              <div class="tx"><span class="ic" style="--c:var(--chart-1)"><i data-lucide="home"></i></span><div class="d"><div class="label">Aluguel</div><div class="caption t-mute">Moradia · 05 dez</div></div><span class="amt out">− R$ 2.400,00</span></div>
+              <div class="tx"><span class="ic" style="--c:var(--chart-2)"><i data-lucide="shopping-cart"></i></span><div class="d"><div class="label">Supermercado</div><div class="caption t-mute">Alimentação · 04 dez</div></div><span class="amt out">− R$ 486,30</span></div>
+              <div class="tx"><span class="ic" style="--c:var(--chart-6)"><i data-lucide="car"></i></span><div class="d"><div class="label">Combustível</div><div class="caption t-mute">Transporte · 03 dez</div></div><span class="amt out">− R$ 220,00</span></div>
+              <div class="tx"><span class="ic" style="--c:var(--chart-other)"><i data-lucide="music"></i></span><div class="d"><div class="label">Spotify</div><div class="caption t-mute">Assinaturas · 02 dez</div></div><span class="amt out">− R$ 21,90</span></div>
+            </div>
+            <div class="panel">
+              <div class="card-head"><span class="h4">Orçamentos</span><span class="caption t-mute">9 dias restantes</span></div>
+              <div class="budget"><div class="top"><span class="label">Moradia</span><span class="badge b-success"><i data-lucide="check"></i>No limite</span></div><div class="bar"><div style="width:100%"></div></div><div class="foot tnum"><span>R$ 2.400 de R$ 2.400</span><span>100%</span></div></div>
+              <div class="budget warn"><div class="top"><span class="label">Alimentação</span><span class="badge b-warning"><i data-lucide="triangle-alert"></i>Atenção</span></div><div class="bar"><div style="width:82%"></div></div><div class="foot tnum"><span>R$ 984 de R$ 1.200</span><span>82%</span></div></div>
+              <div class="budget"><div class="top"><span class="label">Transporte</span></div><div class="bar"><div style="width:44%"></div></div><div class="foot tnum"><span>R$ 352 de R$ 800</span><span>44%</span></div></div>
+              <div class="budget over"><div class="top"><span class="label">Lazer</span><span class="badge b-danger"><i data-lucide="alert-circle"></i>Estourou</span></div><div class="bar"><div style="width:100%"></div></div><div class="foot tnum"><span>R$ 640 de R$ 500</span><span>128%</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESPONSIVO ================= -->
+<section class="block" id="responsivo">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div><span class="overline">08 — Responsivo</span><h2 class="h1">Uma interface, três tamanhos.</h2></div>
+      <p>Desenhe primeiro para o desktop, onde os apps são mais usados, e garanta que tudo funcione no celular. O conteúdo nunca some: ele muda de forma. A sidebar vira trilho de ícones e depois barra inferior, e tabelas viram listas.</p>
+    </div>
+
+    <span class="overline sub">Breakpoints</span>
+    <div class="panel reveal table-wrap">
+      <table class="bp-table">
+        <thead><tr><th>Nome</th><th>Largura</th><th>Colunas</th><th>Margem lateral</th><th>Entre seções</th><th>Título h1</th></tr></thead>
+        <tbody>
+          <tr><td><b>mobile</b></td><td class="mono">até 767px</td><td class="tnum">4</td><td class="tnum">16px</td><td class="tnum">32px</td><td class="tnum">28px</td></tr>
+          <tr><td><b>tablet</b></td><td class="mono">768 – 1023px</td><td class="tnum">8</td><td class="tnum">24px</td><td class="tnum">40px</td><td class="tnum">32px</td></tr>
+          <tr><td><b>desktop</b></td><td class="mono">1024 – 1439px</td><td class="tnum">12</td><td class="tnum">32px</td><td class="tnum">48px</td><td class="tnum">36px</td></tr>
+          <tr><td><b>wide</b></td><td class="mono">1440px +</td><td class="tnum">12</td><td class="caption t-mute">conteúdo fixo em 1200px</td><td class="tnum">48px</td><td class="tnum">36px</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <span class="overline sub">O mesmo app nos três tamanhos</span>
+    <div class="devices reveal"><div class="dev"><div class="dev-frame desk"><div class="wf-top"><i style="width:14px"></i><i style="width:40px"></i><i style="width:20px;margin-left:auto"></i></div>
+<div class="wf-body"><div class="wf-side" style="width:20%"><i style="width:60%"></i><i class="on"></i><i></i><i></i><i></i></div>
+<div class="wf-main"><div class="wf-btn" style="width:18%"></div><div class="wf-row" style="grid-template-columns:repeat(3,1fr)"><div class="wf-card"></div><div class="wf-card"></div><div class="wf-card"></div></div>
+<div class="wf-row" style="grid-template-columns:1.5fr 1fr;flex:1"><div class="wf-card tall"></div><div class="wf-card tall"></div></div></div></div></div><div class="dev-meta"><span class="label">Desktop</span><span class="caption t-mute mono">≥ 1024px</span></div></div><div class="dev"><div class="dev-frame tab"><div class="wf-top"><i style="width:14px"></i><i style="width:20px;margin-left:auto"></i></div>
+<div class="wf-body"><div class="wf-side" style="width:16%;align-items:center"><i style="width:8px;height:8px"></i><i class="on" style="width:8px;height:8px"></i><i style="width:8px;height:8px"></i><i style="width:8px;height:8px"></i></div>
+<div class="wf-main"><div class="wf-btn"></div><div class="wf-row" style="grid-template-columns:1fr 1fr"><div class="wf-card"></div><div class="wf-card"></div></div><div class="wf-card"></div>
+<div class="wf-card tall"></div><div class="wf-card tall"></div></div></div></div><div class="dev-meta"><span class="label">Tablet</span><span class="caption t-mute mono">768 – 1023px</span></div></div><div class="dev"><div class="dev-frame mob"><div class="wf-top"><i style="width:10px"></i><i style="width:10px;margin-left:auto"></i></div>
+<div class="wf-body"><div class="wf-main" style="padding:6px"><div class="wf-card"></div><div class="wf-card"></div><div class="wf-card"></div><div class="wf-card tall"></div></div></div>
+<div class="wf-tabbar"><i class="on"></i><i></i><i style="background:var(--primary);border-radius:50%"></i><i></i><i></i></div></div><div class="dev-meta"><span class="label">Celular</span><span class="caption t-mute mono">≤ 767px</span></div></div></div>
+    <p class="caption t-mute" style="margin-top:12px">Redimensione esta janela para ver o exemplo do Sistema de Finanças (seção 07) mudar de verdade: abaixo de 1024px a sidebar vira trilho de ícones e abaixo de 768px ela sai.</p>
+
+    <span class="overline sub">Como cada componente se adapta</span>
+    <div class="resp-rules reveal">
+      <div class="panel dd"><div class="h4"><i data-lucide="layout-panel-left"></i>Estrutura</div><ul>
+        <li><b>Sidebar:</b> 240px no desktop → trilho de 64px só com ícones no tablet → barra inferior com 5 itens no celular (ação principal no centro).</li>
+        <li><b>Header:</b> 64px no desktop e no tablet → 56px no celular. A busca vira ícone que abre em tela cheia.</li>
+        <li><b>Cabeçalho da página:</b> ações à direita do título → abaixo do título no celular, e o botão primário ocupa a largura toda.</li>
+        <li><b>Grades:</b> stat cards 4 → 2 → 1 coluna; duas colunas assimétricas (1.5fr + 1fr) empilham no tablet.</li>
+      </ul></div>
+      <div class="panel dd"><div class="h4"><i data-lucide="smartphone"></i>Componentes</div><ul>
+        <li><b>Tabela:</b> no celular vira lista de cards (empresa + etiqueta em cima, cargo e data embaixo). Nunca rolagem horizontal com dados.</li>
+        <li><b>Menu suspenso e seletor de período:</b> viram painel que sobe de baixo (bottom sheet). O seletor esconde os atalhos e mostra só o calendário.</li>
+        <li><b>Modal:</b> ocupa a largura toda com 16px de margem, e as ações ficam empilhadas (primária em cima).</li>
+        <li><b>Abas:</b> rolam na horizontal sem barra visível. Gráficos mantêm a proporção e reduzem os rótulos do eixo.</li>
+        <li><b>Toque:</b> alvos de no mínimo 44px no celular; botões passam de 40px para 44px.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TOKENS ================= -->
+<section class="block" id="tokens">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div><span class="overline">09 — Tokens</span><h2 class="h1">Espaço, forma e profundidade.</h2></div>
+      <p>Base de 4px. Cantos suaves e consistentes. Sombra só no que flutua.</p>
+    </div>
+    <div class="tok-grid reveal">
+      <div class="panel"><div class="space-list" id="spaceList"></div></div>
+      <div class="panel" style="display:flex;flex-direction:column">
+        <div class="radius-list">
+          <div><div class="sq" style="border-radius:4px"></div>xs · 4<br>checkbox</div>
+          <div><div class="sq" style="border-radius:8px"></div>sm · 8<br>botão, input</div>
+          <div><div class="sq" style="border-radius:12px"></div>md · 12<br>card</div>
+          <div><div class="sq" style="border-radius:16px"></div>lg · 16<br>modal</div>
+          <div><div class="sq" style="border-radius:999px"></div>full<br>selo</div>
+        </div>
+        <div style="padding:0 24px 24px;margin-top:auto">
+          <div class="elev">
+            <div style="background:transparent;border:1px dashed var(--border)">plano</div>
+            <div style="border:1px solid var(--border-soft);box-shadow:var(--shadow-raised)">elevado</div>
+            <div style="box-shadow:var(--shadow-overlay)">flutuante</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <span class="overline sub">Faça e não faça</span>
+    <div class="dd-pairs reveal">
+      <div class="dd-pair-wrap"><div class="label dd-pair-title">Hierarquia de botões</div><div class="dd-pair"><div class="dd-ex do"><div class="dd-stage"><button class="btn btn-secondary" tabindex="-1">Cancelar</button><button class="btn btn-primary" tabindex="-1">Salvar vaga</button></div><div class="dd-verdict"><i data-lucide="circle-check"></i><div><b>Faça</b><span>Um primário por área de ação. O resto fica secundário ou ghost.</span></div></div></div><div class="dd-ex dont"><div class="dd-stage"><button class="btn btn-primary btn-sm" tabindex="-1">Salvar</button><button class="btn btn-primary btn-sm" tabindex="-1">Enviar</button><button class="btn btn-primary btn-sm" tabindex="-1">Exportar</button></div><div class="dd-verdict"><i data-lucide="circle-x"></i><div><b>Não faça</b><span>Três primários competem, e ninguém sabe qual é a ação principal.</span></div></div></div></div></div>
+      <div class="dd-pair-wrap"><div class="label dd-pair-title">Status</div><div class="dd-pair"><div class="dd-ex do"><div class="dd-stage"><span class="badge b-success"><i data-lucide="circle-check"></i>Aprovado</span><span class="badge b-danger"><i data-lucide="circle-x"></i>Reprovado</span></div><div class="dd-verdict"><i data-lucide="circle-check"></i><div><b>Faça</b><span>Cor + ícone + texto. Funciona para daltônicos e até impresso em preto e branco.</span></div></div></div><div class="dd-ex dont"><div class="dd-stage"><span class="dd-dot" style="background:var(--success)"></span><span class="dd-dot" style="background:var(--danger)"></span><span class="dd-dot" style="background:var(--warning)"></span></div><div class="dd-verdict"><i data-lucide="circle-x"></i><div><b>Não faça</b><span>Só a cor não diz nada para quem não distingue verde e vermelho.</span></div></div></div></div></div>
+      <div class="dd-pair-wrap"><div class="label dd-pair-title">Valores de dinheiro</div><div class="dd-pair"><div class="dd-ex do"><div class="dd-stage"><div class="dd-money"><span style="color:var(--success)">+ R$ 9.800,00</span><span style="color:var(--danger)">− R$ 2.400,00</span><span style="color:var(--danger)">− R$ 21,90</span></div></div><div class="dd-verdict"><i data-lucide="circle-check"></i><div><b>Faça</b><span>Sinal + cor, números tabulares e alinhados à direita: as casas se alinham.</span></div></div></div><div class="dd-ex dont"><div class="dd-stage"><div class="dd-money bad"><span style="color:var(--success)">R$ 9.800,00</span><span style="color:var(--danger)">R$ 2.400,00</span><span style="color:var(--danger)">R$ 21,90</span></div></div><div class="dd-verdict"><i data-lucide="circle-x"></i><div><b>Não faça</b><span>Sem sinal e alinhado à esquerda: sem enxergar a cor, a despesa parece receita.</span></div></div></div></div></div>
+      <div class="dd-pair-wrap"><div class="label dd-pair-title">Uso do bronze</div><div class="dd-pair"><div class="dd-ex do"><div class="dd-stage"><div class="dd-nav"><div class="nav-item on"><i data-lucide="layout-dashboard"></i>Visão geral</div><div class="nav-item"><i data-lucide="arrow-left-right"></i>Transações</div></div></div><div class="dd-verdict"><i data-lucide="circle-check"></i><div><b>Faça</b><span>Bronze em detalhes: item ativo, foco, um destaque por tela.</span></div></div></div><div class="dd-ex dont"><div class="dd-stage"><button class="btn btn-lg" tabindex="-1" style="background:var(--accent);color:#fff">Assinar agora</button></div><div class="dd-verdict"><i data-lucide="circle-x"></i><div><b>Não faça</b><span>Como fundo de botão, o bronze vira “dourado de promoção” e perde o valor.</span></div></div></div></div></div>
+      <div class="dd-pair-wrap"><div class="label dd-pair-title">Ícones</div><div class="dd-pair"><div class="dd-ex do"><div class="dd-stage"><div class="dd-icons"><i data-lucide="wallet"></i><i data-lucide="briefcase"></i><i data-lucide="calendar"></i><i data-lucide="settings"></i></div></div><div class="dd-verdict"><i data-lucide="circle-check"></i><div><b>Faça</b><span>Uma biblioteca (Lucide), traço de 1.5px e o mesmo tamanho.</span></div></div></div><div class="dd-ex dont"><div class="dd-stage"><div class="dd-icons mixed"><i data-lucide="wallet" style="stroke-width:3;width:26px;height:26px"></i><span style="font-size:20px">💼</span><i data-lucide="calendar" style="stroke-width:1;width:14px;height:14px"></i><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="9" fill="currentColor"/></svg></div></div><div class="dd-verdict"><i data-lucide="circle-x"></i><div><b>Não faça</b><span>Emoji, ícone preenchido e traços diferentes deixam a interface com cara de amadora.</span></div></div></div></div></div>
+      <div class="dd-pair-wrap"><div class="label dd-pair-title">Contraste e preto</div><div class="dd-pair"><div class="dd-ex do"><div class="dd-stage"><div class="dd-card-sample" style="background:var(--surface-raised);color:var(--text)"><b>Saldo atual</b><span style="color:var(--text-mute)">Atualizado agora</span></div></div><div class="dd-verdict"><i data-lucide="circle-check"></i><div><b>Faça</b><span>Use os tokens <code>text</code> e <code>canvas</code>. O preto do sistema é quente (#0C0C0B).</span></div></div></div><div class="dd-ex dont"><div class="dd-stage"><div class="dd-card-sample" style="background:#000;color:#fff;border-color:#000"><b>Saldo atual</b><span style="color:#777">Atualizado agora</span></div></div><div class="dd-verdict"><i data-lucide="circle-x"></i><div><b>Não faça</b><span>#000 puro e cinza sem token: frio, duro e fora do tema escuro.</span></div></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="brand"><span class="mark">P</span>Pontes Design System</div>
+    <span class="caption t-mute mono">v0.4 · Geist · Lucide · 2026</span>
+  </div>
+</footer>
+
+<!-- Modal -->
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="ico-danger"><i data-lucide="trash-2"></i></div>
+    <div class="h3" id="mTitle">Excluir esta vaga?</div>
+    <p>A candidatura para Senior Frontend Engineer na Nubank e todo o histórico de entrevistas serão apagados. Não dá para desfazer.</p>
+    <div class="actions">
+      <button class="btn btn-secondary" data-close>Cancelar</button>
+      <button class="btn btn-danger" data-close data-toast="Vaga excluída"><i data-lucide="trash-2"></i>Excluir</button>
+    </div>
+  </div>
+</div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const icons = () => window.lucide && lucide.createIcons({ attrs: { "stroke-width": 1.5 } });
+
+  /* ---------- Tema ---------- */
+  const root = document.documentElement;
+  function setTheme(t) {
+    root.dataset.theme = t;
+    localStorage.setItem("pontes-theme", t);
+    const btn = $("#themeBtn");
+    btn.innerHTML = `<i data-lucide="${t === "dark" ? "sun" : "moon"}"></i>`;
+    icons(); renderSwatchState();
+  }
+  const toggleTheme = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+  $("#themeBtn").onclick = toggleTheme;
+  $("#themeBtn2").onclick = toggleTheme;
+
+  /* ---------- Cores ---------- */
+  const palette = {
+    neutral: [
+      ["canvas", "#FFFFFF", "#0C0C0B"], ["surface", "#F7F7F6", "#141412"], ["surface-raised", "#FFFFFF", "#1B1A17"],
+      ["surface-deep", "#EDEDEB", "#23211D"], ["text", "#0C0C0B", "#F2F0EB"], ["text-secondary", "#3F3E3B", "#C9C5BC"],
+      ["text-mute", "#6E6D69", "#8F8A80"], ["text-disabled", "#A8A7A3", "#5A5650"], ["border", "#E3E3E0", "#2C2A25"], ["border-soft", "#EEEEEC", "#201F1B"]
+    ],
+    brand: [
+      ["primary", "#0C0C0B", "#F2F0EB"], ["on-primary", "#FFFFFF", "#0C0C0B"], ["accent", "#8A6A3F", "#C9A46A"],
+      ["accent-hover", "#6B5030", "#DDBD8A"], ["accent-soft", "rgba(138,106,63,.16)", "#2A2218"]
+    ],
+    semantic: [
+      ["success", "#17714A", "#62B98C"], ["warning", "#9A5B0B", "#D9A245"],
+      ["danger", "#C0362C", "#E5736B"], ["info", "#2A58A6", "#82A8DA"]
+    ]
+  };
+  $$(".swatches").forEach(grid => {
+    palette[grid.dataset.group].forEach(([tok, light, dark]) => {
+      const b = document.createElement("button");
+      b.className = "panel swatch";
+      b.innerHTML = `<div class="chip" style="background:var(--${tok})"><span>copiado</span></div>
+        <div class="info"><div class="name">--${tok}</div>
+        <div class="vals"><b data-m="light"><i style="background:${light}"></i>${light}</b><b data-m="dark"><i style="background:${dark}"></i>${dark}</b></div></div>`;
+      b.onclick = () => {
+        navigator.clipboard?.writeText(root.dataset.theme === "dark" ? dark : light);
+        b.classList.add("copied"); setTimeout(() => b.classList.remove("copied"), 1100);
+      };
+      grid.appendChild(b);
+    });
+  });
+  function renderSwatchState() {
+    $$(".swatch .vals b").forEach(b => b.classList.toggle("on", b.dataset.m === root.dataset.theme));
+  }
+
+  /* ---------- Ícones ---------- */
+  ["briefcase","wallet","layout-dashboard","kanban","calendar","send","mail","building-2","trending-up","trending-down",
+   "arrow-up-right","arrow-down-left","piggy-bank","credit-card","receipt","tag","filter","search","plus","settings",
+   "bell","check","x","more-horizontal","pencil","trash-2","download","link","bookmark","clock","pie-chart","sparkles"]
+  .forEach(n => $("#iconGrid").insertAdjacentHTML("beforeend",
+    `<button class="icon-cell" data-n="${n}" title="Copiar nome"><i data-lucide="${n}"></i><span>${n}</span></button>`));
+  $$("#iconGrid .icon-cell").forEach(c => c.onclick = () => {
+    navigator.clipboard?.writeText(c.dataset.n);
+    const s = $("span", c), old = s.textContent; s.textContent = "copiado"; setTimeout(() => s.textContent = old, 900);
+  });
+
+  /* ---------- Espaçamento ---------- */
+  [["1",4],["2",8],["3",12],["4",16],["5",20],["6",24],["8",32],["10",40],["12",48],["16",64],["24",96]].forEach(([n, px]) =>
+    $("#spaceList").insertAdjacentHTML("beforeend",
+      `<div class="space-row"><span>${n}</span><span>${px}px</span><div class="bar" style="width:${px * 2.4}px"></div></div>`));
+
+  /* ---------- Controles segmentados ---------- */
+  $$(".segmented").forEach(seg => $$("button", seg).forEach(b => b.onclick = () => {
+    $$("button", seg).forEach(x => x.classList.remove("on")); b.classList.add("on");
+  }));
+
+  /* ---------- Botão carregando ---------- */
+  $("#loadBtn").onclick = function () {
+    const html = this.innerHTML, w = this.offsetWidth;
+    this.style.width = w + "px"; this.disabled = true;
+    this.innerHTML = `<span class="spinner"></span>Salvando…`;
+    setTimeout(() => { this.innerHTML = html; this.disabled = false; this.style.width = ""; icons(); toast("Alterações salvas"); }, 1400);
+  };
+
+  /* ---------- Toast ---------- */
+  function toast(msg) {
+    const t = document.createElement("div");
+    t.className = "toast";
+    t.innerHTML = `<span class="ok"><i data-lucide="check"></i></span>${msg}<button class="undo"><i data-lucide="undo-2"></i>Desfazer</button>`;
+    $("#toasts").appendChild(t); icons();
+    const kill = () => { t.classList.add("out"); setTimeout(() => t.remove(), 200); };
+    $(".undo", t).onclick = kill; setTimeout(kill, 4000);
+  }
+  $("#toastBtn").onclick = () => toast("Transação adicionada");
+
+  /* ---------- Modal ---------- */
+  const ov = $("#overlay");
+  const modal = open => { ov.classList.toggle("open", open); ov.setAttribute("aria-hidden", !open); };
+  $("#openModal").onclick = () => modal(true);
+  $$("[data-close]").forEach(b => b.onclick = () => { modal(false); if (b.dataset.toast) toast(b.dataset.toast); });
+  ov.onclick = e => { if (e.target === ov) modal(false); };
+  document.addEventListener("keydown", e => { if (e.key === "Escape") modal(false); });
+
+  /* ---------- Revelar ao rolar ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.08 });
+  $$(".reveal").forEach(el => io.observe(el));
+
+  /* ---------- Abas ---------- */
+  $$('[role="tablist"]').forEach(list => {
+    const tabs = $$('[role="tab"]', list);
+    const select = t => {
+      tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+      t.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.onclick = () => select(t);
+      t.onkeydown = e => {
+        if (e.key === "ArrowRight") select(tabs[(i + 1) % tabs.length]);
+        if (e.key === "ArrowLeft") select(tabs[(i - 1 + tabs.length) % tabs.length]);
+      };
+    });
+  });
+
+  /* ---------- Filtro ativo: botão destacado + ícone preenchido + contador ---------- */
+  function syncFilter(wrap) {
+    const btn = wrap.firstElementChild;
+    const n = $$('[role="menuitemcheckbox"][aria-checked="true"]', wrap).length;
+    btn.classList.toggle("is-filtered", n > 0);
+    $(".f-count", btn).textContent = n || "";
+    btn.setAttribute("aria-label", n ? `Status, ${n} filtros ativos` : "Status, sem filtro");
+    const clear = $("#clearStatus", wrap); if (clear) clear.disabled = !n;
+  }
+  $$(".dd-wrap[data-multi]").forEach(syncFilter);
+
+  /* ---------- Menus suspensos ---------- */
+  const closeAll = except => $$(".dd-wrap.open").forEach(w => { if (w !== except) { w.classList.remove("open"); w.firstElementChild.setAttribute("aria-expanded", "false"); } });
+  $$(".dd-wrap").forEach(wrap => {
+    const trigger = wrap.firstElementChild, menu = $(".menu", wrap);
+    const items = () => $$(".menu-item", menu);
+    const open = () => { closeAll(wrap); wrap.classList.add("open"); trigger.setAttribute("aria-expanded", "true"); if (wrap.id === "dp") dpOpen(); };
+    const close = () => { wrap.classList.remove("open"); trigger.setAttribute("aria-expanded", "false"); };
+    wrap._close = close;
+    trigger.onclick = e => { e.stopPropagation(); wrap.classList.contains("open") ? close() : open(); };
+    trigger.onkeydown = e => { if (e.key === "ArrowDown" && items().length) { e.preventDefault(); open(); items()[0].focus(); } };
+    menu.onclick = e => e.stopPropagation();
+    menu.onkeydown = e => {
+      const list = items(), i = list.indexOf(document.activeElement);
+      if (e.key === "ArrowDown") { e.preventDefault(); list[(i + 1) % list.length]?.focus(); }
+      if (e.key === "ArrowUp") { e.preventDefault(); list[(i - 1 + list.length) % list.length]?.focus(); }
+      if (e.key === "Escape") { close(); trigger.focus(); }
+    };
+    items().forEach(it => it.addEventListener("click", () => {
+      if (wrap.hasAttribute("data-multi")) {
+        const checks = items().filter(x => x.getAttribute("role") === "menuitemcheckbox");
+        if (it.id === "clearStatus") checks.forEach(x => x.setAttribute("aria-checked", "false"));
+        else it.setAttribute("aria-checked", it.getAttribute("aria-checked") !== "true");
+        syncFilter(wrap);
+        return;
+      }
+      if (wrap.hasAttribute("data-single")) {
+        items().forEach(x => x.setAttribute("aria-checked", x === it));
+        $(".val", trigger).textContent = it.textContent.trim();
+        const ic = $(".cat-ic", it), tic = $(".cat-ic", trigger);
+        if (ic && tic) tic.replaceWith(ic.cloneNode(true));
+      }
+      close(); trigger.focus();
+    }));
+  });
+  document.addEventListener("click", () => closeAll());
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
+
+  /* ---------- Seletor de período ---------- */
+  const MES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  const MES_LONGO = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  const TODAY = new Date(2026, 11, 5);
+  const sameDay = (a, b) => a && b && a.toDateString() === b.toDateString();
+  const fmtD = d => `${String(d.getDate()).padStart(2, "0")} ${MES[d.getMonth()]}`;
+  const dp = { start: new Date(2026, 11, 1), end: new Date(2026, 11, 31), view: new Date(2026, 11, 1), saved: null, preset: "month" };
+  function dpOpen() { dp.saved = { start: dp.start, end: dp.end, preset: dp.preset }; dp.view = new Date(dp.start.getFullYear(), dp.start.getMonth(), 1); dpRender(); }
+  function dpRender() {
+    const y = dp.view.getFullYear(), m = dp.view.getMonth();
+    $("#dpTitle").textContent = `${MES_LONGO[m]} ${y}`;
+    const first = new Date(y, m, 1), startOffset = first.getDay();
+    let html = ["D","S","T","Q","Q","S","S"].map(w => `<span class="wd">${w}</span>`).join("");
+    for (let i = 0; i < 42; i++) {
+      const d = new Date(y, m, 1 - startOffset + i);
+      const cls = ["day"];
+      if (d.getMonth() !== m) cls.push("out");
+      if (sameDay(d, TODAY)) cls.push("today");
+      if (sameDay(d, dp.start)) cls.push("start");
+      if (sameDay(d, dp.end)) cls.push("end");
+      if (dp.start && dp.end && d > dp.start && d < dp.end) cls.push("in-range");
+      html += `<button class="${cls.join(" ")}" data-t="${d.getTime()}" aria-label="${d.toLocaleDateString("pt-BR")}">${d.getDate()}</button>`;
+    }
+    $("#dpGrid").innerHTML = html;
+    $$("#dpGrid .day").forEach(b => b.onclick = () => {
+      const d = new Date(+b.dataset.t);
+      if (!dp.start || dp.end) { dp.start = d; dp.end = null; }
+      else if (d < dp.start) { dp.end = dp.start; dp.start = d; }
+      else dp.end = d;
+      dp.preset = null; dpRender();
+    });
+    $$("#dpPresets button").forEach(b => b.classList.toggle("on", b.dataset.p === dp.preset));
+    const days = dp.end ? Math.round((dp.end - dp.start) / 864e5) + 1 : 1;
+    $("#dpInfo").textContent = dp.end ? `${fmtD(dp.start)} — ${fmtD(dp.end)} · ${days} dias` : `${fmtD(dp.start)} · escolha o fim`;
+  }
+  $("#dpPrev").onclick = () => { dp.view = new Date(dp.view.getFullYear(), dp.view.getMonth() - 1, 1); dpRender(); };
+  $("#dpNext").onclick = () => { dp.view = new Date(dp.view.getFullYear(), dp.view.getMonth() + 1, 1); dpRender(); };
+  $$("#dpPresets button").forEach(b => b.onclick = () => {
+    const t = TODAY, p = b.dataset.p;
+    const map = {
+      today: [t, t],
+      "7": [new Date(t.getFullYear(), t.getMonth(), t.getDate() - 6), t],
+      "30": [new Date(t.getFullYear(), t.getMonth(), t.getDate() - 29), t],
+      month: [new Date(t.getFullYear(), t.getMonth(), 1), new Date(t.getFullYear(), t.getMonth() + 1, 0)],
+      prev: [new Date(t.getFullYear(), t.getMonth() - 1, 1), new Date(t.getFullYear(), t.getMonth(), 0)],
+      year: [new Date(t.getFullYear(), 0, 1), new Date(t.getFullYear(), 11, 31)]
+    };
+    [dp.start, dp.end] = map[p]; dp.preset = p;
+    dp.view = new Date(dp.end.getFullYear(), dp.end.getMonth(), 1); dpRender();
+  });
+  $("#dpCancel").onclick = () => { Object.assign(dp, dp.saved); $("#dp")._close(); };
+  $("#dpApply").onclick = () => {
+    if (!dp.end) dp.end = dp.start;
+    const y1 = dp.start.getFullYear(), y2 = dp.end.getFullYear();
+    $("#dp .val").textContent = sameDay(dp.start, dp.end) ? `${fmtD(dp.start)} ${y1}` : `${fmtD(dp.start)}${y1 !== y2 ? " " + y1 : ""} — ${fmtD(dp.end)} ${y2}`;
+    $("#dp")._close(); toast("Período aplicado");
+  };
+
+  /* ---------- Gráficos ---------- */
+  const brl = v => "R$ " + v.toLocaleString("pt-BR");
+  const kfmt = v => v === 0 ? "0" : (v / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "k";
+  const roundTop = (x, y, w, h, r) => { r = Math.min(r, w / 2, h); return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`; };
+  const roundRight = (x, y, w, h, r) => { r = Math.min(r, h / 2, w); return `M${x},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x}Z`; };
+  function tipFor(chart) {
+    let t = $(".chart-tip", chart);
+    if (!t) { t = document.createElement("div"); t.className = "chart-tip"; chart.appendChild(t); }
+    return {
+      show(html, x, y) {
+        t.innerHTML = html; t.classList.add("on");
+        const w = t.offsetWidth, W = chart.clientWidth;
+        const left = x + 14 + w > W ? x - 14 - w : x + 14;
+        t.style.left = Math.max(0, left) + "px";
+        t.style.top = Math.max(0, y - t.offsetHeight - 10) + "px";
+      },
+      hide() { t.classList.remove("on"); }
+    };
+  }
+
+  // Paleta
+  ["Azul","Laranja","Água","Amarelo","Rosa","Violeta"].forEach((n, i) =>
+    $("#chartPalette").insertAdjacentHTML("beforeend",
+      `<span class="badge b-neutral" style="height:28px;padding:0 10px"><i style="width:10px;height:10px;border-radius:3px;display:inline-block;background:var(--chart-${i + 1})"></i>${i + 1} · ${n}</span>`));
+
+  // 1. Linha — saldo
+  const saldo = { labels: MES, values: [12980, 13420, 13100, 14050, 14800, 14520, 15300, 15950, 16400, 16880, 17520, 18420] };
+  let lineRange = 12;
+  function drawLine() {
+    const el = $("#chLine"), W = el.clientWidth, H = 240, P = { l: 44, r: 12, t: 12, b: 28 };
+    const labels = saldo.labels.slice(-lineRange), vals = saldo.values.slice(-lineRange);
+    const yMin = Math.floor(Math.min(...vals) / 2500) * 2500, yMax = Math.ceil(Math.max(...vals) / 2500) * 2500;
+    const iw = W - P.l - P.r, ih = H - P.t - P.b;
+    const x = i => P.l + (vals.length === 1 ? iw / 2 : i * iw / (vals.length - 1));
+    const y = v => P.t + ih - (v - yMin) / (yMax - yMin) * ih;
+    let g = "";
+    for (let v = yMin; v <= yMax; v += 2500) g += `<line class="grid" x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${P.l - 8}" y="${y(v) + 4}" text-anchor="end">${kfmt(v)}</text>`;
+    labels.forEach((l, i) => g += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${l}</text>`);
+    const line = vals.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join("");
+    const area = `${line}L${x(vals.length - 1)},${P.t + ih}L${x(0)},${P.t + ih}Z`;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Linha do saldo mensal em 2026, de ${brl(vals[0])} a ${brl(vals[vals.length - 1])}">
+      <defs><linearGradient id="gradArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="stop1" stop-opacity="0.16"/><stop offset="1" class="stop1" stop-opacity="0"/></linearGradient></defs>
+      ${g}<line class="axis" x1="${P.l}" x2="${W - P.r}" y1="${P.t + ih}" y2="${P.t + ih}"/>
+      <path class="area1" d="${area}"/><path class="l1" d="${line}"/>
+      <line class="xhair" y1="${P.t}" y2="${P.t + ih}"/><circle class="xdot" r="5"/>
+      <rect class="hit" x="${P.l}" y="${P.t}" width="${iw}" height="${ih}"/></svg>`;
+    const tip = tipFor(el), hit = $(".hit", el), xh = $(".xhair", el), dot = $(".xdot", el);
+    hit.onmousemove = e => {
+      const r = el.getBoundingClientRect(), mx = e.clientX - r.left;
+      const i = Math.max(0, Math.min(vals.length - 1, Math.round((mx - P.l) / (iw / (vals.length - 1)))));
+      xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.style.opacity = 1;
+      dot.setAttribute("cx", x(i)); dot.setAttribute("cy", y(vals[i])); dot.style.opacity = 1;
+      const prev = i ? vals[i] - vals[i - 1] : null;
+      tip.show(`<div class="t">${labels[i]} 2026</div><div class="r"><span><i style="background:var(--chart-1)"></i>Saldo</span><b>${brl(vals[i])}</b></div>` +
+        (prev !== null ? `<div class="r"><span>vs. mês anterior</span><b>${prev >= 0 ? "+" : "−"} ${brl(Math.abs(prev))}</b></div>` : ""), x(i), y(vals[i]));
+    };
+    hit.onmouseleave = () => { tip.hide(); xh.style.opacity = 0; dot.style.opacity = 0; };
+  }
+  $$("#graficos .segmented button").forEach(b => b.addEventListener("click", () => { lineRange = b.textContent === "6M" ? 6 : 12; drawLine(); }));
+
+  // 2. Barras agrupadas — receitas x despesas
+  const rx = { labels: ["jul","ago","set","out","nov","dez"], rec: [9200, 9200, 9400, 9400, 9400, 9800], des: [7100, 6650, 6980, 6420, 6420, 6215] };
+  function drawBars() {
+    const el = $("#chBars"), W = el.clientWidth, H = 240, P = { l: 36, r: 4, t: 22, b: 28 };
+    const iw = W - P.l - P.r, ih = H - P.t - P.b, yMax = 10000, n = rx.labels.length;
+    const gw = iw / n, GAP = 6, bw = Math.min(20, (gw * 0.56 - GAP) / 2);
+    const y = v => P.t + ih - v / yMax * ih;
+    let g = "";
+    for (let v = 0; v <= yMax; v += 2500) g += `<line class="grid" x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${P.l - 8}" y="${y(v) + 4}" text-anchor="end">${kfmt(v)}</text>`;
+    let bands = "", bars = "", hits = "";
+    rx.labels.forEach((l, i) => {
+      const cx = P.l + gw * i + gw / 2, x1 = cx - bw - GAP / 2, x2 = cx + GAP / 2;
+      bands += `<rect class="hover-band" data-i="${i}" x="${P.l + gw * i + 4}" y="${P.t}" width="${gw - 8}" height="${ih}" rx="6"/>`;
+      bars += `<path class="inc" d="${roundTop(x1, y(rx.rec[i]), bw, P.t + ih - y(rx.rec[i]), 4)}"/><path class="exp" d="${roundTop(x2, y(rx.des[i]), bw, P.t + ih - y(rx.des[i]), 4)}"/>`;
+      g += `<text x="${cx}" y="${H - 8}" text-anchor="middle">${l}</text>`;
+      hits += `<rect class="hit" data-i="${i}" x="${P.l + gw * i}" y="${P.t}" width="${gw}" height="${ih}"/>`;
+    });
+    const last = n - 1, cxl = P.l + gw * last + gw / 2;
+    const direct = `<text class="val" x="${cxl - GAP / 2}" y="${y(rx.rec[last]) - 10}" text-anchor="end">${kfmt(rx.rec[last])}</text><text class="val" x="${cxl + GAP / 2}" y="${y(rx.des[last]) - 10}" text-anchor="start">${kfmt(rx.des[last])}</text>`;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Receitas e despesas de julho a dezembro">${g}${bands}<line class="axis" x1="${P.l}" x2="${W - P.r}" y1="${P.t + ih}" y2="${P.t + ih}"/>${bars}${direct}${hits}</svg>`;
+    const tip = tipFor(el);
+    $$(".hit", el).forEach(h => {
+      const i = +h.dataset.i, band = $(`.hover-band[data-i="${i}"]`, el);
+      h.onmouseenter = () => {
+        band.classList.add("on");
+        const saldoM = rx.rec[i] - rx.des[i];
+        tip.show(`<div class="t">${rx.labels[i]} 2026</div>
+          <div class="r"><span><i style="background:var(--chart-income)"></i>Receitas</span><b>${brl(rx.rec[i])}</b></div>
+          <div class="r"><span><i style="background:var(--chart-expense)"></i>Despesas</span><b>${brl(rx.des[i])}</b></div>
+          <div class="r" style="border-top:1px solid var(--border-soft);padding-top:6px;margin-top:6px"><span>Sobrou</span><b>${brl(saldoM)}</b></div>`,
+          P.l + gw * i + gw / 2, y(rx.rec[i]));
+      };
+      h.onmouseleave = () => { band.classList.remove("on"); tip.hide(); };
+    });
+  }
+  $("#barsTable").innerHTML = `<table><thead><tr><th>Mês</th><th class="right">Receitas</th><th class="right">Despesas</th></tr></thead><tbody>${rx.labels.map((l, i) => `<tr><td>${l}</td><td class="right tnum">${brl(rx.rec[i])}</td><td class="right tnum">${brl(rx.des[i])}</td></tr>`).join("")}</tbody></table>`;
+
+  // 3. Barras horizontais — categorias
+  // Cor fixa por categoria (segue a categoria, nunca a posição no ranking). Máx. 6 cores; o resto vira "Outros".
+  const CAT_COLOR = { "Moradia": "var(--chart-1)", "Alimentação": "var(--chart-2)", "Saúde": "var(--chart-3)", "Lazer": "var(--chart-4)", "Educação": "var(--chart-5)", "Transporte": "var(--chart-6)" };
+  const rawCats = [["Moradia", 2400], ["Alimentação", 984], ["Saúde", 780], ["Lazer", 640], ["Educação", 639], ["Assinaturas", 420], ["Transporte", 352]];
+  const named = rawCats.filter(c => CAT_COLOR[c[0]]), rest = rawCats.filter(c => !CAT_COLOR[c[0]]);
+  // Sem cor própria: se for só uma, mantém o nome (em cinza); se forem várias, viram "Outros"
+  const cats = [...named.sort((a, b) => b[1] - a[1]), ...(rest.length === 1 ? rest : rest.length ? [["Outros", rest.reduce((s, c) => s + c[1], 0), rest.map(c => c[0])]] : [])];
+  const catTotal = cats.reduce((s, c) => s + c[1], 0);
+  function drawCat() {
+    const el = $("#chCat"), W = el.clientWidth, row = 34, H = cats.length * row, L = 96, R = 64;
+    const max = cats[0][1], bw = W - L - R;
+    let s = "";
+    cats.forEach(([n, v], i) => {
+      const yy = i * row, w = Math.max(2, v / max * bw);
+      s += `<rect class="hover-band" data-i="${i}" x="0" y="${yy + 2}" width="${W}" height="${row - 4}" rx="6"/>
+        <text x="${L - 10}" y="${yy + row / 2 + 4}" text-anchor="end" style="font-family:var(--font-ui);font-size:13px;fill:var(--text-secondary)">${n}</text>
+        <path style="fill:${CAT_COLOR[n] || "var(--chart-other)"}" d="${roundRight(L, yy + row / 2 - 6, w, 12, 4)}"/>
+        <text class="val" x="${L + w + 8}" y="${yy + row / 2 + 4}">${brl(v)}</text>
+        <rect class="hit" data-i="${i}" x="0" y="${yy}" width="${W}" height="${row}"/>`;
+    });
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Despesas de dezembro por categoria">${s}</svg>`;
+    const tip = tipFor(el);
+    $$(".hit", el).forEach(h => {
+      const i = +h.dataset.i, band = $(`.hover-band[data-i="${i}"]`, el), [n, v, parts] = cats[i];
+      h.onmouseenter = () => { band.classList.add("on"); tip.show(`<div class="t">${n}</div>${parts ? `<div class="r"><span>Inclui</span><b>${parts.join(", ")}</b></div>` : ""}<div class="r"><span>Gasto</span><b>${brl(v)}</b></div><div class="r"><span>Do total</span><b>${(v / catTotal * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%</b></div>`, L + v / max * bw, i * row + 6); };
+      h.onmouseleave = () => { band.classList.remove("on"); tip.hide(); };
+    });
+  }
+
+  const drawAll = () => { drawLine(); drawBars(); drawCat(); };
+  new ResizeObserver(() => requestAnimationFrame(drawAll)).observe($("#graficos .charts"));
+
+  setTheme(root.dataset.theme);
+</script>
+</body>
+</html>

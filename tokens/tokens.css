@@ -1,0 +1,180 @@
+/* =============================================================
+   Pontes Design System — tokens (v0.4)
+   Fonte única da verdade. Importe uma vez no app:
+     import "@/styles/tokens.css";
+   Tema: <html data-theme="light|dark">
+   ============================================================= */
+
+/* ---------- Tema claro ---------- */
+:root,
+[data-theme="light"] {
+  --canvas: #FFFFFF;
+  --surface: #F7F7F6;
+  --surface-raised: #FFFFFF;
+  --surface-deep: #EDEDEB;
+
+  --text: #0C0C0B;
+  --text-secondary: #3F3E3B;
+  --text-mute: #6E6D69;
+  --text-disabled: #A8A7A3;
+
+  --border: #E3E3E0;
+  --border-soft: #EEEEEC;
+
+  --primary: #0C0C0B;
+  --on-primary: #FFFFFF;
+  --primary-hover: #2A2926;
+  --primary-active: #45443F; /* pressionado: um degrau além do hover */
+  --surface-press: #E2E2DF;   /* pressionado de ghost / ícone */
+
+  --accent: #8A6A3F;
+  --accent-hover: #6B5030;
+  --accent-soft: rgba(138, 106, 63, 0.16);
+
+  --success: #17714A;
+  --warning: #9A5B0B;
+  --danger: #C0362C;
+  --info: #2A58A6;
+
+  /* Alertas: no claro, fundo branco + borda */
+  --success-soft: #FFFFFF;
+  --warning-soft: #FFFFFF;
+  --danger-soft: #FFFFFF;
+  --info-soft: #FFFFFF;
+  --status-border: #E3E3E0;
+
+  /* Selos de status: 12% da cor sobre branco */
+  --success-tint: #E3EEE9;
+  --warning-tint: #F3EBE2;
+  --danger-tint: #F7E7E6;
+  --info-tint: #E5EBF4;
+
+  /* Etapas "em processo" do JAT: o azul fica mais intenso conforme avança */
+  --process-1-bg: #EDF1F8; --process-1-fg: #2A58A6; /* Teste Cultural */
+  --process-2-bg: #DCE5F4; --process-2-fg: #244C91; /* Teste Lógico   */
+  --process-3-bg: #C5D4EE; --process-3-fg: #1C3C74; /* Dinâmica       */
+  --process-4-bg: #2A58A6; --process-4-fg: #FFFFFF; /* Entrevista     */
+
+  /* Etiqueta especial: Desistência (JAT) */
+  --violet: #5E41D4;
+  --violet-tint: #ECE8FB;
+
+  /* Gráficos — paleta categórica validada (ordem fixa, nunca reciclar) */
+  --chart-1: #2F6FD0; /* azul    */
+  --chart-2: #DF6F2E; /* laranja */
+  --chart-3: #0FA58A; /* água    */
+  --chart-4: #D99A0B; /* amarelo — < 3:1 no claro: exige rótulo direto */
+  --chart-5: #DE77A3; /* rosa    — < 3:1 no claro: exige rótulo direto */
+  --chart-6: #6A4CE2; /* violeta */
+  --chart-income: #17714A;  /* receitas: verde (mesmo sentido de success) */
+  --chart-expense: #C0362C; /* despesas: vermelho (par com verde validado no limite: exige legenda + ordem fixa + rótulo) */
+  --chart-other: #A8A7A3;   /* "Outros" */
+  --chart-grid: #EEEEEC;
+  --chart-axis: #D4D4D0;
+
+  --shadow-raised: 0 1px 2px rgba(20, 19, 15, 0.05);
+  --shadow-overlay: 0 1px 2px rgba(20, 19, 15, 0.06), 0 12px 32px rgba(20, 19, 15, 0.10);
+  --overlay-bg: rgba(20, 19, 15, 0.40);
+
+  color-scheme: light;
+}
+
+/* ---------- Tema escuro ---------- */
+[data-theme="dark"] {
+  --canvas: #0C0C0B;
+  --surface: #141412;
+  --surface-raised: #1B1A17;
+  --surface-deep: #23211D;
+
+  --text: #F2F0EB;
+  --text-secondary: #C9C5BC;
+  --text-mute: #8F8A80;
+  --text-disabled: #5A5650;
+
+  --border: #2C2A25;
+  --border-soft: #201F1B;
+
+  --primary: #F2F0EB;
+  --on-primary: #0C0C0B;
+  --primary-hover: #D9D5CC;
+  --primary-active: #C2BEB4;
+  --surface-press: #2E2C27;
+
+  --accent: #C9A46A;
+  --accent-hover: #DDBD8A;
+  --accent-soft: #2A2218;
+
+  --success: #62B98C;
+  --warning: #D9A245;
+  --danger: #E5736B;
+  --info: #82A8DA;
+
+  --success-soft: #14241B;
+  --warning-soft: #2A2010;
+  --danger-soft: #2C1715;
+  --info-soft: #141E2B;
+  --status-border: transparent;
+
+  --success-tint: #14241B;
+  --warning-tint: #2A2010;
+  --danger-tint: #2C1715;
+  --info-tint: #141E2B;
+
+  --process-1-bg: #141E2B; --process-1-fg: #82A8DA;
+  --process-2-bg: #1B2A42; --process-2-fg: #9DBDE8;
+  --process-3-bg: #243A5C; --process-3-fg: #BCD3F2;
+  --process-4-bg: #82A8DA; --process-4-fg: #0C0C0B;
+
+  --violet: #A898F0;
+  --violet-tint: #1E1830;
+
+  --chart-1: #4A8CEB;
+  --chart-2: #E2702E;
+  --chart-3: #13AD8F;
+  --chart-4: #C68A08;
+  --chart-5: #E2669A;
+  --chart-6: #9887EF;
+  --chart-income: #4CA67A;
+  --chart-expense: #E85A50;
+  --chart-other: #5A5650;
+  --chart-grid: #26241F;
+  --chart-axis: #3A3832;
+
+  --shadow-raised: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --shadow-overlay: 0 0 0 1px #2C2A25, 0 16px 40px rgba(0, 0, 0, 0.5);
+  --overlay-bg: rgba(0, 0, 0, 0.6);
+
+  color-scheme: dark;
+}
+
+/* ---------- Tokens independentes de tema ---------- */
+:root {
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-ui: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --r-none: 0px;
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-full: 9999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  --fast: 160ms;
+  --base: 200ms;
+  --slow: 400ms;
+  --ease: ease-in-out; /* hover, foco e cliques */
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+}
