@@ -533,6 +533,7 @@ Em filtros e menus, as etiquetas aparecem agrupadas por momento, nessa mesma ord
 - **Busca global:** input com ícone e atalho `⌘K` à direita.
 - **Header do app:** acompanha o tema, com fundo `surface` (`#F7F7F6` no claro e `#141412` no escuro) a 94% e desfoque, para se destacar levemente do `canvas`. Fica fixo no topo, com 64px de altura e borda inferior `border-soft`.
 - **Footer:** fundo `surface` nos dois temas, borda superior `border-soft` e padding vertical de 48px, combinando com o header.
+- **Seletor de idioma:** no header, à esquerda do botão de tema. É um botão ghost `sm` com o ícone `globe`, o código do idioma atual em Geist Mono (`PT` / `EN`) e um chevron. Abre um menu alinhado à direita com o rótulo "Idioma" e dois itens `menuitemradio`. Cada item mostra o nome do idioma escrito nele mesmo ("Português (Brasil)", "English (US)"), que nunca é traduzido, a tag `PT-BR` / `EN-US` em mono e o check no idioma ativo. A troca é imediata, sem recarregar a página.
 
 ### Abas
 - Linha inferior de 1px `border-soft`. Aba de 40px, `label`, ícone de 16px opcional e contador em mono.
@@ -770,6 +771,22 @@ Arquivos em `tokens/`:
 ```
 
 Tema: `<html data-theme="dark">`. Salve a escolha em `localStorage` e aplique antes do primeiro paint (script inline no `<head>`) para a tela não piscar.
+
+### Idiomas (pt-BR / en-US)
+
+Não use a tradução automática do navegador. Ela traduz nomes próprios, quebra números e não sabe que "R$ 1.290,00" vira "R$1,290.00". Use uma página só com arquivos de mensagens por idioma:
+
+- **Idioma inicial:** a escolha salva (`localStorage`), depois o idioma do navegador, depois `pt-BR`.
+- **Ao trocar:** atualize `<html lang>` e o `<title>`. Datas, meses e dinheiro seguem o idioma: `05 dez` vira `Dec 05`, `−3,2%` vira `−3.2%`, e os dias da semana do calendário mudam de `D S T Q Q S S` para `S M T W T F S`.
+- **Nunca traduza:** nomes de idioma no seletor, nomes próprios (empresas, Geist, Lucide) e nomes de tokens.
+- **No HTML de demonstração:** `i18n/en.js` é o dicionário (o texto em português é a chave). `i18n/i18n.js` traduz textos e os atributos `aria-label`, `placeholder` e `title`. Um `MutationObserver` traduz também o que o JS cria depois (gráficos, tooltips, toasts). Para ignorar um trecho, marque com `data-no-i18n`.
+- **No React:** use `react-i18next` (ou `next-intl` no Next.js) com `messages/pt-BR.json` e `messages/en-US.json`. Formate números e datas com `Intl.NumberFormat` e `Intl.DateTimeFormat` no locale ativo, nunca com regex.
+
+```tsx
+const { t, i18n } = useTranslation();
+const money = new Intl.NumberFormat(i18n.language, { style: "currency", currency: "BRL" });
+<span>{t("dashboard.balance")}: {money.format(18420.5)}</span>
+```
 
 ## Pendências
 

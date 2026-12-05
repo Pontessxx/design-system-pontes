@@ -84,7 +84,20 @@
     position: relative;
   }
   .mark::after { content: ""; position: absolute; right: 5px; bottom: 5px; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
-  .nav-links { display: flex; gap: 4px; list-style: none; flex: 1; }
+  .brand { flex-shrink: 0; }
+  /* min-width:0 deixa os links encolherem; se ainda faltar espaço, rolam sem barra em vez de empurrar a página */
+  .nav-links { display: flex; gap: 4px; list-style: none; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-actions { flex-shrink: 0; }
+  .nav-links a { white-space: nowrap; }
+  /* 1024–1439: header compacto — links menores, DESIGN.md só com ícone, idioma sem chevron */
+  @media (max-width: 1439px) {
+    .topbar .container { gap: 20px; }
+    .nav-links { gap: 0; }
+    .nav-links a { padding: 6px 8px; font-size: 13px; }
+    .topbar .nav-actions .lbl, .lang-dd .chev { display: none; }
+    .topbar .nav-actions a.btn-sm { width: 32px; padding: 0; justify-content: center; }
+  }
   .nav-links a { display: block; padding: 6px 10px; border-radius: var(--r-sm); font-size: 14px; color: var(--text-mute); transition: color var(--fast) var(--ease), background var(--fast) var(--ease); }
   .nav-links a:hover { color: var(--text); background: var(--surface); }
   .nav-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
@@ -416,6 +429,12 @@
   }
   .dd-wrap.open .menu { visibility: visible; transition-delay: 0s; }
   .menu.right { left: auto; right: 0; transform-origin: top right; }
+  .lang-dd .menu { min-width: 220px; }
+  .lang-dd .lang-code { font-family: var(--font-mono, "Geist Mono", monospace); font-size: 12px; letter-spacing: .04em; }
+  .lang-dd .chev { width: 14px; height: 14px; color: var(--text-mute); transition: transform var(--fast) var(--ease); }
+  .lang-dd.open .chev { transform: rotate(180deg); }
+  .menu-item .lang-tag { margin-left: auto; font-family: var(--font-mono, "Geist Mono", monospace); font-size: 11px; color: var(--text-mute); }
+  .menu-item .lang-tag + .chk { margin-left: 8px; }
   .dd-wrap.open .menu { opacity: 1; transform: none; pointer-events: auto; }
   .menu-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-mute); padding: 8px 10px 4px; }
   .menu-item { width: 100%; display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border: none; background: none; border-radius: var(--r-sm); font-size: 14px; color: var(--text-secondary); text-align: left; outline: none; transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
@@ -728,8 +747,16 @@
       <li><a href="#tokens">Tokens</a></li>
     </ul>
     <div class="nav-actions">
+      <div class="dd-wrap lang-dd">
+        <button class="btn btn-ghost btn-sm" aria-label="Mudar idioma" aria-haspopup="menu" aria-expanded="false"><i data-lucide="globe"></i><span class="lang-code">PT</span><i data-lucide="chevron-down" class="chev"></i></button>
+        <div class="menu right" role="menu">
+          <div class="menu-label">Idioma</div>
+          <button class="menu-item" role="menuitemradio" aria-checked="true" data-lang="pt-BR"><span data-no-i18n lang="pt-BR">Português (Brasil)</span><span class="lang-tag">PT-BR</span><i data-lucide="check" class="chk"></i></button>
+          <button class="menu-item" role="menuitemradio" aria-checked="false" data-lang="en-US"><span data-no-i18n lang="en-US">English (US)</span><span class="lang-tag">EN-US</span><i data-lucide="check" class="chk"></i></button>
+        </div>
+      </div>
       <button class="btn btn-ghost btn-icon" id="themeBtn" aria-label="Alternar tema"><i data-lucide="moon"></i></button>
-      <a href="DESIGN.md" class="btn btn-secondary btn-sm"><i data-lucide="file-text"></i>DESIGN.md</a>
+      <a href="DESIGN.md" class="btn btn-secondary btn-sm" title="DESIGN.md"><i data-lucide="file-text"></i><span class="lbl">DESIGN.md</span></a>
     </div>
   </div>
 </header>
@@ -778,7 +805,7 @@
     <div class="principles reveal">
       <div class="panel principle"><span class="num">01</span><div class="h4">Silencioso</div><p>A interface não disputa atenção com os dados. Neutros, um acento, nenhum enfeite.</p></div>
       <div class="panel principle"><span class="num">02</span><div class="h4">Preciso</div><p>Grade de 4px, números tabulares, ícones com o mesmo traço. Detalhes pequenos, feitos certo.</p></div>
-      <div class="panel principle"><span class="num">03</span><div class="h4">Rápido</div><p>Transições de 120 a 200ms. Ninguém deve esperar por uma animação.</p></div>
+      <div class="panel principle"><span class="num">03</span><div class="h4">Rápido</div><p>Transições de 160 a 200ms em ease-in-out. Ninguém deve esperar por uma animação.</p></div>
       <div class="panel principle"><span class="num">04</span><div class="h4">Meu</div><p>Antes de copiar um padrão popular, ver se ele combina com o resto do sistema.</p></div>
     </div>
   </div>
@@ -1077,7 +1104,7 @@
   <div class="container">
     <div class="sec-head reveal">
       <div><span class="overline">04.1 — Estados de interação</span><h2 class="h1">Hover, foco e clique, lado a lado.</h2></div>
-      <p>Cada componente em todos os estados, sem precisar do mouse. A regra geral: o hover <b>aproxima</b> (fundo um degrau acima ou texto mais forte), o foco usa sempre o anel bronze e o clique encolhe 2%. Tudo em 160ms com ease-in-out.</p>
+      <p>Cada componente em todos os estados, sem precisar do mouse. A regra geral: o hover <b>aproxima</b> (fundo um degrau acima ou texto mais forte), o pressionado vai um degrau além e encolhe 2%, e o foco usa sempre o anel bronze. Tudo em 160ms com ease-in-out.</p>
     </div>
     <div class="states-groups reveal">
       <details class="panel state-group" open>
@@ -1626,7 +1653,8 @@
     const y = dp.view.getFullYear(), m = dp.view.getMonth();
     $("#dpTitle").textContent = `${MES_LONGO[m]} ${y}`;
     const first = new Date(y, m, 1), startOffset = first.getDay();
-    let html = ["D","S","T","Q","Q","S","S"].map(w => `<span class="wd">${w}</span>`).join("");
+    const WD = document.documentElement.lang === "en-US" ? ["S","M","T","W","T","F","S"] : ["D","S","T","Q","Q","S","S"];
+    let html = WD.map(w => `<span class="wd">${w}</span>`).join("");
     for (let i = 0; i < 42; i++) {
       const d = new Date(y, m, 1 - startOffset + i);
       const cls = ["day"];
@@ -1802,6 +1830,10 @@
   new ResizeObserver(() => requestAnimationFrame(drawAll)).observe($("#graficos .charts"));
 
   setTheme(root.dataset.theme);
+  // Troca de idioma: o calendário recria os dias da semana; o resto é traduzido pelo i18n.js
+  document.addEventListener("pontes:lang", () => { if ($("#dp").classList.contains("open")) dpRender(); });
 </script>
+<script src="i18n/en.js"></script>
+<script src="i18n/i18n.js"></script>
 </body>
 </html>
