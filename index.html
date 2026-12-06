@@ -545,6 +545,49 @@
     opacity: 0; transform: translateY(4px); transition: opacity var(--fast), transform var(--fast);
   }
   .chart-tip.on { opacity: 1; transform: none; }
+
+  /* =========================================================
+     Liquid glass — só em camadas que flutuam sobre conteúdo
+     header, menus, modal, tooltip. Cards e tabelas ficam sólidos.
+     Sem backdrop-filter ou com "reduzir transparência" vira sólido.
+     ========================================================= */
+  .glass, .menu, .modal, .chart-tip { border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    @media not (prefers-reduced-transparency: reduce) {
+      .glass, .menu, .modal, .chart-tip {
+        background: linear-gradient(135deg, var(--glass-fill-1), var(--glass-fill-2));
+        -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+        box-shadow: inset 0 1px 0 var(--glass-highlight), inset 0 -1px 0 var(--glass-highlight-soft), var(--glass-shadow);
+      }
+      .topbar {
+        background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 78%, transparent), color-mix(in srgb, var(--surface) 52%, transparent));
+        -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%);
+        box-shadow: inset 0 1px 0 var(--glass-highlight-soft);
+      }
+      .overlay { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    }
+  }
+
+  /* Demonstração: o vidro precisa de algo atrás para desfocar */
+  .glass-stage { position: relative; overflow: hidden; border-radius: var(--r-lg); min-height: 360px; padding: 32px; display: grid; gap: 24px; align-content: center; justify-items: start; background: var(--surface-deep); border: 1px solid var(--border-soft); }
+  .glass-stage .blob { position: absolute; border-radius: 50%; filter: blur(2px); pointer-events: none; }
+  .glass-stage .b1 { width: 260px; height: 260px; left: 6%; top: -50px; background: radial-gradient(circle at 30% 30%, var(--accent), transparent 70%); opacity: .9; }
+  .glass-stage .b2 { width: 300px; height: 300px; right: 4%; bottom: -90px; background: radial-gradient(circle at 60% 40%, var(--process-4-bg), transparent 70%); opacity: .75; }
+  .glass-stage .b3 { width: 180px; height: 180px; left: 44%; top: 28%; background: radial-gradient(circle, var(--text), transparent 70%); opacity: .22; }
+  .glass-stage > :not(.blob) { position: relative; z-index: 1; }
+  .glass-card { width: min(100%, 360px); padding: 20px; border-radius: var(--r-lg); }
+  .glass-card h4 { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px; }
+  .glass-card p { font-size: 14px; color: var(--text-secondary); margin-bottom: 16px; }
+  .glass-card .row { display: flex; gap: 8px; }
+  .glass-pill { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: var(--r-full); font-size: 14px; color: var(--text); }
+  .glass-pill svg.lucide { width: 16px; height: 16px; }
+  .glass-demo { position: relative; width: 100%; padding: 10px; border-radius: var(--r-md); overflow: hidden; background: var(--surface-deep); }
+  .glass-demo .blob { position: absolute; width: 90px; height: 90px; right: -10px; top: -20px; border-radius: 50%; background: radial-gradient(circle, var(--accent), transparent 70%); opacity: .85; }
+  .glass-demo .glass-mini { position: relative; padding: 4px; border-radius: var(--r-md); }
+  .glass-rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+  @media (max-width: 767px) { .glass-rules { grid-template-columns: 1fr; } }
+  .glass-rules div { padding: 16px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--border-soft); font-size: 14px; color: var(--text-secondary); }
+  .glass-rules b { display: block; color: var(--text); font-weight: 600; margin-bottom: 4px; }
   .chart-tip .t { font-family: var(--font-mono); font-size: 11px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
   .chart-tip .r { display: flex; align-items: center; gap: 16px; justify-content: space-between; }
   .chart-tip .r + .r { margin-top: 4px; }
@@ -1116,8 +1159,8 @@
         <div class="states"><div class="states-grid"><div class="sh">Componente</div><div class="sh">Padrão</div><div class="sh">Hover</div><div class="sh">Foco (Tab)</div><div class="sh">Pressionado / ativo</div><div class="sh">Desabilitado</div><div class="rl"><b>Campo de texto</b><span>borda + fundo surface</span></div><div><div class="input" style="width:100%"><i data-lucide="search"></i><input placeholder="Buscar" tabindex="-1"></div></div><div><div class="input is-hover" style="width:100%"><i data-lucide="search"></i><input placeholder="Buscar" tabindex="-1"></div></div><div><div class="input is-focus" style="width:100%"><i data-lucide="search"></i><input value="Nubank" tabindex="-1"></div></div><div><span class="na">—</span></div><div><div class="input is-disabled" style="width:100%"><i data-lucide="search"></i><input placeholder="Buscar" disabled></div></div><div class="rl"><b>Checkbox</b><span>fundo de marcado, sem check</span></div><div><label class="check"><input type="checkbox"><span class="box"><i data-lucide="check"></i></span>Recorrente</label></div><div><label class="check is-hover"><input type="checkbox"><span class="box"><i data-lucide="check"></i></span>Recorrente</label></div><div><label class="check"><input type="checkbox"><span class="box is-focus"><i data-lucide="check"></i></span>Recorrente</label></div><div><label class="check"><input type="checkbox" checked><span class="box"><i data-lucide="check"></i></span>Marcado</label></div><div><label class="check" style="opacity:.45;pointer-events:none"><input type="checkbox"><span class="box"><i data-lucide="check"></i></span>Recorrente</label></div><div class="rl"><b>Segmentado</b><span>opção ganha texto forte</span></div><div><div class="segmented"><button class="on" tabindex="-1">Mês</button><button tabindex="-1">Ano</button></div></div><div><div class="segmented"><button class="on" tabindex="-1">Mês</button><button tabindex="-1" style="color:var(--text);background:color-mix(in srgb, var(--surface-raised) 50%, transparent)">Ano</button></div></div><div><div class="segmented"><button class="on" tabindex="-1">Mês</button><button tabindex="-1" class="is-focus">Ano</button></div></div><div><div class="segmented"><button tabindex="-1">Mês</button><button class="on" tabindex="-1">Ano</button></div></div><div><span class="na">—</span></div><div class="rl"><b>Switch</b><span>borda do trilho</span></div><div><label class="switch"><input type="checkbox"><span class="track"></span></label></div><div><label class="switch is-hover"><input type="checkbox"><span class="track"></span></label></div><div><label class="switch"><input type="checkbox"><span class="track is-focus"></span></label></div><div><label class="switch"><input type="checkbox" checked><span class="track"></span>Ligado</label></div><div><label class="switch" style="opacity:.45;pointer-events:none"><input type="checkbox"><span class="track"></span></label></div></div></div>
       </details>
       <details class="panel state-group">
-        <summary><span class="sg-ico"><i data-lucide="navigation"></i></span><span class="h4">Navegação</span><span class="caption t-mute">4 componentes</span><i data-lucide="chevron-down" class="sg-chev"></i></summary>
-        <div class="states"><div class="states-grid"><div class="sh">Componente</div><div class="sh">Padrão</div><div class="sh">Hover</div><div class="sh">Foco (Tab)</div><div class="sh">Pressionado / ativo</div><div class="sh">Desabilitado</div><div class="rl"><b>Item de menu</b><span>fundo surface-deep</span></div><div><div class="menu-item" style="pointer-events:none"><i data-lucide="pencil"></i>Editar</div></div><div><div class="menu-item is-hover" style="pointer-events:none"><i data-lucide="pencil"></i>Editar</div></div><div><div class="menu-item is-hover is-focus" style="pointer-events:none;outline-offset:-2px"><i data-lucide="pencil"></i>Editar</div></div><div><span class="na">—</span></div><div><div class="menu-item" style="pointer-events:none;color:var(--text-disabled)"><i data-lucide="pencil"></i>Editar</div></div><div class="rl"><b>Item da sidebar</b><span>fundo + texto forte</span></div><div><div class="nav-item" style="width:100%"><i data-lucide="pie-chart"></i>Orçamentos</div></div><div><div class="nav-item is-hover" style="width:100%"><i data-lucide="pie-chart"></i>Orçamentos</div></div><div><div class="nav-item is-focus" style="width:100%"><i data-lucide="pie-chart"></i>Orçamentos</div></div><div><div class="nav-item on" style="width:100%;margin-left:12px"><i data-lucide="pie-chart"></i>Ativo</div></div><div><span class="na">—</span></div><div class="rl"><b>Aba</b><span>texto escurece</span></div><div><span class="tab" style="pointer-events:none">Aplicadas</span></div><div><span class="tab is-hover" style="pointer-events:none">Aplicadas</span></div><div><span class="tab is-focus" style="pointer-events:none">Aplicadas</span></div><div><span class="tab" aria-selected="true" style="pointer-events:none">Ativa</span></div><div><span class="na">—</span></div><div class="rl"><b>Link</b><span>sublinhado escurece</span></div><div><a href="#" class="link">Ver guia</a></div><div><a href="#" class="link is-hover">Ver guia</a></div><div><a href="#" class="link is-focus">Ver guia</a></div><div><span class="na">—</span></div><div><span style="color:var(--text-disabled)">Ver guia</span></div></div></div>
+        <summary><span class="sg-ico"><i data-lucide="navigation"></i></span><span class="h4">Navegação</span><span class="caption t-mute">5 componentes</span><i data-lucide="chevron-down" class="sg-chev"></i></summary>
+        <div class="states"><div class="states-grid"><div class="sh">Componente</div><div class="sh">Padrão</div><div class="sh">Hover</div><div class="sh">Foco (Tab)</div><div class="sh">Pressionado / ativo</div><div class="sh">Desabilitado</div><div class="rl"><b>Item de menu</b><span>fundo surface-deep</span></div><div><div class="menu-item" style="pointer-events:none"><i data-lucide="pencil"></i>Editar</div></div><div><div class="menu-item is-hover" style="pointer-events:none"><i data-lucide="pencil"></i>Editar</div></div><div><div class="menu-item is-hover is-focus" style="pointer-events:none;outline-offset:-2px"><i data-lucide="pencil"></i>Editar</div></div><div><span class="na">—</span></div><div><div class="menu-item" style="pointer-events:none;color:var(--text-disabled)"><i data-lucide="pencil"></i>Editar</div></div><div class="rl"><b>Menu em vidro</b><span>item sobe um degrau</span></div><div><div class="glass-demo"><span class="blob"></span><div class="glass glass-mini"><div class="menu-item" style="pointer-events:none"><i data-lucide="pencil"></i>Editar</div></div></div></div><div><div class="glass-demo"><span class="blob"></span><div class="glass glass-mini"><div class="menu-item is-hover" style="pointer-events:none"><i data-lucide="pencil"></i>Editar</div></div></div></div><div><div class="glass-demo"><span class="blob"></span><div class="glass glass-mini"><div class="menu-item is-hover is-focus" style="pointer-events:none;outline-offset:-2px"><i data-lucide="pencil"></i>Editar</div></div></div></div><div><span class="na">—</span></div><div><div class="glass-demo"><span class="blob"></span><div class="glass glass-mini"><div class="menu-item" style="pointer-events:none;color:var(--text-disabled)"><i data-lucide="pencil"></i>Editar</div></div></div></div><div class="rl"><b>Item da sidebar</b><span>fundo + texto forte</span></div><div><div class="nav-item" style="width:100%"><i data-lucide="pie-chart"></i>Orçamentos</div></div><div><div class="nav-item is-hover" style="width:100%"><i data-lucide="pie-chart"></i>Orçamentos</div></div><div><div class="nav-item is-focus" style="width:100%"><i data-lucide="pie-chart"></i>Orçamentos</div></div><div><div class="nav-item on" style="width:100%;margin-left:12px"><i data-lucide="pie-chart"></i>Ativo</div></div><div><span class="na">—</span></div><div class="rl"><b>Aba</b><span>texto escurece</span></div><div><span class="tab" style="pointer-events:none">Aplicadas</span></div><div><span class="tab is-hover" style="pointer-events:none">Aplicadas</span></div><div><span class="tab is-focus" style="pointer-events:none">Aplicadas</span></div><div><span class="tab" aria-selected="true" style="pointer-events:none">Ativa</span></div><div><span class="na">—</span></div><div class="rl"><b>Link</b><span>sublinhado escurece</span></div><div><a href="#" class="link">Ver guia</a></div><div><a href="#" class="link is-hover">Ver guia</a></div><div><a href="#" class="link is-focus">Ver guia</a></div><div><span class="na">—</span></div><div><span style="color:var(--text-disabled)">Ver guia</span></div></div></div>
       </details>
       <details class="panel state-group">
         <summary><span class="sg-ico"><i data-lucide="layout-grid"></i></span><span class="h4">Conteúdo</span><span class="caption t-mute">2 componentes</span><i data-lucide="chevron-down" class="sg-chev"></i></summary>
@@ -1435,6 +1478,27 @@
             <div style="box-shadow:var(--shadow-overlay)">flutuante</div>
           </div>
         </div>
+      </div>
+    </div>
+
+    <span class="overline sub">Vidro (liquid glass)</span>
+    <div class="reveal">
+      <div class="glass-stage">
+        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+        <div class="glass glass-card">
+          <h4>Entrevista agendada</h4>
+          <p>Frontend Engineer na Vtex, quinta às 14h. O vidro desfoca o que passa por trás e mantém o texto legível.</p>
+          <div class="row"><button class="btn btn-primary btn-sm">Confirmar</button><button class="btn btn-secondary btn-sm">Reagendar</button></div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <span class="glass glass-pill"><i data-lucide="search"></i>Buscar vagas</span>
+          <span class="glass glass-pill"><i data-lucide="bell"></i>3 novidades</span>
+        </div>
+      </div>
+      <div class="glass-rules">
+        <div><b>Só no que flutua</b>Header, menus, modal e tooltip. Cards, tabelas e formulários ficam sólidos.</div>
+        <div><b>Precisa de fundo</b>Sem nada atrás para desfocar, o vidro vira só um cartão pálido. Use sobre conteúdo que rola.</div>
+        <div><b>Sempre com saída</b>Sem suporte a blur, ou com "reduzir transparência" ligado, vira a superfície sólida.</div>
       </div>
     </div>
 

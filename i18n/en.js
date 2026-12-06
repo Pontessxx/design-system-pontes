@@ -5,6 +5,19 @@
    vira um arquivo de mensagens do react-i18next / next-intl.
    ============================================================= */
 window.PONTES_EN = {
+  "Vidro (liquid glass)": "Glass (liquid glass)",
+  "Entrevista agendada": "Interview scheduled",
+  "Frontend Engineer na Vtex, quinta às 14h. O vidro desfoca o que passa por trás e mantém o texto legível.": "Frontend Engineer at Vtex, Thursday at 2 PM. The glass blurs whatever passes behind it and keeps the text readable.",
+  "Confirmar": "Confirm",
+  "Reagendar": "Reschedule",
+  "Buscar vagas": "Search jobs",
+  "3 novidades": "3 updates",
+  "Só no que flutua": "Only on what floats",
+  "Header, menus, modal e tooltip. Cards, tabelas e formulários ficam sólidos.": "Header, menus, modal and tooltip. Cards, tables and forms stay solid.",
+  "Precisa de fundo": "Needs a backdrop",
+  "Sem nada atrás para desfocar, o vidro vira só um cartão pálido. Use sobre conteúdo que rola.": "With nothing behind it to blur, glass is just a pale card. Use it over content that scrolls.",
+  "Sempre com saída": "Always with a fallback",
+  "Sem suporte a blur, ou com \"reduzir transparência\" ligado, vira a superfície sólida.": "Without blur support, or with \"reduce transparency\" on, it becomes the solid surface.",
   /* ---------- Header / navegação ---------- */
   "Sobre": "About",
   "Cores": "Colors",
@@ -207,6 +220,9 @@ window.PONTES_EN = {
   "Botões": "Buttons",
   "5 componentes": "5 components",
   "4 componentes": "4 components",
+  "5 componentes": "5 components",
+  "Menu em vidro": "Glass menu",
+  "item sobe um degrau": "item moves up one step",
   "2 componentes": "2 components",
   "Componente": "Component",
   "Padrão": "Default",

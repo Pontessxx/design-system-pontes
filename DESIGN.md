@@ -453,6 +453,27 @@ Base de 4px. Tokens: `1` 4 · `2` 8 · `3` 12 · `4` 16 · `5` 20 · `6` 24 · `
 | Plano | sem sombra | sem sombra | Página, sidebar |
 | Elevado | borda `border-soft` + sombra mínima | `surface-raised` + borda | Cards, inputs |
 | Flutuante | sombra `overlay-light` | borda + sombra `overlay-dark` | Menus, modais, toasts, popovers |
+| Vidro | `glass` | `glass` | Header, menus, modal, tooltip |
+
+### Vidro (liquid glass)
+
+Vidro translúcido que desfoca o que passa por trás, com brilho fino na borda de cima. Vem do portfólio do autor, mas aqui segue os tokens do tema: neutro, sem cor própria.
+
+- **Receita:** gradiente de `glass-fill-1` para `glass-fill-2` a 135°, `backdrop-filter: blur(24px) saturate(180%)`, borda `glass-border` de 1px, reflexo interno `glass-highlight` em cima, `glass-highlight-soft` embaixo e sombra `glass-shadow`.
+- **Onde usar:** só em camadas que flutuam sobre conteúdo: header (blur de 16px e fundo `surface`), menus suspensos, modal (com blur de 6px no fundo escurecido) e tooltip de gráfico.
+- **Onde não usar:** cards, tabelas, formulários, toasts e qualquer área com bastante texto. Eles ficam sólidos para manter o princípio "Silencioso".
+- **Precisa de fundo:** sem conteúdo atrás para desfocar, o vidro vira só um cartão pálido.
+- **Acessibilidade:** sem suporte a `backdrop-filter`, ou com `prefers-reduced-transparency: reduce`, volta para `surface-raised` sólido. O texto sobre vidro usa `text` ou `text-secondary` e mantém contraste de 4.5:1 sobre o preenchimento.
+- **Limite:** um menu dentro do header desfoca só o header, porque o `backdrop-filter` do pai isola o fundo.
+- **Uso:** classe `.glass` no HTML, mixin `t.glass` no Sass, ou `glass` no Tailwind (`<div class="glass rounded-lg">`).
+
+| Token | Claro | Escuro |
+|---|---|---|
+| `glass-fill-1` | `rgba(255,255,255,.78)` | `rgba(34,32,28,.72)` |
+| `glass-fill-2` | `rgba(255,255,255,.52)` | `rgba(20,20,18,.48)` |
+| `glass-border` | `rgba(12,12,11,.08)` | `rgba(242,240,235,.10)` |
+| `glass-highlight` | `rgba(255,255,255,.95)` | `rgba(255,255,255,.16)` |
+| `glass-blur` | `blur(24px) saturate(180%)` | igual |
 
 ## Formas
 
