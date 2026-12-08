@@ -94,7 +94,7 @@
     .nav-links { gap: 0; }
     .nav-links a { padding: var(--space-2xs) var(--space-xs); font-size: var(--font-size-sm); }
     .topbar .nav-actions .lbl, .lang-dd .chev { display: none; }
-    .topbar .nav-actions a.btn-sm { width: 32px; padding: 0; justify-content: center; }
+    .topbar .nav-actions a.btn-sm { width: var(--control-md); height: var(--control-md); padding: 0; justify-content: center; }
   }
   .nav-links a { display: block; padding: var(--space-2xs) var(--space-xs); border-radius: var(--radius-md); font-size: var(--font-size-md); color: var(--color-text-muted); transition: color var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard); }
   .nav-links a:hover { color: var(--color-text); background: var(--color-bg-hover); }
@@ -152,25 +152,13 @@
 
   /* Hero / Sobre */
   .hero { padding: var(--space-3xl) 0 var(--space-4xl); position: relative; overflow: hidden; }
-  .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--space-3xl); align-items: center; }
-  @media (max-width: 1023px) { .hero-grid { grid-template-columns: 1fr; } }
+  .hero-grid { display: grid; }
   .pill { display: inline-flex; align-items: center; gap: var(--space-xs); height: 24px; padding: 0 var(--space-sm) 0 var(--space-2xs); border-radius: var(--radius-full); border: 1px solid var(--color-border-control); background: var(--color-bg-raised); font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-bottom: var(--space-lg); }
   .pill .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--color-accent-subtle); display: grid; place-items: center; }
   .pill .dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); }
-  .hero h1 { margin-bottom: var(--space-lg); max-width: 14ch; }
+  .hero h1 { margin-bottom: var(--space-lg); }
   .hero h1 .soft { color: var(--color-text-muted); }
   .hero p.body-lg { color: var(--color-text-secondary); max-width: 50ch; margin-bottom: var(--space-xl); }
-  .projects { display: grid; gap: var(--space-sm); }
-  .project {
-    display: flex; align-items: center; gap: var(--space-md); padding: var(--space-md);
-    transition: border-color var(--duration-fast) var(--ease-standard), transform var(--duration-base) var(--ease-enter);
-  }
-  .project:hover { border-color: var(--color-border-control); background: var(--color-bg-hover); transform: translateY(-2px); }
-  .project .ico { width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--color-bg-subtle); border: 1px solid var(--color-border); display: grid; place-items: center; }
-  .project .ico svg.lucide { width: 20px; height: 20px; }
-  .project .meta { flex: 1; }
-  .project .arrow { color: var(--color-text-muted); }
-  .project.next { border-style: dashed; box-shadow: none; background: transparent; }
 
   /* Princípios */
   .principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); }
@@ -725,7 +713,6 @@
     /* Reduz só o movimento: as trocas de cor do hover continuam */
     *, *::before, *::after { animation-duration: 0ms !important; scroll-behavior: auto !important; }
     .reveal { opacity: 1; transform: none; transition: none; }
-    .project:hover, .card-demo:hover, .card-demo.is-hover, .btn:active:not(:disabled), .btn.is-active { transform: none; }
   }
 
   /* =========================================================
@@ -868,7 +855,6 @@
   main { overflow-x: clip; }
 
   /* Nesta página de documentação os títulos descem um degrau */
-  .hero-grid .display { font-size: var(--font-size-3xl); }
   .sec-head .h1, .app .main .h1 { font-size: var(--font-size-2xl); }
   .topbar .nav-actions .btn { min-width: var(--h); flex-shrink: 0; }
 </style>
@@ -920,23 +906,6 @@
       <p class="body-lg">O Breu é o meu design system. Com ele, um painel de finanças, um rastreador de vagas e o que vier depois saem com o mesmo acabamento de produto pago. Peso nos títulos, calma nos dados e um teal que vem do mar.</p>
       <div class="row">
         <a href="#componentes" class="btn btn-primary btn-lg">Ver componentes<i data-lucide="arrow-right"></i></a>
-      </div>
-    </div>
-    <div class="projects reveal">
-      <span class="overline t-mute" style="margin-bottom:var(--space-2xs)">Projetos que usam o Breu</span>
-      <a href="#exemplo" class="panel project">
-        <span class="ico"><i data-lucide="briefcase"></i></span>
-        <span class="meta"><span class="h4" style="display:block">Job Application Tracker</span><span class="caption t-mute">Candidaturas, entrevistas e propostas</span></span>
-        <i data-lucide="arrow-up-right" class="arrow"></i>
-      </a>
-      <a href="#exemplo" class="panel project">
-        <span class="ico"><i data-lucide="wallet"></i></span>
-        <span class="meta"><span class="h4" style="display:block">Sistema de Finanças</span><span class="caption t-mute">Receitas, despesas e orçamentos</span></span>
-        <i data-lucide="arrow-up-right" class="arrow"></i>
-      </a>
-      <div class="panel project next">
-        <span class="ico"><i data-lucide="plus"></i></span>
-        <span class="meta"><span class="h4 t-mute" style="display:block">Próximo projeto</span><span class="caption t-mute">Mesma base, nova ponte</span></span>
       </div>
     </div>
   </div>
