@@ -847,6 +847,16 @@
     animation-duration: var(--duration-base);
     animation-timing-function: ease-in-out;
   }
+
+  /* Header: as duas linhas começam e terminam no mesmo ponto */
+  .topbar .container { padding-top: var(--space-md); row-gap: var(--space-xs); }
+  .topbar .nav-links { justify-content: space-between; padding: 0; margin: 0; }
+  .topbar .nav-links li:first-child a { padding-left: 0; }
+  .topbar .nav-links li:first-child a::after { left: 0; }
+  .topbar .nav-links li:last-child a { padding-right: 0; }
+  .topbar .nav-links li:last-child a::after { right: 0; }
+  /* em telas menores os ícones saem para o menu caber inteiro */
+  @media (max-width: 1239px) { .topbar .nav-links a svg.lucide { display: none; } }
 </style>
 </head>
 <body>
