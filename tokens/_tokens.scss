@@ -1,156 +1,109 @@
 // =============================================================
-// Pontes Design System — parcial Sass (v0.4)
-// Os valores vivem em tokens.css (variáveis CSS, trocam com o tema).
-// Aqui ficam atalhos tipados, mapas e mixins para usar nos .module.scss:
-//   @use "@/styles/tokens" as t;
-//   .card { background: t.$surface-raised; border-radius: t.$r-md; @include t.focus-ring; }
+// Pontes Design System — parcial Sass (v0.2)
+// Os valores vivem em tokens.css (trocam com o tema). Importe o
+// CSS uma vez no app e use este parcial nos .scss dos componentes:
+//
+//   @use "path/to/tokens/tokens" as pt;
+//   .card { padding: pt.space(lg); border-radius: pt.radius(md); }
+//   .card__title { @include pt.type(h3); }
+//   @include pt.above(md) { ... }
 // =============================================================
 
 @use "sass:map";
 
-// ---------- Cores (referenciam as variáveis CSS) ----------
-$canvas: var(--canvas);
-$surface: var(--surface);
-$surface-raised: var(--surface-raised);
-$surface-deep: var(--surface-deep);
-$text: var(--text);
-$text-secondary: var(--text-secondary);
-$text-mute: var(--text-mute);
-$text-disabled: var(--text-disabled);
-$border: var(--border);
-$border-soft: var(--border-soft);
-$primary: var(--primary);
-$on-primary: var(--on-primary);
-$primary-hover: var(--primary-hover);
-$primary-active: var(--primary-active);
-$surface-press: var(--surface-press);
-$accent: var(--accent);
-$accent-hover: var(--accent-hover);
-$accent-soft: var(--accent-soft);
+// ---------- Cores ----------
+// pt.color(accent), pt.color(bg-hover), pt.color(text-muted)
+@function color($name) {
+  @return var(--color-#{$name});
+}
 
-$status: (
-  success: (fg: var(--success), soft: var(--success-soft), tint: var(--success-tint)),
-  warning: (fg: var(--warning), soft: var(--warning-soft), tint: var(--warning-tint)),
-  danger: (fg: var(--danger), soft: var(--danger-soft), tint: var(--danger-tint)),
-  info: (fg: var(--info), soft: var(--info-soft), tint: var(--info-tint)),
-  violet: (fg: var(--violet), soft: var(--violet-tint), tint: var(--violet-tint)),
-);
+// ---------- Escalas sm · md · lg · xl ----------
+// space: 2xs xs sm md lg xl 2xl 3xl 4xl 5xl
+@function space($size) {
+  @return var(--space-#{$size});
+}
 
-// Etapas "em processo" do JAT (1 = Teste Cultural ... 4 = Entrevista)
-@function process($step, $part: bg) { @return var(--process-#{$step}-#{$part}); }
+// radius: sm md full
+@function radius($size) {
+  @return var(--radius-#{$size});
+}
 
-$chart-income: var(--chart-income);
-$chart-expense: var(--chart-expense);
-$chart-other: var(--chart-other);
+// control (altura) e icon: sm md lg xl
+@function control($size) {
+  @return var(--control-#{$size});
+}
 
-$chart: (var(--chart-1), var(--chart-2), var(--chart-3), var(--chart-4), var(--chart-5), var(--chart-6));
+@function icon($size) {
+  @return var(--icon-#{$size});
+}
+
+// ---------- Movimento ----------
+$duration-fast: var(--duration-fast);
+$duration-base: var(--duration-base);
+$duration-slow: var(--duration-slow);
+$ease: var(--ease-standard);
 
 // ---------- Tipografia ----------
-$font-display: var(--font-display);
-$font-ui: var(--font-ui);
-$font-mono: var(--font-mono);
-
 $type: (
-  display:    (size: 56px, weight: 600, line: 1.05, tracking: -0.035em, family: display),
-  h1:         (size: 36px, weight: 600, line: 1.15, tracking: -0.03em,  family: display),
-  h2:         (size: 28px, weight: 600, line: 1.2,  tracking: -0.025em, family: display),
-  h3:         (size: 20px, weight: 600, line: 1.3,  tracking: -0.015em, family: ui),
-  h4:         (size: 16px, weight: 600, line: 1.4,  tracking: -0.01em,  family: ui),
-  body-lg:    (size: 17px, weight: 400, line: 1.6,  tracking: 0,        family: ui),
-  body:       (size: 15px, weight: 400, line: 1.55, tracking: 0,        family: ui),
-  body-sm:    (size: 14px, weight: 400, line: 1.5,  tracking: 0,        family: ui),
-  label:      (size: 14px, weight: 500, line: 1.4,  tracking: 0,        family: ui),
-  caption:    (size: 13px, weight: 400, line: 1.45, tracking: 0,        family: ui),
-  overline:   (size: 12px, weight: 500, line: 1.4,  tracking: 0.08em,   family: mono),
-  numeric-xl: (size: 32px, weight: 600, line: 1.1,  tracking: -0.03em,  family: display),
-  mono:       (size: 13px, weight: 400, line: 1.5,  tracking: 0,        family: mono),
+  display: (size: var(--font-size-4xl), weight: var(--font-weight-heavy), leading: 0.98, tracking: -0.03em),
+  h1:      (size: var(--font-size-3xl), weight: var(--font-weight-heavy), leading: 1.1, tracking: -0.03em),
+  h2:      (size: var(--font-size-2xl), weight: var(--font-weight-heavy), leading: 1.1, tracking: -0.03em),
+  h3:      (size: var(--font-size-xl), weight: var(--font-weight-heavy), leading: 1.25, tracking: -0.015em),
+  body-lg: (size: var(--font-size-lg), weight: var(--font-weight-regular), leading: 1.55, tracking: normal),
+  body:    (size: var(--font-size-md), weight: var(--font-weight-regular), leading: 1.55, tracking: normal),
+  body-sm: (size: var(--font-size-sm), weight: var(--font-weight-regular), leading: 1.5, tracking: normal),
+  label:   (size: var(--font-size-xs), weight: var(--font-weight-strong), leading: 1.4, tracking: 0.16em),
 );
 
 @mixin type($name) {
-  $t: map.get($type, $name);
-  @if not $t { @error "Token de tipografia desconhecido: #{$name}"; }
-  $fam: map.get($t, family);
-  font-family: if($fam == mono, $font-mono, if($fam == display, $font-display, $font-ui));
-  font-size: map.get($t, size);
-  font-weight: map.get($t, weight);
-  line-height: map.get($t, line);
-  letter-spacing: map.get($t, tracking);
-  @if $name == overline { text-transform: uppercase; }
-  @if $name == numeric-xl { font-feature-settings: "tnum" 1; }
-}
+  @if not map.has-key($type, $name) {
+    @error "Token de tipografia desconhecido: #{$name}";
+  }
 
-// ---------- Forma, espaço, movimento ----------
-$r-xs: var(--r-xs);
-$r-sm: var(--r-sm);
-$r-md: var(--r-md);
-$r-lg: var(--r-lg);
-$r-full: var(--r-full);
+  $token: map.get($type, $name);
 
-@function space($n) { @return var(--space-#{$n}); }
+  font-family: var(--font-sans);
+  font-stretch: var(--font-stretch);
+  font-size: map.get($token, size);
+  font-weight: map.get($token, weight);
+  line-height: map.get($token, leading);
+  letter-spacing: map.get($token, tracking);
 
-$fast: var(--fast);
-$base: var(--base);
-$slow: var(--slow);
-$ease: var(--ease);
-$ease-enter: var(--ease-enter);
-
-$shadow-raised: var(--shadow-raised);
-$shadow-overlay: var(--shadow-overlay);
-
-// ---------- Breakpoints ----------
-$breakpoints: (mobile: 767px, tablet: 1023px, desktop: 1439px);
-
-// Mobile-first: @include t.above(tablet) { ... } aplica de 768px para cima
-$breakpoints-min: (tablet: 768px, desktop: 1024px, wide: 1440px);
-@mixin above($bp) {
-  @media (min-width: map.get($breakpoints-min, $bp)) { @content; }
-}
-
-@mixin below($bp) {
-  @media (max-width: map.get($breakpoints, $bp)) { @content; }
-}
-
-// ---------- Mixins utilitários ----------
-// Liquid glass: só para camadas que flutuam (header, menus, modal, tooltip).
-// Sem backdrop-filter ou com "reduzir transparência", vira superfície sólida.
-@mixin glass($angle: 135deg) {
-  background: var(--surface-raised);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    @media not (prefers-reduced-transparency: reduce) {
-      background: linear-gradient($angle, var(--glass-fill-1), var(--glass-fill-2));
-      -webkit-backdrop-filter: var(--glass-blur);
-      backdrop-filter: var(--glass-blur);
-      box-shadow: inset 0 1px 0 var(--glass-highlight), inset 0 -1px 0 var(--glass-highlight-soft), var(--glass-shadow);
-    }
+  @if $name == label {
+    text-transform: uppercase;
   }
 }
 
+// Números alinhados em coluna
+@mixin tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+// ---------- Breakpoints [provisório] ----------
+$breakpoints: (sm: 640px, md: 768px, lg: 1024px, xl: 1440px);
+
+// Mobile-first: o estilo base é o do celular
+@mixin above($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error "Breakpoint desconhecido: #{$name}";
+  }
+
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+// ---------- Estados ----------
 @mixin focus-ring {
   &:focus-visible {
-    outline: 2px solid $accent;
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
 }
 
-@mixin input-hover {
-  border-color: $text-mute;
-  background: $surface;
-}
-
-@mixin input-focus {
-  border-color: $text;
-  background: $surface-raised;
-  box-shadow: 0 0 0 3px $accent-soft;
-}
-
-@mixin dark {
-  :global([data-theme="dark"]) & { @content; }
-}
-
-@mixin tnum { font-feature-settings: "tnum" 1; }
-
+// Use só para desligar deslocamentos. Trocas de cor continuam.
 @mixin reduced-motion {
-  @media (prefers-reduced-motion: reduce) { @content; }
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
 }
