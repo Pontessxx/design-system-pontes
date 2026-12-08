@@ -1,5 +1,5 @@
 /* =============================================================
-   Pontes Design System — tema do Tailwind CSS v4 (v0.2)
+   Breu Design System — tema do Tailwind CSS v4 (v0.2)
    No CSS de entrada do app (tokens.css SEM layer):
      @import "tailwindcss";
      @import "./tokens.css";
@@ -110,11 +110,11 @@
 /* Espaçamento: use a escala numérica do Tailwind (p-4 = --space-md).
    Registrar --spacing-md mudaria o sentido de classes como max-w-md. */
 
-@utility pt-wide {
+@utility breu-wide {
   font-stretch: var(--font-stretch);
 }
 
-@utility pt-label {
+@utility breu-label {
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-strong);
   letter-spacing: 0.16em;

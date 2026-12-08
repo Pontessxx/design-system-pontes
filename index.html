@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pontes Design System</title>
+<title>Breu Design System</title>
 <script>
   // Aplica o tema antes de pintar a página (evita piscar)
   (function () {
@@ -30,7 +30,6 @@
     background: var(--color-bg); color: var(--color-text);
     font-family: var(--font-sans); font-stretch: var(--font-stretch); font-size: 15px; line-height: 1.55;
     -webkit-font-smoothing: antialiased;
-    transition: background var(--duration-slow) var(--ease-standard), color var(--duration-slow) var(--ease-standard);
   }
   a { color: inherit; text-decoration: none; }
   button, input, select, textarea { font: inherit; font-stretch: inherit; color: inherit; }
@@ -70,8 +69,7 @@
   .topbar {
     position: sticky; top: 0; z-index: 20; height: 64px;
     /* Header acompanha o tema: surface do claro no claro, surface do escuro no escuro */
-    background: color-mix(in srgb, var(--color-bg-subtle) 94%, transparent);
-    backdrop-filter: saturate(1.4) blur(12px);
+    background: var(--color-bg-subtle);
     color: var(--color-text);
     border-bottom: 1px solid var(--color-border);
   }
@@ -816,6 +814,39 @@
   .segmented { height: var(--control-md); align-items: stretch; }
   .segmented button { height: auto; }
   @media (max-width: 767px) { :root { --control-sm: 44px; --control-md: 44px; } }
+
+  /* Argumentos do produto, abaixo do hero */
+  .pitch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 64px; }
+  .pitch > div { display: grid; gap: 8px; align-content: start; padding-top: 24px; border-top: 1px solid var(--color-text); }
+  .pitch .overline { color: var(--color-accent); }
+  .pitch p:last-child { font-size: 14px; color: var(--color-text-secondary); }
+  @media (max-width: 767px) { .pitch { grid-template-columns: 1fr; margin-top: 48px; } }
+
+  /* Menu do topo no estilo das abas: ícone + sublinhado teal no ativo */
+  .topbar .nav-links a svg.lucide { width: 14px; height: 14px; }
+  .topbar .nav-links { gap: 4px; padding: 4px 0 0; }
+  .topbar .nav-links a {
+    position: relative; display: inline-flex; align-items: center; gap: 6px;
+    height: 44px; padding: 0 6px; border-radius: 0; background: none;
+    font-size: 13px; color: var(--color-text-muted);
+  }
+  .topbar .nav-links a:hover { background: none; color: var(--color-text); }
+  .topbar .nav-links a:focus-visible { outline-offset: -2px; }
+  .topbar .nav-links a::after {
+    content: ""; position: absolute; left: 6px; right: 6px; bottom: 0; height: 2px;
+    background: var(--color-accent); transform: scaleX(0);
+    transition: transform var(--duration-base) var(--ease-standard);
+  }
+  .topbar .nav-links a[aria-current="true"] { color: var(--color-text); font-weight: 600; }
+  .topbar .nav-links a[aria-current="true"]::after { transform: scaleX(1); }
+
+  /* Troca de tema: a página inteira muda junta, num único esmaecimento.
+     As transições de cada componente ficam desligadas durante a troca. */
+  .theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation-duration: var(--duration-base);
+    animation-timing-function: ease-in-out;
+  }
 </style>
 </head>
 <body>
@@ -823,21 +854,21 @@
 <!-- ================= TOPO ================= -->
 <header class="topbar">
   <div class="container">
-    <a href="#" class="brand"><span class="mark">P</span>Pontes</a>
+    <a href="#" class="brand"><span class="mark">B</span>Breu</a>
     <ul class="nav-links">
-      <li><a href="#sobre">Sobre</a></li>
-      <li><a href="#cores">Cores</a></li>
-      <li><a href="#tipografia">Tipografia</a></li>
-      <li><a href="#escala">Escala</a></li>
-      <li><a href="#icones">Ícones</a></li>
-      <li><a href="#componentes">Componentes</a></li>
-      <li><a href="#estados">Estados</a></li>
-      <li><a href="#selecao">Seleção</a></li>
-      <li><a href="#graficos">Gráficos</a></li>
-      <li><a href="#navegacao">Navegação</a></li>
-      <li><a href="#exemplo">Exemplo</a></li>
-      <li><a href="#responsivo">Responsivo</a></li>
-      <li><a href="#tokens">Tokens</a></li>
+      <li><a href="#sobre"><i data-lucide="info"></i>Sobre</a></li>
+      <li><a href="#cores"><i data-lucide="palette"></i>Cores</a></li>
+      <li><a href="#tipografia"><i data-lucide="type"></i>Tipografia</a></li>
+      <li><a href="#escala"><i data-lucide="ruler"></i>Escala</a></li>
+      <li><a href="#icones"><i data-lucide="shapes"></i>Ícones</a></li>
+      <li><a href="#componentes"><i data-lucide="component"></i>Componentes</a></li>
+      <li><a href="#estados"><i data-lucide="mouse-pointer-click"></i>Estados</a></li>
+      <li><a href="#selecao"><i data-lucide="list-checks"></i>Seleção</a></li>
+      <li><a href="#graficos"><i data-lucide="chart-column"></i>Gráficos</a></li>
+      <li><a href="#navegacao"><i data-lucide="compass"></i>Navegação</a></li>
+      <li><a href="#exemplo"><i data-lucide="layout-dashboard"></i>Exemplo</a></li>
+      <li><a href="#responsivo"><i data-lucide="monitor-smartphone"></i>Responsivo</a></li>
+      <li><a href="#tokens"><i data-lucide="braces"></i>Tokens</a></li>
     </ul>
     <div class="nav-actions">
       <div class="dd-wrap lang-dd">
@@ -861,15 +892,15 @@
   <div class="container hero-grid">
     <div class="reveal">
       <span class="pill"><span class="dot"></span>Design system pessoal · v0.2</span>
-      <h1 class="display">Ferramentas pessoais com <span class="soft">acabamento de produto.</span></h1>
-      <p class="body-lg">Sou desenvolvedor frontend. O Pontes é o sistema que dá a mesma identidade a todos os meus projetos: premium, moderno e meu. Cada projeto é uma ponte entre um problema real e uma solução bem construída.</p>
+      <h1 class="display">Projeto pessoal. <span class="soft">Padrão de elite.</span></h1>
+      <p class="body-lg">O Breu é o meu design system. Com ele, um painel de finanças, um rastreador de vagas e o que vier depois saem com o mesmo acabamento de produto pago. Peso nos títulos, calma nos dados e um teal que vem do mar.</p>
       <div class="row">
         <a href="#componentes" class="btn btn-primary btn-lg">Ver componentes<i data-lucide="arrow-right"></i></a>
         <button class="btn btn-secondary btn-lg" id="themeBtn2"><i data-lucide="sun-moon"></i>Trocar tema</button>
       </div>
     </div>
     <div class="projects reveal">
-      <span class="overline t-mute" style="margin-bottom:4px">Projetos que usam o Pontes</span>
+      <span class="overline t-mute" style="margin-bottom:4px">Projetos que usam o Breu</span>
       <a href="#exemplo" class="panel project">
         <span class="ico"><i data-lucide="briefcase"></i></span>
         <span class="meta"><span class="h4" style="display:block">Job Application Tracker</span><span class="caption t-mute">Candidaturas, entrevistas e propostas</span></span>
@@ -885,6 +916,11 @@
         <span class="meta"><span class="h4 t-mute" style="display:block">Próximo projeto</span><span class="caption t-mute">Mesma base, nova ponte</span></span>
       </div>
     </div>
+  </div>
+  <div class="container pitch reveal">
+    <div><span class="overline">Presença</span><p class="h3">Chega e se impõe.</p><p>Títulos pesados e largos, botões em pílula e nada de enfeite.</p></div>
+    <div><span class="overline">Precisão</span><p class="h3">Cada detalhe medido.</p><p>Uma escala só, números alinhados e contraste conferido no claro e no escuro.</p></div>
+    <div><span class="overline">Identidade</span><p class="h3">Feito uma vez, vale em todos.</p><p>Os mesmos tokens servem CSS, Sass e Tailwind. Cada projeto é uma nova ponte.</p></div>
   </div>
 </section>
 
@@ -1056,7 +1092,7 @@
     </div>
     <pre class="code" data-no-i18n>&lt;Button size="lg"&gt;            // React
 height: var(--control-lg);    /* CSS */
-height: pt.control(lg);       // Sass</pre>
+height: breu.control(lg);       // Sass</pre>
 
     <span class="overline sub">A mesma escala em tudo</span>
     <div class="panel table-wrap reveal">
@@ -1085,7 +1121,7 @@ height: pt.control(lg);       // Sass</pre>
       <span class="lib-logo"><i data-lucide="feather"></i></span>
       <div class="lib-info">
         <div class="h4">Lucide</div>
-        <div class="caption t-mute">Biblioteca de ícones gratuita e open source (licença ISC) · mais de 1.500 ícones · traço de 1.5px no Pontes</div>
+        <div class="caption t-mute">Biblioteca de ícones gratuita e open source (licença ISC) · mais de 1.500 ícones · traço de 1.5px no Breu</div>
         <code class="mono t-sec">npm i lucide-react</code>
       </div>
       <div class="row lib-actions" style="gap:8px">
@@ -1462,7 +1498,7 @@ height: pt.control(lg);       // Sass</pre>
 
     <span class="overline sub">Header · a partir de lg</span>
     <div class="panel nv-header reveal">
-      <span class="brand"><span class="mark">P</span>Pontes</span>
+      <span class="brand"><span class="mark">B</span>Breu</span>
       <span class="nv-link on">Visão geral</span><span class="nv-link">Transações</span><span class="nv-link">Metas</span>
       <button class="btn btn-ghost btn-icon btn-sm nv-end" aria-label="Notificações"><i data-lucide="bell"></i></button>
       <button class="btn btn-primary btn-sm"><i data-lucide="plus"></i>Nova</button>
@@ -1529,14 +1565,14 @@ height: pt.control(lg);       // Sass</pre>
 <section class="block" id="exemplo">
   <div class="container">
     <div class="sec-head reveal">
-      <div><span class="overline">10 — Exemplo</span><h2 class="h1">Sistema de Finanças, montado com o Pontes.</h2></div>
+      <div><span class="overline">10 — Exemplo</span><h2 class="h1">Sistema de Finanças, montado com o Breu.</h2></div>
       <p>Sidebar, cabeçalho, stat cards, lista e orçamentos. Os números são de exemplo. Troque o tema para ver a tela nos dois modos.</p>
     </div>
     <div class="window reveal">
       <div class="window-bar"><i></i><i></i><i></i><span class="url"><i data-lucide="lock" style="width:12px;height:12px"></i>financas.pontes.dev</span></div>
       <div class="app">
         <aside class="sidebar" style="display:flex">
-          <div class="brand"><span class="mark">P</span>Finanças</div>
+          <div class="brand"><span class="mark">B</span>Finanças</div>
           <a class="nav-item on" href="#exemplo"><i data-lucide="layout-dashboard"></i>Visão geral</a>
           <a class="nav-item" href="#exemplo"><i data-lucide="arrow-left-right"></i>Transações<span class="count">128</span></a>
           <a class="nav-item" href="#exemplo"><i data-lucide="pie-chart"></i>Orçamentos</a>
@@ -1692,8 +1728,8 @@ height: pt.control(lg);       // Sass</pre>
 
 <footer>
   <div class="container">
-    <div class="brand"><span class="mark">P</span>Pontes Design System</div>
-    <span class="caption t-mute mono">v0.2 · Archivo · Lucide · 2026</span>
+    <div class="brand"><span class="mark">B</span>Breu Design System</div>
+    <span class="caption t-mute mono">v0.2 · by Pontes · 2026</span>
   </div>
 </footer>
 
@@ -1725,7 +1761,18 @@ height: pt.control(lg);       // Sass</pre>
     btn.innerHTML = `<i data-lucide="${t === "dark" ? "sun" : "moon"}"></i>`;
     icons(); renderSwatchState();
   }
-  const toggleTheme = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+  function toggleTheme() {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    const apply = () => {
+      root.classList.add("theme-switching");
+      setTheme(next);
+      getComputedStyle(root).color; // aplica as cores novas antes de religar as transições
+    };
+    const done = () => root.classList.remove("theme-switching");
+    const animate = document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (animate) document.startViewTransition(apply).finished.finally(done);
+    else { apply(); requestAnimationFrame(done); }
+  }
   $("#themeBtn").onclick = toggleTheme;
   $("#themeBtn2").onclick = toggleTheme;
 
@@ -2079,6 +2126,33 @@ height: pt.control(lg);       // Sass</pre>
   setTheme(root.dataset.theme);
   // Troca de idioma: o calendário recria os dias da semana; o resto é traduzido pelo i18n.js
   document.addEventListener("pontes:lang", () => { if ($("#dp").classList.contains("open")) dpRender(); });
+</script>
+<script>
+  /* Marca no menu a seção que está na tela */
+  (function () {
+    const nav = document.querySelector(".topbar .nav-links");
+    const links = [...nav.querySelectorAll('a[href^="#"]')];
+    const sections = links.map(a => document.querySelector(a.getAttribute("href")));
+    let current = null;
+    function update() {
+      const line = document.querySelector(".topbar").offsetHeight + 40;
+      let index = 0;
+      sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) index = i; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) index = links.length - 1;
+      const next = links[index];
+      if (next === current) return;
+      if (current) current.removeAttribute("aria-current");
+      next.setAttribute("aria-current", "true");
+      current = next;
+      // em telas estreitas, mantém o item ativo visível sem rolar a página
+      const a = next.getBoundingClientRect(), n = nav.getBoundingClientRect();
+      if (a.left < n.left) nav.scrollLeft -= n.left - a.left;
+      else if (a.right > n.right) nav.scrollLeft += a.right - n.right;
+    }
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    update();
+  })();
 </script>
 <script src="i18n/en.js"></script>
 <script src="i18n/i18n.js"></script>

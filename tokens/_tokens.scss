@@ -1,18 +1,18 @@
 // =============================================================
-// Pontes Design System — parcial Sass (v0.2)
+// Breu Design System — parcial Sass (v0.2)
 // Os valores vivem em tokens.css (trocam com o tema). Importe o
 // CSS uma vez no app e use este parcial nos .scss dos componentes:
 //
-//   @use "path/to/tokens/tokens" as pt;
-//   .card { padding: pt.space(lg); border-radius: pt.radius(md); }
-//   .card__title { @include pt.type(h3); }
-//   @include pt.above(md) { ... }
+//   @use "path/to/tokens/tokens" as breu;
+//   .card { padding: breu.space(lg); border-radius: breu.radius(md); }
+//   .card__title { @include breu.type(h3); }
+//   @include breu.above(md) { ... }
 // =============================================================
 
 @use "sass:map";
 
 // ---------- Cores ----------
-// pt.color(accent), pt.color(bg-hover), pt.color(text-muted)
+// breu.color(accent), breu.color(bg-hover), breu.color(text-muted)
 @function color($name) {
   @return var(--color-#{$name});
 }

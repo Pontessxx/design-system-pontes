@@ -1,23 +1,10 @@
 /* =============================================================
-   Pontes — dicionário pt-BR → en-US
+   Breu — dicionário pt-BR → en-US
    O HTML é escrito em português (idioma-fonte). Cada chave é o
    texto original, normalizado (espaços colapsados). No React, isto
    vira um arquivo de mensagens do react-i18next / next-intl.
    ============================================================= */
 window.PONTES_EN = {
-  "Vidro (liquid glass)": "Glass (liquid glass)",
-  "Entrevista agendada": "Interview scheduled",
-  "Frontend Engineer na Vtex, quinta às 14h. O vidro desfoca o que passa por trás e mantém o texto legível.": "Frontend Engineer at Vtex, Thursday at 2 PM. The glass blurs whatever passes behind it and keeps the text readable.",
-  "Confirmar": "Confirm",
-  "Reagendar": "Reschedule",
-  "Buscar vagas": "Search jobs",
-  "3 novidades": "3 updates",
-  "Só no que flutua": "Only on what floats",
-  "Header, menus, modal e tooltip. Cards, tabelas e formulários ficam sólidos.": "Header, menus, modal and tooltip. Cards, tables and forms stay solid.",
-  "Precisa de fundo": "Needs a backdrop",
-  "Sem nada atrás para desfocar, o vidro vira só um cartão pálido. Use sobre conteúdo que rola.": "With nothing behind it to blur, glass is just a pale card. Use it over content that scrolls.",
-  "Sempre com saída": "Always with a fallback",
-  "Sem suporte a blur, ou com \"reduzir transparência\" ligado, vira a superfície sólida.": "Without blur support, or with \"reduce transparency\" on, it becomes the solid surface.",
   /* ---------- Header / navegação ---------- */
   "Sobre": "About",
   "Cores": "Colors",
@@ -37,11 +24,11 @@ window.PONTES_EN = {
   "Design system pessoal · v0.4": "Personal design system · v0.4",
   "Ferramentas pessoais com": "Personal tools with",
   "acabamento de produto.": "product-grade finish.",
-  "Sou desenvolvedor frontend. O Pontes é o sistema que dá a mesma identidade a todos os meus projetos: premium, moderno e meu. Cada projeto é uma ponte entre um problema real e uma solução bem construída.":
-    "I'm a frontend developer. Pontes is the system that gives all my projects the same identity: premium, modern, and mine. Every project is a bridge between a real problem and a well-built solution.",
+  "Sou desenvolvedor frontend. O Breu é o sistema que dá a mesma identidade a todos os meus projetos: premium, moderno e meu. Cada projeto é uma ponte entre um problema real e uma solução bem construída.":
+    "I'm a frontend developer. Breu is the system that gives all my projects the same identity: premium, modern, and mine. Every project is a bridge between a real problem and a well-built solution.",
   "Ver componentes": "View components",
   "Trocar tema": "Switch theme",
-  "Projetos que usam o Pontes": "Projects built with Pontes",
+  "Projetos que usam o Breu": "Projects built with Breu",
   "Candidaturas, entrevistas e propostas": "Applications, interviews and offers",
   "Sistema de Finanças": "Finance System",
   "Receitas, despesas e orçamentos": "Income, expenses and budgets",
@@ -112,7 +99,7 @@ window.PONTES_EN = {
   "Uma biblioteca só, um traço só:": "One library, one stroke:",
   "(gratuita, licença ISC). No React use o pacote": "(free, ISC license). In React use the package",
   ". Ícones herdam a cor do texto (currentColor) e ficam a 8px do rótulo. Clique para copiar o nome.": ". Icons inherit the text color (currentColor) and sit 8px from the label. Click to copy the name.",
-  "Biblioteca de ícones gratuita e open source (licença ISC) · mais de 1.500 ícones · traço de 1.5px no Pontes": "Free, open-source icon library (ISC license) · 1,500+ icons · 1.5px stroke in Pontes",
+  "Biblioteca de ícones gratuita e open source (licença ISC) · mais de 1.500 ícones · traço de 1.5px no Breu": "Free, open-source icon library (ISC license) · 1,500+ icons · 1.5px stroke in Breu",
   "Ver catálogo": "Browse catalog",
   "Tamanhos": "Sizes",
   "16 · botões, tabelas": "16 · buttons, tables",
@@ -221,7 +208,6 @@ window.PONTES_EN = {
   "5 componentes": "5 components",
   "4 componentes": "4 components",
   "5 componentes": "5 components",
-  "Menu em vidro": "Glass menu",
   "item sobe um degrau": "item moves up one step",
   "2 componentes": "2 components",
   "Componente": "Component",
@@ -325,7 +311,7 @@ window.PONTES_EN = {
 
   /* ---------- Exemplo ---------- */
   "07 — Exemplo": "07 — Example",
-  "Sistema de Finanças, montado com o Pontes.": "Finance System, built with Pontes.",
+  "Sistema de Finanças, montado com o Breu.": "Finance System, built with Breu.",
   "Sidebar, cabeçalho, stat cards, lista e orçamentos. Os números são de exemplo. Troque o tema para ver a tela nos dois modos.": "Sidebar, header, stat cards, list and budgets. Sample numbers. Switch the theme to see the screen in both modes.",
   "Finanças": "Finance",
   "Visão geral": "Overview",
@@ -580,4 +566,18 @@ Object.assign(window.PONTES_EN, {
 Object.assign(window.PONTES_EN, {
   "Quanto mais intenso o teal, mais avançada a etapa": "The deeper the teal, the further along the stage",
   "alvos de no mínimo 44px no celular; botões e campos sobem para 44px.": "targets of at least 44px on mobile; buttons and fields grow to 44px."
+});
+Object.assign(window.PONTES_EN, {
+  "Projeto pessoal.": "Personal project.",
+  "Padrão de elite.": "Elite standard.",
+  "O Breu é o meu design system. Com ele, um painel de finanças, um rastreador de vagas e o que vier depois saem com o mesmo acabamento de produto pago. Peso nos títulos, calma nos dados e um teal que vem do mar.": "Breu is my design system. With it, a finance dashboard, a job tracker and whatever comes next ship with the same finish as a paid product. Weight in the headlines, calm in the data and a teal that comes from the sea.",
+  "Presença": "Presence",
+  "Chega e se impõe.": "Walks in and owns the room.",
+  "Títulos pesados e largos, botões em pílula e nada de enfeite.": "Heavy wide headlines, pill buttons and no ornament.",
+  "Precisão": "Precision",
+  "Cada detalhe medido.": "Every detail measured.",
+  "Uma escala só, números alinhados e contraste conferido no claro e no escuro.": "A single scale, aligned numbers and contrast checked in light and dark.",
+  "Identidade": "Identity",
+  "Feito uma vez, vale em todos.": "Built once, applies to all.",
+  "Os mesmos tokens servem CSS, Sass e Tailwind. Cada projeto é uma nova ponte.": "The same tokens serve CSS, Sass and Tailwind. Each project is a new bridge."
 });

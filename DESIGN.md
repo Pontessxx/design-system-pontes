@@ -1,4 +1,4 @@
-# Pontes Design System — v0.2
+# Breu — design system by Pontes (v0.2)
 
 Design system pessoal, do zero, para todos os projetos do autor. Vive só em código.
 
@@ -6,6 +6,7 @@ Legenda: **[Decidido]** confirmado pelo autor. **[Provisório]** está no códig
 
 ## 1. Intenção
 
+- **[Decidido]** Nome: **Breu**, o preto absoluto, em referência ao near-black `#0C0C0B`. Assinatura: by Pontes.
 - **[Decidido]** Transmitir profissionalismo, modernidade e ar premium. Não pode parecer velho.
 - **[Decidido]** Referências de sensação: Nike (peso, tamanho, pílula) e XP Investimentos (moderno, elite). Sem fontes, logos ou marcas deles.
 - **[Decidido]** A mesma ousadia em páginas de marca e em apps densos.
@@ -100,6 +101,7 @@ Um vocabulário só para CSS, Sass, Tailwind e props do React. Só existem os de
 
 - **[Provisório]** Base de 4px: `2xs` 4, `xs` 8, `sm` 12, `md` 16, `lg` 24, `xl` 32, `2xl` 48, `3xl` 64, `4xl` 96, `5xl` 128.
 - **[Provisório]** Conteúdo até 1200px; breakpoints `sm` 640, `md` 768, `lg` 1024 e `xl` 1440px, sempre mobile-first. Alvos de toque de no mínimo 44px.
+- **Troca de tema:** a página inteira muda junta, num esmaecimento de 320ms (View Transitions), com as transições dos componentes desligadas durante a troca. Sem isso cada elemento anima no próprio tempo.
 - **[Provisório]** Movimento de 200, 320 e 560ms com `cubic-bezier(0.2, 0, 0, 1)`. Com "reduzir movimento", saem os deslocamentos e ficam as trocas de cor.
 
 ## 7. Estados e acessibilidade
