@@ -67,8 +67,8 @@
   --color-bg: var(--palette-neutral-0);
   --color-bg-subtle: var(--palette-neutral-50);
   --color-bg-raised: var(--palette-neutral-0);
-  --color-bg-hover: var(--palette-neutral-100);
-  --color-bg-press: var(--palette-neutral-200);
+  --color-bg-hover: var(--palette-neutral-200);
+  --color-bg-press: var(--palette-neutral-300);
 
   /* Texto */
   --color-text: var(--palette-neutral-950);
@@ -82,8 +82,8 @@
 
   /* Ação principal */
   --color-primary: var(--palette-neutral-950);
-  --color-primary-hover: var(--palette-neutral-800);
-  --color-primary-press: var(--palette-neutral-700);
+  --color-primary-hover: var(--palette-teal-600);
+  --color-primary-press: var(--palette-teal-700);
   --color-on-primary: var(--palette-neutral-0);
 
   /* Acento */
@@ -125,8 +125,8 @@
   --color-bg: var(--palette-neutral-950);
   --color-bg-subtle: var(--palette-neutral-900);
   --color-bg-raised: var(--palette-neutral-900);
-  --color-bg-hover: var(--palette-neutral-850);
-  --color-bg-press: var(--palette-neutral-800);
+  --color-bg-hover: var(--palette-neutral-800);
+  --color-bg-press: var(--palette-neutral-700);
 
   --color-text: var(--palette-neutral-50);
   --color-text-secondary: var(--palette-neutral-300);
@@ -137,8 +137,8 @@
   --color-border-control: var(--palette-neutral-500);
 
   --color-primary: var(--palette-neutral-0);
-  --color-primary-hover: var(--palette-neutral-200);
-  --color-primary-press: var(--palette-neutral-300);
+  --color-primary-hover: var(--palette-teal-300);
+  --color-primary-press: var(--palette-teal-200);
   --color-on-primary: var(--palette-neutral-950);
 
   --color-accent: var(--palette-teal-300);
@@ -184,26 +184,34 @@
   --font-weight-heavy: 800;
 
   /* Tamanhos de texto [provisório] */
-  --font-size-xs: 0.6875rem;                          /* rótulo em caixa alta */
-  --font-size-sm: 0.875rem;                           /* tabelas, campos */
-  --font-size-md: 0.9375rem;                          /* texto padrão */
-  --font-size-lg: 1.0625rem;                          /* introdução */
-  --font-size-xl: 1.25rem;                            /* h3 */
-  --font-size-2xl: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);  /* h2 */
-  --font-size-3xl: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);     /* h1 */
-  --font-size-4xl: clamp(2.5rem, 1.25rem + 5vw, 5rem);       /* display */
+  --font-size-xs: 0.625rem;                          /* 10 · rótulo em caixa alta */
+  --font-size-sm: 0.75rem;                           /* 12 · legendas */
+  --font-size-md: 0.875rem;                          /* 14 · texto, tabelas, campos */
+  --font-size-lg: 1rem;                          /* 16 · introdução */
+  --font-size-xl: 1.125rem;                            /* 18 · h3 */
+  --font-size-2xl: clamp(1.5rem, 1.25rem + 0.5vw, 1.75rem);  /* h2 */
+  --font-size-3xl: clamp(2rem, 1.5rem + 2vw, 2.75rem);     /* h1 */
+  --font-size-4xl: clamp(2.5rem, 1rem + 5vw, 4.5rem);       /* display */
 
   /* Espaçamento, base 4px [provisório] */
+
+  /* Altura de linha: sempre múltiplos de 4 */
+  --line-height-xs: 12px;
+  --line-height-sm: 16px;
+  --line-height-md: 20px;
+  --line-height-lg: 24px;
+  --line-height-xl: 24px;
+
   --space-2xs: 4px;
   --space-xs: 8px;
   --space-sm: 12px;
   --space-md: 16px;
   --space-lg: 24px;
-  --space-xl: 32px;
-  --space-2xl: 48px;
-  --space-3xl: 64px;
-  --space-4xl: 96px;
-  --space-5xl: 128px;
+  --space-xl: 28px;
+  --space-2xl: 40px;
+  --space-3xl: 56px;
+  --space-4xl: 80px;
+  --space-5xl: 112px;
 
   /* Forma */
   --radius-sm: 2px;      /* checkbox, kbd */
@@ -212,10 +220,10 @@
   --line-width: 1px;
 
   /* Tamanhos de componente [provisório] */
-  --control-sm: 32px;
-  --control-md: 40px;
-  --control-lg: 48px;
-  --control-xl: 56px;
+  --control-sm: 24px;
+  --control-md: 32px;
+  --control-lg: 40px;
+  --control-xl: 48px;
 
   --icon-sm: 16px;
   --icon-md: 20px;
@@ -229,7 +237,7 @@
   --breakpoint-md: 768px;
   --breakpoint-lg: 1024px;
   --breakpoint-xl: 1440px;
-  --container-max: 1200px;
+  --container-max: 1080px;
 
   /* Movimento [provisório] */
   --duration-fast: 200ms;
@@ -237,4 +245,13 @@
   --duration-slow: 560ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* No celular, sm, md e lg sobem para 44px: o dedo precisa de alvo maior. */
+@media (max-width: 767px) {
+  :root {
+    --control-sm: 44px;
+    --control-md: 44px;
+    --control-lg: 44px;
+  }
 }

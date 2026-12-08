@@ -72,41 +72,43 @@ Contraste conferido por cálculo (fórmula do WCAG) nos dois temas: textos, acen
 
 | Estilo | Tamanho | Peso |
 |---|---|---|
-| `display` | 40 a 80px | 800 |
-| `h1` | 32 a 52px | 800 |
-| `h2` | 24 a 34px | 800 |
-| `h3` | 20px | 800 |
-| `body-lg` | 17px | 400 |
-| `body` | 15px | 400 |
-| `body-sm` | 14px | 400 |
-| `label` | 11px, caixa alta, espaçamento 0.16em | 600 |
+| `display` | 40 a 72px | 800 |
+| `h1` | 32 a 44px | 800 |
+| `h2` | 24 a 28px | 800 |
+| `h3` | 18px | 800 |
+| `body-lg` | 16px | 400 |
+| `body` | 14px | 400 |
+| `body-sm` | 12px | 400 |
+| `label` | 10px, caixa alta, espaçamento 0.16em | 600 |
 
 A Archivo larga ocupa mais espaço. Em valores grandes dentro de cards, impeça a quebra de linha e deixe o tamanho acompanhar o card (veja `.card__value` em `index.html`).
 
 ## 6. Escala sm · md · lg · xl
 
+**[Decidido]** Densidade compacta. Alturas e espaços em base 4, texto só em tamanhos pares e altura de linha em múltiplos de 4. O `md` tem 32px; o `sm`, 24px (mínimo de alvo da WCAG 2.2 AA). No celular, `sm`, `md` e `lg` sobem para 44px.
+
 Um vocabulário só para CSS, Sass, Tailwind e props do React. Só existem os degraus da escala, e mudar um token muda todos os componentes.
 
 | Token | sm | md | lg | xl |
 |---|---|---|---|---|
-| `--control-*` (altura) | 32 | 40 | 48 | 56 |
+| `--control-*` (altura) | 24 | 32 | 40 | 48 |
 | `--icon-*` | 16 | 20 | 24 | 40 |
-| `--space-*` | 12 | 16 | 24 | 32 |
-| `--font-size-*` | 14 | 15 | 17 | 20 |
+| `--space-*` | 12 | 16 | 24 | 28 |
+| `--font-size-*` | 12 | 14 | 16 | 18 |
 | `--breakpoint-*` | 640 | 768 | 1024 | 1440 |
 
 **[Provisório]** Os valores. No Tailwind, o espaçamento usa a escala numérica (`p-4` = `--space-md`).
 
 ## Espaçamento, layout e movimento
 
-- **[Provisório]** Base de 4px: `2xs` 4, `xs` 8, `sm` 12, `md` 16, `lg` 24, `xl` 32, `2xl` 48, `3xl` 64, `4xl` 96, `5xl` 128.
-- **[Provisório]** Conteúdo até 1200px; breakpoints `sm` 640, `md` 768, `lg` 1024 e `xl` 1440px, sempre mobile-first. Alvos de toque de no mínimo 44px.
+- **[Provisório]** Base de 4px: `2xs` 4, `xs` 8, `sm` 12, `md` 16, `lg` 24, `xl` 28, `2xl` 40, `3xl` 56, `4xl` 80, `5xl` 112.
+- **[Provisório]** Conteúdo até 1080px; breakpoints `sm` 640, `md` 768, `lg` 1024 e `xl` 1440px, sempre mobile-first. Alvos de toque de no mínimo 44px.
 - **Troca de tema:** a página inteira muda junta, num esmaecimento de 320ms (View Transitions), com as transições dos componentes desligadas durante a troca. Sem isso cada elemento anima no próprio tempo.
 - **[Provisório]** Movimento de 200, 320 e 560ms com `cubic-bezier(0.2, 0, 0, 1)`. Com "reduzir movimento", saem os deslocamentos e ficam as trocas de cor.
 
 ## 7. Estados e acessibilidade
 
-- **[Provisório]** Hover muda o fundo um degrau; pressionado vai um degrau além e encolhe para 0.98.
+- **[Provisório]** Hover no teal: o botão primário preenche de teal e o secundário ganha borda e texto teal. Os demais elementos mudam o fundo um degrau. Pressionado vai um degrau além e encolhe para 0.98.
 - **[Provisório]** Foco por teclado sempre visível, no acento.
 - **[Provisório]** Contraste mínimo AA.
 

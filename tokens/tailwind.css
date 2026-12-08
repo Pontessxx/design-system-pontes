@@ -83,10 +83,15 @@
   --breakpoint-xl: 1440px;
 
   --text-xs: var(--font-size-xs);
+  --text-xs--line-height: var(--line-height-xs);
   --text-sm: var(--font-size-sm);
+  --text-sm--line-height: var(--line-height-sm);
   --text-md: var(--font-size-md);
+  --text-md--line-height: var(--line-height-md);
   --text-lg: var(--font-size-lg);
+  --text-lg--line-height: var(--line-height-lg);
   --text-xl: var(--font-size-xl);
+  --text-xl--line-height: var(--line-height-xl);
   --text-2xl: var(--font-size-2xl);
   --text-3xl: var(--font-size-3xl);
   --text-4xl: var(--font-size-4xl);
