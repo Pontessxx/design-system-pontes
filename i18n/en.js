@@ -584,6 +584,8 @@ Object.assign(window.PONTES_EN, {
 });
 
 Object.assign(window.PONTES_EN, {
+  "Do breu,": "From the dark,",
+  "só o essencial aparece": "only the essential shows",
   "Projeto pessoal": "Personal project",
   "Padrão de elite": "Elite standard",
   "Chega e se impõe": "Walks in and owns the room",

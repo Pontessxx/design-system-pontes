@@ -140,7 +140,7 @@
   /* =========================================================
      SEÇÕES
      ========================================================= */
-  section.block { padding: var(--space-4xl) 0; border-top: 1px solid var(--color-border); }
+  section.block { padding: var(--space-4xl) 0; }
   .sec-head { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg) var(--space-2xl); margin-bottom: var(--space-2xl); align-items: end; }
   .sec-head .overline { color: var(--color-accent); margin-bottom: var(--space-sm); display: block; }
   .sec-head p { color: var(--color-text-secondary); max-width: 52ch; }
@@ -151,12 +151,18 @@
   .row { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
 
   /* Hero / Sobre */
-  .hero { padding: var(--space-3xl) 0 var(--space-4xl); position: relative; overflow: hidden; }
-  .hero-grid { display: grid; }
-  .pill { display: inline-flex; align-items: center; gap: var(--space-xs); height: 24px; padding: 0 var(--space-sm) 0 var(--space-2xs); border-radius: var(--radius-full); border: 1px solid var(--color-border-control); background: var(--color-bg-raised); font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-bottom: var(--space-lg); }
-  .pill .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--color-accent-subtle); display: grid; place-items: center; }
-  .pill .dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); }
-  .hero h1 { margin-bottom: var(--space-lg); }
+  .hero { padding: var(--space-2xl) 0 var(--space-4xl); position: relative; overflow: hidden; }
+  /* Pôster: o nome ocupa a largura toda sobre uma linha de horizonte.
+     29.44cqi = proporção da palavra na largura do bloco, só com CSS.
+     A margem em em compensa o respiro lateral das letras. */
+  .hero-poster { container-type: inline-size; }
+  .giant { width: max-content; white-space: nowrap; font-weight: 900; font-stretch: 125%; font-size: 29.44cqi; line-height: 0.8; letter-spacing: -0.04em; margin-left: -0.082em; }
+  .horizon { height: 2px; background: var(--color-accent); margin: var(--space-xl) 0; }
+  .hero-foot { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-xl); align-items: start; }
+  .hero-foot > div { display: grid; justify-items: start; }
+  .hero-foot p.body-lg { margin-bottom: 0; }
+  .hero-foot .display { font-size: var(--font-size-3xl); }
+  @media (max-width: 1099px) { .hero-foot { grid-template-columns: 1fr; } }
   .hero h1 .soft { color: var(--color-text-muted); }
   .hero p.body-lg { color: var(--color-text-secondary); max-width: 50ch; margin-bottom: var(--space-xl); }
 
@@ -426,7 +432,7 @@
   .menu-item .lang-tag { margin-left: auto; font-family: var(--font-mono); font-size: var(--font-size-sm); color: var(--color-text-muted); }
   .menu-item .lang-tag + .chk { margin-left: var(--space-xs); }
   .dd-wrap.open .menu { opacity: 1; transform: none; pointer-events: auto; }
-  .menu-label { font-family: var(--font-mono); font-size: var(--font-size-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted); padding: var(--space-xs) var(--space-xs) var(--space-2xs); }
+  .menu-label { text-align: left; font-family: var(--font-mono); font-size: var(--font-size-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted); padding: var(--space-xs) var(--space-xs) var(--space-2xs); }
   .menu-item { width: 100%; display: flex; align-items: center; gap: var(--space-xs); height: var(--control-md); padding: 0 var(--space-xs); border: none; background: none; border-radius: var(--radius-md); font-size: var(--font-size-md); color: var(--color-text-secondary); text-align: left; outline: none; transition: background var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard); }
   .menu-item:hover, .menu-item:focus-visible { background: var(--color-bg-hover); color: var(--color-text); }
   .menu-item kbd { margin-left: auto; }
@@ -899,13 +905,13 @@
 
 <!-- ================= SOBRE ================= -->
 <section class="hero" id="sobre">
-  <div class="container hero-grid">
-    <div class="reveal">
-      <span class="pill"><span class="dot"></span>Design system pessoal · v0.2</span>
-      <h1 class="display">Projeto pessoal<br><span class="soft">Padrão de elite</span></h1>
-      <p class="body-lg">O Breu é o meu design system. Com ele, um painel de finanças, um rastreador de vagas e o que vier depois saem com o mesmo acabamento de produto pago. Peso nos títulos, calma nos dados e um teal que vem do mar.</p>
-      <div class="row">
-        <a href="#componentes" class="btn btn-primary btn-lg">Ver componentes<i data-lucide="arrow-right"></i></a>
+  <div class="container hero-poster reveal">
+    <div class="giant" data-no-i18n aria-hidden="true">BREU</div>
+    <div class="horizon"></div>
+    <div class="hero-foot">
+      <h1 class="display"><span class="soft">Do breu,</span><br>só o essencial aparece</h1>
+      <div>
+        <p class="body-lg">O Breu é o meu design system. Com ele, um painel de finanças, um rastreador de vagas e o que vier depois saem com o mesmo acabamento de produto pago. Peso nos títulos, calma nos dados e um teal que vem do mar.</p>
       </div>
     </div>
   </div>
