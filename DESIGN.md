@@ -21,22 +21,22 @@ Legenda: **[Decidido]** confirmado pelo autor. **[Provisório]** está no códig
 | `tokens/_tokens.scss` | Atalhos e mixins Sass |
 | `tokens/tailwind.css` | Tema do Tailwind v4 |
 | `index.html` | Página de teste dos tokens e componentes |
-| `i18n/` | Troca pt-BR / en-US da página de teste |
 
 - **[Decidido]** React + TypeScript, com SCSS ou Tailwind conforme o projeto.
 - **[Decidido]** Classes simples em BEM (`bloco__elemento--variação`), sem CSS Modules.
 - **[Decidido]** Tokens sem prefixo de marca, nomeados por categoria: `--categoria-papel-variação` (`--color-bg-hover`, `--space-md`).
-- **[Provisório]** Duas camadas: primitivos `--palette-*` (só valores) e semânticos `--color-*` (o que componentes usam).
-- **[Pendente]** Pacote React, Storybook e como distribuir e versionar entre projetos.
+- **[Decidido]** Duas camadas: primitivos `--palette-*` (só valores) e semânticos `--color-*` (o que componentes usam).
+- **[Decidido]** Pacote neste mesmo repositório (React, TypeScript, SCSS, Vite e Storybook), a ser montado pelo autor.
+- **[Decidido]** Instalação pelo GitHub, com versões marcadas por tags. npm só se um dia precisar.
 
 ## 3. Cor
 
 - **[Decidido]** Near-black `#0C0C0B`: fundo do escuro e cor de ação no claro.
 - **[Decidido]** Teal `#006D77`: acento.
 - **[Decidido]** Cinzas neutros puros, sem temperatura.
-- **[Provisório]** `primary` é near-black no claro e branco no escuro. O teal é só acento (link, foco, selecionado).
-- **[Provisório]** No escuro, o acento é `#4FB8C2` (8,36:1 sobre o fundo; o `#006D77` daria só 3,22:1).
-- **[Provisório]** Componentes usam só tokens semânticos, nunca primitivos ou hex.
+- **[Decidido]** `primary` é near-black no claro e branco no escuro. O teal é só acento (link, foco, selecionado, hover).
+- **[Decidido]** No escuro, o acento é `#4FB8C2` (8,36:1 sobre o fundo; o `#006D77` daria só 3,22:1).
+- **[Decidido]** Componentes usam só tokens semânticos, nunca primitivos ou hex.
 
 | Grupo | Tokens | Para quê |
 |---|---|---|
@@ -50,7 +50,7 @@ Legenda: **[Decidido]** confirmado pelo autor. **[Provisório]** está no códig
 
 Todos levam o prefixo `--color-`. Os valores de cada tema estão em `tokens/tokens.css` e na seção Cores do `index.html`.
 
-**[Provisório]** Distribuição 60 · 30 · 10: base neutra, estrutura e cor com função.
+**[Decidido]** Distribuição 60 · 30 · 10 como orientação, não regra rígida: base neutra, estrutura e cor com função.
 
 Contraste conferido por cálculo (fórmula do WCAG) nos dois temas: textos, acento, feedback sobre o próprio fundo claro ficam em 4,5:1 ou mais; a borda dos campos, em 3:1 ou mais.
 
@@ -58,17 +58,17 @@ Contraste conferido por cálculo (fórmula do WCAG) nos dois temas: textos, acen
 
 - **[Decidido]** Botões e etiquetas em pílula.
 - **[Decidido]** Cards e campos com canto de 4px.
-- **[Provisório]** O mesmo canto de 4px em tabelas, menus, modais e toasts.
-- **[Provisório]** Linhas de 1px no lugar de sombras. Menus e modais se separam por borda e fundo escurecido.
+- **[Decidido]** O mesmo canto de 4px em tabelas, menus, modais e toasts.
+- **[Decidido]** Linhas de 1px no lugar de sombras. Menus e modais se separam por borda e fundo escurecido.
 
 ## 5. Tipografia
 
 - **[Decidido]** Archivo (Google Fonts) em largura 118%, em toda a interface.
 - Algarismos tabulares: conferido, os dez dígitos têm a mesma largura. Use em tudo que se compara.
-- **[Provisório]** Pesos 400, 600 e 800. Títulos pesados com letras justas; rótulos pequenos em caixa alta e espaçados.
-- **[Pendente]** Fonte mono para código (hoje usa a do sistema).
+- **[Decidido]** Pesos 400, 600 e 800. Títulos pesados com letras justas; rótulos pequenos em caixa alta e espaçados.
+- **[Decidido]** Geist Mono para código, nomes de token e rótulos técnicos.
 
-**[Provisório]** Escala (`--font-size-xs` a `--font-size-4xl`), fluida nos títulos:
+**[Decidido]** Escala (`--font-size-xs` a `--font-size-4xl`), fluida nos títulos. Os 10px são só para rótulo curto em caixa alta, nunca para frase:
 
 | Estilo | Tamanho | Peso |
 |---|---|---|
@@ -97,28 +97,28 @@ Um vocabulário só para CSS, Sass, Tailwind e props do React. Só existem os de
 | `--font-size-*` | 12 | 14 | 16 | 18 |
 | `--breakpoint-*` | 640 | 768 | 1024 | 1440 |
 
-**[Provisório]** Os valores. No Tailwind, o espaçamento usa a escala numérica (`p-4` = `--space-md`).
+**[Decidido]** Os valores. No Tailwind, o espaçamento usa a escala numérica (`p-4` = `--space-md`).
 
 ## Espaçamento, layout e movimento
 
-- **[Provisório]** Base de 4px: `2xs` 4, `xs` 8, `sm` 12, `md` 16, `lg` 24, `xl` 28, `2xl` 40, `3xl` 56, `4xl` 80, `5xl` 112.
-- **[Provisório]** Conteúdo até 1080px; breakpoints `sm` 640, `md` 768, `lg` 1024 e `xl` 1440px, sempre mobile-first. Alvos de toque de no mínimo 44px.
+- **[Decidido]** Base de 4px: `2xs` 4, `xs` 8, `sm` 12, `md` 16, `lg` 24, `xl` 28, `2xl` 40, `3xl` 56, `4xl` 80, `5xl` 112.
+- **[Decidido]** Conteúdo até 1080px em páginas; apps com tabelas grandes usam a largura toda. Breakpoints `sm` 640, `md` 768, `lg` 1024 e `xl` 1440px, sempre mobile-first. Alvos de toque de no mínimo 44px.
 - **Troca de tema:** a página inteira muda junta, num esmaecimento de 320ms (View Transitions), com as transições dos componentes desligadas durante a troca. Sem isso cada elemento anima no próprio tempo.
-- **[Provisório]** Movimento de 200, 320 e 560ms com `cubic-bezier(0.2, 0, 0, 1)`. Com "reduzir movimento", saem os deslocamentos e ficam as trocas de cor.
+- **[Decidido]** Movimento de 200, 320 e 560ms com `cubic-bezier(0.2, 0, 0, 1)`. Com "reduzir movimento", saem os deslocamentos e ficam as trocas de cor.
 
 ## 7. Estados e acessibilidade
 
-- **[Provisório]** Hover no teal: o botão primário preenche de teal e o secundário ganha borda e texto teal. Os demais elementos mudam o fundo um degrau. Pressionado vai um degrau além e encolhe para 0.98.
-- **[Provisório]** Foco por teclado sempre visível, no acento.
-- **[Provisório]** Contraste mínimo AA.
+- **[Decidido]** Hover no teal: o botão primário preenche de teal e o secundário ganha borda e texto teal. Os demais elementos mudam o fundo um degrau. Pressionado vai um degrau além e encolhe para 0.98.
+- **[Decidido]** Foco por teclado sempre visível, no acento.
+- **[Decidido]** Contraste mínimo AA, com uma exceção aceita pelo autor: o trilho do switch desligado, em cinza claro (1,54:1 no claro e 1,80:1 no escuro; o recomendado para controles é 3:1). Por isso o switch sempre leva um rótulo ao lado.
 
 ## 8. Componentes
 
-**[Provisório]** Demonstrados em `index.html`, ainda em HTML e CSS: botões, formulários (campo, select, switch, checkbox, controle segmentado), etiquetas, alertas, toast, stat cards, tabela, abas, menus, seletor de período, estados vazios, modal e gráficos. A seção Estados mostra hover, foco, pressionado e desabilitado lado a lado.
+**[Decidido]** Em React, entram por etapas: primeiro botão, campo, etiqueta e tabela; o resto conforme a necessidade. Demonstrados em `index.html`, ainda em HTML e CSS: botões, formulários (campo, select, switch, checkbox, controle segmentado), etiquetas, alertas, toast, stat cards, tabela, abas, menus, seletor de período, estados vazios, modal e gráficos. A seção Estados mostra hover, foco, pressionado e desabilitado lado a lado.
 
 ## Navegação
 
-**[Provisório]** Os mesmos destinos, na mesma ordem, em qualquer largura. Item ativo em teal.
+**[Decidido]** Os mesmos destinos, na mesma ordem, em qualquer largura. Item ativo em teal.
 
 | Largura | Forma |
 |---|---|
@@ -130,16 +130,17 @@ Trilha de navegação para hierarquia e paginação para listas longas.
 
 ## Ícones
 
-**[Provisório]** Lucide, traço de 2px, mínimo de 16px (abaixo disso borra em telas comuns), cor herdada do texto, 8px até o rótulo. Ícone sozinho leva `aria-label`. No React: `lucide-react`.
+**[Decidido]** Lucide, traço de 2px, mínimo de 16px (abaixo disso borra em telas comuns), cor herdada do texto, 8px até o rótulo. Ícone sozinho leva `aria-label`. No React: `lucide-react`.
 
 ## Gráficos
 
-**[Provisório]** Seis cores em ordem fixa, validadas para daltonismo na versão anterior (os valores não mudaram). Receitas em verde e despesas em vermelho, sempre com legenda, ordem fixa e rótulo. Um eixo só.
+**[Decidido]** Seis cores em ordem fixa, validadas para daltonismo na versão anterior (os valores não mudaram). Receitas em verde e despesas em vermelho, sempre com legenda, ordem fixa e rótulo. Um eixo só.
 
 ## 9. Idioma
 
-- **[Provisório]** pt-BR como fonte e en-US como segunda língua na página de teste.
-- **[Pendente]** Idioma dos textos internos dos componentes React e tom de voz.
+- **[Decidido]** A página de demonstração é em inglês. A documentação, em português.
+- **[Decidido]** Os textos internos dos componentes React vêm em inglês e o app pode trocar todos.
+- **[Decidido]** Tom de voz: frases curtas e diretas, título sem ponto final, botão com verbo (`Save job`, não `OK`) e erro dizendo como resolver.
 
 ## Mascote
 
@@ -147,7 +148,6 @@ Trilha de navegação para hierarquia e paginação para listas longas.
 
 ## 10. Pendências
 
-- Fonte mono.
-- Logo (a cargo do autor).
-- Distribuição, pacote React e Storybook.
+- Logo: pantera com as manchas, a gerar pelo autor.
+- Montar o pacote React e o Storybook (a cargo do autor).
 - Compilar e testar o Sass e o Tailwind num app real.

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..700&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 <link rel="stylesheet" href="tokens/tokens.css">
 <style>
@@ -93,7 +94,7 @@
     .topbar .container { gap: 20px; }
     .nav-links { gap: 0; }
     .nav-links a { padding: var(--space-2xs) var(--space-xs); font-size: var(--font-size-sm); }
-    .topbar .nav-actions .lbl, .lang-dd .chev { display: none; }
+    .topbar .nav-actions .lbl { display: none; }
     .topbar .nav-actions a.btn-sm { width: var(--control-md); height: var(--control-md); padding: 0; justify-content: center; }
   }
   .nav-links a { display: block; padding: var(--space-2xs) var(--space-xs); border-radius: var(--radius-md); font-size: var(--font-size-md); color: var(--color-text-muted); transition: color var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard); }
@@ -429,13 +430,6 @@
   }
   .dd-wrap.open .menu { visibility: visible; transition-delay: 0s; }
   .menu.right { left: auto; right: 0; transform-origin: top right; }
-  .lang-dd .menu { min-width: 220px; width: max-content; }
-  .lang-dd .menu-item { white-space: nowrap; }
-  .lang-dd .lang-code { font-family: var(--font-mono); font-size: var(--font-size-sm); letter-spacing: .04em; }
-  .lang-dd .chev { width: 12px; height: 12px; color: var(--color-text-muted); transition: transform var(--duration-fast) var(--ease-standard); }
-  .lang-dd.open .chev { transform: rotate(180deg); }
-  .menu-item .lang-tag { margin-left: auto; font-family: var(--font-mono); font-size: var(--font-size-sm); color: var(--color-text-muted); }
-  .menu-item .lang-tag + .chk { margin-left: var(--space-xs); }
   .dd-wrap.open .menu { opacity: 1; transform: none; pointer-events: auto; }
   .menu-label { text-align: left; font-family: var(--font-mono); font-size: var(--font-size-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted); padding: var(--space-xs) var(--space-xs) var(--space-2xs); }
   .menu-item { width: 100%; display: flex; align-items: center; gap: var(--space-xs); height: var(--control-md); padding: 0 var(--space-xs); border: none; background: none; border-radius: var(--radius-md); font-size: var(--font-size-md); color: var(--color-text-secondary); text-align: left; outline: none; transition: background var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard); }
@@ -872,11 +866,11 @@
   .topbar .nav-actions .btn { min-width: var(--h); flex-shrink: 0; }
 
   /* Menus e calendário: abrem para o lado onde cabem; no celular sobem de baixo */
-  .dd-wrap:not(.lang-dd) .menu { max-height: var(--room, none); overflow-y: auto; overscroll-behavior: contain; }
+  .dd-wrap .menu { max-height: var(--room, none); overflow-y: auto; overscroll-behavior: contain; }
   .dd-wrap.up .menu { top: auto; bottom: calc(100% + var(--space-2xs)); }
   @media (max-width: 767px) {
-    .dd-wrap:not(.lang-dd) .menu { position: fixed; top: auto; bottom: var(--space-xs); left: var(--space-xs); right: var(--space-xs); width: auto !important; min-width: 0; max-height: 70vh; transform-origin: bottom center; }
-    .dd-wrap:not(.lang-dd) .menu.datepicker { justify-content: center; }
+    .dd-wrap .menu { position: fixed; top: auto; bottom: var(--space-xs); left: var(--space-xs); right: var(--space-xs); width: auto !important; min-width: 0; max-height: 70vh; transform-origin: bottom center; }
+    .dd-wrap .menu.datepicker { justify-content: center; }
   }
 
   /* Switch sem borda: o trilho desligado é um cinza claro cheio */
@@ -909,30 +903,22 @@
   <div class="container">
     <a href="#" class="brand"><span class="mark">B</span>Breu</a>
     <ul class="nav-links">
-      <li><a href="#sobre"><i data-lucide="info"></i>Sobre</a></li>
-      <li><a href="#cores"><i data-lucide="palette"></i>Cores</a></li>
-      <li><a href="#tipografia"><i data-lucide="type"></i>Tipografia</a></li>
-      <li><a href="#escala"><i data-lucide="ruler"></i>Escala</a></li>
-      <li><a href="#icones"><i data-lucide="shapes"></i>Ícones</a></li>
-      <li><a href="#componentes"><i data-lucide="component"></i>Componentes</a></li>
-      <li><a href="#estados"><i data-lucide="mouse-pointer-click"></i>Estados</a></li>
-      <li><a href="#selecao"><i data-lucide="list-checks"></i>Seleção</a></li>
-      <li><a href="#graficos"><i data-lucide="chart-column"></i>Gráficos</a></li>
-      <li><a href="#navegacao"><i data-lucide="compass"></i>Navegação</a></li>
-      <li><a href="#exemplo"><i data-lucide="layout-dashboard"></i>Exemplo</a></li>
-      <li><a href="#responsivo"><i data-lucide="monitor-smartphone"></i>Responsivo</a></li>
+      <li><a href="#sobre"><i data-lucide="info"></i>About</a></li>
+      <li><a href="#cores"><i data-lucide="palette"></i>Colors</a></li>
+      <li><a href="#tipografia"><i data-lucide="type"></i>Typography</a></li>
+      <li><a href="#escala"><i data-lucide="ruler"></i>Scale</a></li>
+      <li><a href="#icones"><i data-lucide="shapes"></i>Icons</a></li>
+      <li><a href="#componentes"><i data-lucide="component"></i>Components</a></li>
+      <li><a href="#estados"><i data-lucide="mouse-pointer-click"></i>States</a></li>
+      <li><a href="#selecao"><i data-lucide="list-checks"></i>Selection</a></li>
+      <li><a href="#graficos"><i data-lucide="chart-column"></i>Charts</a></li>
+      <li><a href="#navegacao"><i data-lucide="compass"></i>Navigation</a></li>
+      <li><a href="#exemplo"><i data-lucide="layout-dashboard"></i>Example</a></li>
+      <li><a href="#responsivo"><i data-lucide="monitor-smartphone"></i>Responsive</a></li>
       <li><a href="#tokens"><i data-lucide="braces"></i>Tokens</a></li>
     </ul>
     <div class="nav-actions">
-      <div class="dd-wrap lang-dd">
-        <button class="btn btn-ghost btn-sm" aria-label="Mudar idioma" aria-haspopup="menu" aria-expanded="false"><i data-lucide="globe"></i><span class="lang-code">PT</span><i data-lucide="chevron-down" class="chev"></i></button>
-        <div class="menu right" role="menu">
-          <div class="menu-label">Idioma</div>
-          <button class="menu-item" role="menuitemradio" aria-checked="true" data-lang="pt-BR"><span data-no-i18n lang="pt-BR">Português (Brasil)</span><span class="lang-tag">PT-BR</span><i data-lucide="check" class="chk"></i></button>
-          <button class="menu-item" role="menuitemradio" aria-checked="false" data-lang="en-US"><span data-no-i18n lang="en-US">English (US)</span><span class="lang-tag">EN-US</span><i data-lucide="check" class="chk"></i></button>
-        </div>
-      </div>
-      <button class="btn btn-ghost btn-icon" id="themeBtn" aria-label="Alternar tema"><i data-lucide="moon"></i></button>
+      <button class="btn btn-ghost btn-icon" id="themeBtn" aria-label="Toggle theme"><i data-lucide="moon"></i></button>
       <a href="DESIGN.md" class="btn btn-secondary btn-sm" title="DESIGN.md"><i data-lucide="file-text"></i><span class="lbl">DESIGN.md</span></a>
     </div>
   </div>
@@ -945,18 +931,18 @@
   <div class="container hero-poster">
     <img class="hero-panther on-dark" src="assets/pantera-escura.webp" width="1672" height="941" alt="">
     <img class="hero-panther on-light" src="assets/pantera-clara.webp" width="1672" height="941" alt="">
-    <div class="giant" data-no-i18n aria-hidden="true">BREU</div>
+    <div class="giant" aria-hidden="true">BREU</div>
     <div class="hero-foot">
-      <h1 class="display"><span class="soft">Do breu,</span><br>só o essencial aparece</h1>
+      <h1 class="display"><span class="soft">From the dark,</span><br>only the essential shows</h1>
       <div>
-        <p class="body-lg">O Breu é o meu design system. Ele não pede atenção. Ele toma.</p>
+        <p class="body-lg">Breu is my design system. It doesn’t ask for attention. It takes it.</p>
       </div>
     </div>
   </div>
   <div class="container pitch reveal">
-    <div><span class="overline">Presença</span><p class="h3">Chega e se impõe</p><p>Títulos pesados e largos, botões em pílula e nada de enfeite.</p></div>
-    <div><span class="overline">Precisão</span><p class="h3">Cada detalhe medido</p><p>Uma escala só, números alinhados e contraste conferido no claro e no escuro.</p></div>
-    <div><span class="overline">Identidade</span><p class="h3">Feito uma vez, vale em todos</p><p>Os mesmos tokens servem CSS, Sass e Tailwind. Cada projeto é uma nova ponte.</p></div>
+    <div><span class="overline">Presence</span><p class="h3">Walks in and owns the room</p><p>Heavy wide headlines, pill buttons and no ornament.</p></div>
+    <div><span class="overline">Precision</span><p class="h3">Every detail measured</p><p>A single scale, aligned numbers and contrast checked in light and dark.</p></div>
+    <div><span class="overline">Identity</span><p class="h3">Built once, applies to all</p><p>The same tokens serve CSS, Sass and Tailwind. Each project is a new bridge.</p></div>
   </div>
 </section>
 
@@ -964,14 +950,14 @@
 <section class="block">
   <div class="container">
     <div class="sec-head reveal">
-      <div><span class="overline">00 — Princípios</span><h2 class="h1">Quatro regras para decidir qualquer detalhe</h2></div>
-      <p>Quando uma decisão de design não estiver no documento, ela deve passar por estes quatro filtros.</p>
+      <div><span class="overline">00 — Principles</span><h2 class="h1">Four rules to decide any detail</h2></div>
+      <p>When a design decision isn't in the document, it has to pass these four filters.</p>
     </div>
     <div class="principles reveal">
-      <div class="panel principle"><span class="num">01</span><div class="h4">Silencioso</div><p>A interface não disputa atenção com os dados. Neutros, um acento, nenhum enfeite.</p></div>
-      <div class="panel principle"><span class="num">02</span><div class="h4">Preciso</div><p>Grade de 4px, números tabulares, ícones com o mesmo traço. Detalhes pequenos, feitos certo.</p></div>
-      <div class="panel principle"><span class="num">03</span><div class="h4">Suave</div><p>Transições de 200 a 320ms, discretas. O movimento acompanha a ação sem fazer ninguém esperar.</p></div>
-      <div class="panel principle"><span class="num">04</span><div class="h4">Meu</div><p>Antes de copiar um padrão popular, ver se ele combina com o resto do sistema.</p></div>
+      <div class="panel principle"><span class="num">01</span><div class="h4">Quiet</div><p>The interface never competes with the data. Neutrals, one accent, no ornaments.</p></div>
+      <div class="panel principle"><span class="num">02</span><div class="h4">Precise</div><p>4px grid, tabular numbers, icons with the same stroke. Small details, done right.</p></div>
+      <div class="panel principle"><span class="num">03</span><div class="h4">Smooth</div><p>Discreet 200 to 320ms transitions. Motion follows the action without making anyone wait.</p></div>
+      <div class="panel principle"><span class="num">04</span><div class="h4">Mine</div><p>Before copying a popular pattern, check that it fits the rest of the system.</p></div>
     </div>
   </div>
 </section>
@@ -980,82 +966,82 @@
 <section class="block" id="cores">
   <div class="container">
     <div class="sec-head reveal">
-      <div><span class="overline">01 — Cores</span><h2 class="h1">Uma paleta, dois temas</h2></div>
-      <p>Tokens semânticos: o nome diz o que a cor faz, e cada tema define o valor. O tema escuro foi escolhido à mão, não invertido. Clique em uma cor para copiar o valor do tema atual.</p>
+      <div><span class="overline">01 — Colors</span><h2 class="h1">One palette, two themes</h2></div>
+      <p>Semantic tokens: the name says what the color does, and each theme sets the value. The dark theme was hand-picked, not inverted. Click a color to copy the current theme's value.</p>
     </div>
 
-    <span class="overline sub">Fundos</span>
-    <p class="why">Onde o conteúdo se apoia. Quanto mais interação, mais um degrau: padrão, hover, pressionado.</p>
+    <span class="overline sub">Backgrounds</span>
+    <p class="why">Where content rests. Each level of interaction goes one step further: default, hover, pressed.</p>
     <div class="swatches reveal" data-group="bg"></div>
-    <span class="overline sub">Texto</span>
-    <p class="why">A hierarquia de leitura. Do que precisa ser lido primeiro ao que está desabilitado.</p>
+    <span class="overline sub">Text</span>
+    <p class="why">The reading hierarchy, from what must be read first to what is disabled.</p>
     <div class="swatches reveal" data-group="text"></div>
-    <span class="overline sub">Bordas</span>
-    <p class="why">A borda comum só separa. A borda de campo é mais forte porque precisa ser vista (contraste de 3:1).</p>
+    <span class="overline sub">Borders</span>
+    <p class="why">The common border only separates. The field border is stronger because it must be seen (3:1 contrast).</p>
     <div class="swatches reveal" data-group="border"></div>
-    <span class="overline sub">Ação principal</span>
-    <p class="why">O botão mais importante da tela. Near-black no claro e branco no escuro.</p>
+    <span class="overline sub">Primary action</span>
+    <p class="why">The most important button on screen. Near-black in light, white in dark.</p>
     <div class="swatches reveal" data-group="primary"></div>
-    <span class="overline sub">Acento</span>
-    <p class="why">O teal marca onde você está: link, foco, item ativo e seleção. Não é a cor do botão principal.</p>
+    <span class="overline sub">Accent</span>
+    <p class="why">Teal marks where you are: link, focus, active item and selection. It is not the primary button color.</p>
     <div class="swatches reveal" data-group="accent"></div>
     <span class="overline sub">Feedback</span>
-    <p class="why">Resultado de algo: deu certo, atenção, erro ou informação. Sempre com texto ou ícone junto.</p>
+    <p class="why">The result of something: success, warning, error or information. Always with text or an icon.</p>
     <div class="swatches reveal" data-group="feedback"></div>
-    <span class="overline sub">Gráficos</span>
-    <p class="why">Séries de dados, em ordem fixa. Não servem para status nem para botões.</p>
+    <span class="overline sub">Charts</span>
+    <p class="why">Data series in a fixed order. Not for status or buttons.</p>
     <div class="swatches reveal" data-group="chart"></div>
-    <span class="overline sub">Primitivos</span>
-    <p class="why">São só os valores. Os tokens acima apontam para eles. Componente nunca usa primitivo direto: é isso que faz o tema trocar sozinho.</p>
-    <div class="scales reveal" id="scales" data-no-i18n></div>
+    <span class="overline sub">Primitives</span>
+    <p class="why">Just the values. The tokens above point to them. Components never use a primitive directly: that is what lets the theme switch by itself.</p>
+    <div class="scales reveal" id="scales"></div>
 
-    <span class="overline sub">Distribuição 60 · 30 · 10</span>
+    <span class="overline sub">60 · 30 · 10 distribution</span>
     <div class="panel ratio-wrap reveal">
       <div class="ratio-legend">
-        <div><div class="pct">60%</div><div class="label">Base neutra</div><p>Fundos de página e áreas de apoio. É o que dá o ar calmo.</p><code>bg · bg-subtle</code></div>
-        <div><div class="pct">30%</div><div class="label">Estrutura</div><p>Cards, bordas, texto e ícones. Organiza o conteúdo sem chamar atenção.</p><code>bg-raised · border · text</code></div>
-        <div><div class="pct">10%</div><div class="label">Cor com função</div><p>Botão primário e switches (~6%), status, gráficos e categorias (~3%), teal (~1%).</p><code>primary · success/danger · chart · accent</code></div>
+        <div><div class="pct">60%</div><div class="label">Neutral base</div><p>Page backgrounds and supporting areas. This is what makes it feel calm.</p><code>bg · bg-subtle</code></div>
+        <div><div class="pct">30%</div><div class="label">Structure</div><p>Cards, borders, text and icons. Organizes content without drawing attention.</p><code>bg-raised · border · text</code></div>
+        <div><div class="pct">10%</div><div class="label">Functional color</div><p>Primary button and switches (~6%), status, charts and categories (~3%), teal (~1%).</p><code>primary · success/danger · chart · accent</code></div>
       </div>
       <div class="ratio-theme" data-theme="light">
-        <div class="overline t-mute">Tema claro</div>
+        <div class="overline t-mute">Light theme</div>
         <div class="ratio-bar">
           <div style="flex:60;background:var(--color-bg);color:var(--color-text-muted)">60 bg · bg-subtle</div>
-          <div style="flex:30;background:var(--color-bg-hover);color:var(--color-text-secondary)">30 estrutura</div>
+          <div style="flex:30;background:var(--color-bg-hover);color:var(--color-text-secondary)">30 structure</div>
           <div style="flex:6;background:var(--color-primary);color:var(--color-on-primary)">6</div>
           <div style="flex:3;background:linear-gradient(90deg,var(--color-success) 0 25%,var(--color-info) 25% 50%,var(--color-warning) 50% 75%,var(--color-danger) 75%)"></div>
           <div style="flex:1;background:var(--color-accent)"></div>
         </div>
       </div>
       <div class="ratio-theme" data-theme="dark">
-        <div class="overline t-mute">Tema escuro</div>
+        <div class="overline t-mute">Dark theme</div>
         <div class="ratio-bar">
           <div style="flex:60;background:var(--color-bg);color:var(--color-text-muted)">60 bg · bg-subtle</div>
-          <div style="flex:30;background:var(--color-bg-hover);color:var(--color-text-secondary)">30 estrutura</div>
+          <div style="flex:30;background:var(--color-bg-hover);color:var(--color-text-secondary)">30 structure</div>
           <div style="flex:6;background:var(--color-primary);color:var(--color-on-primary)">6</div>
           <div style="flex:3;background:linear-gradient(90deg,var(--color-success) 0 25%,var(--color-info) 25% 50%,var(--color-warning) 50% 75%,var(--color-danger) 75%)"></div>
           <div style="flex:1;background:var(--color-accent)"></div>
         </div>
       </div>
-      <p class="caption t-mute">Regra prática: se uma tela tem mais de 10% de cor, algum status, gráfico ou destaque está sobrando. O teal fica em torno de 1%.</p>
+      <p class="caption t-mute">Rule of thumb: if a screen has more than 10% color, some status, chart or highlight is one too many. Teal stays around 1%.</p>
     </div>
 
-    <span class="overline sub">Lado a lado</span>
+    <span class="overline sub">Side by side</span>
     <div class="theme-compare reveal">
       <div class="mini" data-theme="light" style="background:var(--color-bg);color:var(--color-text)">
-        <div class="overline t-mute">Claro</div>
+        <div class="overline t-mute">Light</div>
         <div class="mini-card panel">
-          <div class="caption t-mute" style="display:flex;gap:var(--space-2xs);align-items:center"><i data-lucide="wallet"></i>Saldo atual</div>
-          <div class="numeric-xl" style="margin-top:var(--space-xs)">R$ 18.420,50</div>
+          <div class="caption t-mute" style="display:flex;gap:var(--space-2xs);align-items:center"><i data-lucide="wallet"></i>Current balance</div>
+          <div class="numeric-xl" style="margin-top:var(--space-xs)">R$18,420.50</div>
         </div>
-        <div class="row"><button class="btn btn-primary btn-sm"><i data-lucide="plus"></i>Nova</button><button class="btn btn-secondary btn-sm">Filtrar</button><span class="badge b-success"><i data-lucide="check"></i>Pago</span><span class="badge b-accent">Pro</span></div>
+        <div class="row"><button class="btn btn-primary btn-sm"><i data-lucide="plus"></i>New</button><button class="btn btn-secondary btn-sm">Filter</button><span class="badge b-success"><i data-lucide="check"></i>Paid</span><span class="badge b-accent">Pro</span></div>
       </div>
       <div class="mini" data-theme="dark" style="background:var(--color-bg);color:var(--color-text)">
-        <div class="overline t-mute">Escuro</div>
+        <div class="overline t-mute">Dark</div>
         <div class="mini-card panel">
-          <div class="caption t-mute" style="display:flex;gap:var(--space-2xs);align-items:center"><i data-lucide="wallet"></i>Saldo atual</div>
-          <div class="numeric-xl" style="margin-top:var(--space-xs)">R$ 18.420,50</div>
+          <div class="caption t-mute" style="display:flex;gap:var(--space-2xs);align-items:center"><i data-lucide="wallet"></i>Current balance</div>
+          <div class="numeric-xl" style="margin-top:var(--space-xs)">R$18,420.50</div>
         </div>
-        <div class="row"><button class="btn btn-primary btn-sm"><i data-lucide="plus"></i>Nova</button><button class="btn btn-secondary btn-sm">Filtrar</button><span class="badge b-success"><i data-lucide="check"></i>Pago</span><span class="badge b-accent">Pro</span></div>
+        <div class="row"><button class="btn btn-primary btn-sm"><i data-lucide="plus"></i>New</button><button class="btn btn-secondary btn-sm">Filter</button><span class="badge b-success"><i data-lucide="check"></i>Paid</span><span class="badge b-accent">Pro</span></div>
       </div>
     </div>
   </div>
@@ -1065,41 +1051,41 @@
 <section class="block" id="tipografia">
   <div class="container">
     <div class="sec-head reveal">
-      <div><span class="overline">02 — Tipografia</span><h2 class="h1">Uma família, larga e pesada</h2></div>
-      <p>Archivo em largura 118% em toda a interface: títulos pesados com letras justas e rótulos pequenos em caixa alta. Código usa a fonte mono do sistema.</p>
+      <div><span class="overline">02 — Typography</span><h2 class="h1">One family, wide and heavy</h2></div>
+      <p>Archivo at 118% width across the interface: heavy tight headlines and small uppercase labels. Code and token names use Geist Mono.</p>
     </div>
 
     <div class="fonts reveal">
       <div class="panel font-card">
-        <div class="row" style="justify-content:space-between"><span class="label" data-no-i18n>Archivo</span><span class="overline t-accent">Títulos · Interface</span></div>
-        <div class="aa" data-no-i18n>Aa</div>
+        <div class="row" style="justify-content:space-between"><span class="label">Archivo</span><span class="overline t-accent">Headings · Interface</span></div>
+        <div class="aa">Aa</div>
         <div class="foot">
-          <div class="weights" data-no-i18n><span style="font-weight:400">Regular</span><span style="font-weight:600">Semibold</span><span style="font-weight:800">ExtraBold</span></div>
-          <span class="caption t-mute" data-no-i18n>Aa Bb Cc 0123456789</span>
+          <div class="weights"><span style="font-weight:400">Regular</span><span style="font-weight:600">Semibold</span><span style="font-weight:800">ExtraBold</span></div>
+          <span class="caption t-mute">Aa Bb Cc 0123456789</span>
         </div>
       </div>
       <div class="panel font-card mono-card">
-        <div class="row" style="justify-content:space-between"><span class="label">Mono do sistema</span><span class="overline t-mute">Rótulos · Código</span></div>
-        <div class="aa" data-no-i18n>Aa</div>
+        <div class="row" style="justify-content:space-between"><span class="label">Geist Mono</span><span class="overline t-mute">Labels · Code</span></div>
+        <div class="aa">Aa</div>
         <div class="foot">
-          <div class="weights mono" style="font-size: var(--font-size-lg)" data-no-i18n><span>ui-monospace</span></div>
-          <span class="caption t-mute mono">{ R$ 18.420,50 }</span>
+          <div class="weights mono" style="font-size: var(--font-size-lg)"><span style="font-weight:400">Regular</span><span style="font-weight:600">Semibold</span></div>
+          <span class="caption t-mute mono">{ R$18,420.50 }</span>
         </div>
       </div>
     </div>
 
     <div class="type-scale reveal">
-      <div class="type-row"><div class="spec"><b>display</b>4xl · 40–72 · 800</div><div class="display">Feito para durar</div></div>
-      <div class="type-row"><div class="spec"><b>h1</b>3xl · 32–44 · 800</div><div class="h1">Visão geral de dezembro</div></div>
-      <div class="type-row"><div class="spec"><b>h2</b>2xl · 24–28 · 800</div><div class="h2">Candidaturas ativas</div></div>
-      <div class="type-row"><div class="spec"><b>h3</b>xl · 18 · 800</div><div class="h3">Orçamento mensal</div></div>
-      <div class="type-row"><div class="spec"><b>h4</b>lg · 16 · 700</div><div class="h4">Dados da vaga</div></div>
-      <div class="type-row"><div class="spec"><b>body-lg</b>lg · 16 · 400</div><div class="body-lg t-sec">Acompanhe cada candidatura do envio à proposta, sem planilhas espalhadas.</div></div>
-      <div class="type-row"><div class="spec"><b>body</b>md · 14 · 400</div><div class="body">Você gastou 82% do orçamento de alimentação. Faltam 9 dias para fechar o mês.</div></div>
-      <div class="type-row"><div class="spec"><b>label</b>md · 14 · 500</div><div class="label">Salário pretendido</div></div>
-      <div class="type-row"><div class="spec"><b>caption</b>sm · 12 · 400</div><div class="caption t-mute">Atualizado há 2 minutos</div></div>
-      <div class="type-row"><div class="spec"><b>overline</b>xs · 10 · 0.16em</div><div class="overline t-mute">Últimas transações</div></div>
-      <div class="type-row"><div class="spec"><b>numeric-xl</b>2xl · 24–28 · tnum</div><div class="numeric-xl">R$ 18.420,50</div></div>
+      <div class="type-row"><div class="spec"><b>display</b>4xl · 40–72 · 800</div><div class="display">Built to last</div></div>
+      <div class="type-row"><div class="spec"><b>h1</b>3xl · 32–44 · 800</div><div class="h1">December overview</div></div>
+      <div class="type-row"><div class="spec"><b>h2</b>2xl · 24–28 · 800</div><div class="h2">Active applications</div></div>
+      <div class="type-row"><div class="spec"><b>h3</b>xl · 18 · 800</div><div class="h3">Monthly budget</div></div>
+      <div class="type-row"><div class="spec"><b>h4</b>lg · 16 · 700</div><div class="h4">Job details</div></div>
+      <div class="type-row"><div class="spec"><b>body-lg</b>lg · 16 · 400</div><div class="body-lg t-sec">Track every application from submission to offer, without scattered spreadsheets.</div></div>
+      <div class="type-row"><div class="spec"><b>body</b>md · 14 · 400</div><div class="body">You've spent 82% of your food budget. 9 days left in the month.</div></div>
+      <div class="type-row"><div class="spec"><b>label</b>md · 14 · 500</div><div class="label">Expected salary</div></div>
+      <div class="type-row"><div class="spec"><b>caption</b>sm · 12 · 400</div><div class="caption t-mute">Updated 2 minutes ago</div></div>
+      <div class="type-row"><div class="spec"><b>overline</b>xs · 10 · 0.16em</div><div class="overline t-mute">Recent transactions</div></div>
+      <div class="type-row"><div class="spec"><b>numeric-xl</b>2xl · 24–28 · tnum</div><div class="numeric-xl">R$18,420.50</div></div>
       <div class="type-row"><div class="spec"><b>mono</b>Mono 12</div><div class="mono t-sec">job_01J8ZQ · <kbd>⌘</kbd> <kbd>K</kbd></div></div>
     </div>
   </div>
@@ -1109,37 +1095,37 @@
 <section class="block" id="escala">
   <div class="container">
     <div class="sec-head reveal">
-      <div><span class="overline">03 — Escala</span><h2 class="h1">sm, md, lg, xl: um vocabulário só</h2></div>
-      <p>Em vez de decorar pixels, você escolhe um degrau. O mesmo nome vale para botão, ícone, espaço, texto e breakpoint, no CSS, no Sass, no Tailwind e nas props do React.</p>
+      <div><span class="overline">03 — Scale</span><h2 class="h1">sm, md, lg, xl: a single vocabulary</h2></div>
+      <p>Instead of memorizing pixels, you pick a step. The same name works for buttons, icons, space, text and breakpoints, in CSS, Sass, Tailwind and React props.</p>
     </div>
 
     <div class="why-grid reveal">
-      <div class="panel"><div class="h4">Consistência</div><p>Só existem os degraus da escala. Ninguém inventa um botão de 43px ou um espaço de 19px.</p></div>
-      <div class="panel"><div class="h4">Mudança num lugar só</div><p>Se o md passar de 32 para 36px, você altera o token e todos os componentes acompanham.</p></div>
-      <div class="panel"><div class="h4">Conversa direta</div><p>“Botão lg com ícone md” diz tudo, sem precisar abrir o CSS.</p></div>
+      <div class="panel"><div class="h4">Consistency</div><p>Only the scale steps exist. Nobody invents a 43px button or a 19px gap.</p></div>
+      <div class="panel"><div class="h4">Change it in one place</div><p>If md goes from 32 to 36px, you change the token and every component follows.</p></div>
+      <div class="panel"><div class="h4">Plain talk</div><p>“lg button with an md icon” says it all, without opening the CSS.</p></div>
     </div>
 
-    <span class="overline sub">Botões</span>
+    <span class="overline sub">Buttons</span>
     <div class="panel size-row reveal">
-      <div><button class="btn btn-primary btn-sm">Investir</button><span class="mono">sm · 24px</span><small>Tabelas e barras de ferramenta</small></div>
-      <div><button class="btn btn-primary">Investir</button><span class="mono">md · 32px</span><small>Padrão de formulários</small></div>
-      <div><button class="btn btn-primary btn-lg">Investir</button><span class="mono">lg · 40px</span><small>Ação principal da página</small></div>
-      <div><button class="btn btn-primary btn-xl">Investir</button><span class="mono">xl · 48px</span><small>Hero e páginas de marca</small></div>
+      <div><button class="btn btn-primary btn-sm">Invest</button><span class="mono">sm · 24px</span><small>Tables and toolbars</small></div>
+      <div><button class="btn btn-primary">Invest</button><span class="mono">md · 32px</span><small>Form default</small></div>
+      <div><button class="btn btn-primary btn-lg">Invest</button><span class="mono">lg · 40px</span><small>Main page action</small></div>
+      <div><button class="btn btn-primary btn-xl">Invest</button><span class="mono">xl · 48px</span><small>Hero and brand pages</small></div>
     </div>
-    <pre class="code" data-no-i18n>&lt;Button size="lg"&gt;            // React
+    <pre class="code">&lt;Button size="lg"&gt;            // React
 height: var(--control-lg);    /* CSS */
 height: breu.control(lg);       // Sass</pre>
 
-    <span class="overline sub">A mesma escala em tudo</span>
+    <span class="overline sub">The same scale everywhere</span>
     <div class="panel table-wrap reveal">
       <table class="bp-table">
         <thead><tr><th>Token</th><th>sm</th><th>md</th><th>lg</th><th>xl</th></tr></thead>
         <tbody>
-          <tr><td class="mono" data-no-i18n>--control-*</td><td class="tnum">24px</td><td class="tnum">32px</td><td class="tnum">40px</td><td class="tnum">48px</td></tr>
-          <tr><td class="mono" data-no-i18n>--icon-*</td><td class="tnum">16px</td><td class="tnum">20px</td><td class="tnum">24px</td><td class="tnum">40px</td></tr>
-          <tr><td class="mono" data-no-i18n>--space-*</td><td class="tnum">12px</td><td class="tnum">16px</td><td class="tnum">24px</td><td class="tnum">28px</td></tr>
-          <tr><td class="mono" data-no-i18n>--font-size-*</td><td class="tnum">12px</td><td class="tnum">14px</td><td class="tnum">16px</td><td class="tnum">18px</td></tr>
-          <tr><td class="mono" data-no-i18n>--breakpoint-*</td><td class="tnum">640px</td><td class="tnum">768px</td><td class="tnum">1024px</td><td class="tnum">1440px</td></tr>
+          <tr><td class="mono">--control-*</td><td class="tnum">24px</td><td class="tnum">32px</td><td class="tnum">40px</td><td class="tnum">48px</td></tr>
+          <tr><td class="mono">--icon-*</td><td class="tnum">16px</td><td class="tnum">20px</td><td class="tnum">24px</td><td class="tnum">40px</td></tr>
+          <tr><td class="mono">--space-*</td><td class="tnum">12px</td><td class="tnum">16px</td><td class="tnum">24px</td><td class="tnum">28px</td></tr>
+          <tr><td class="mono">--font-size-*</td><td class="tnum">12px</td><td class="tnum">14px</td><td class="tnum">16px</td><td class="tnum">18px</td></tr>
+          <tr><td class="mono">--breakpoint-*</td><td class="tnum">640px</td><td class="tnum">768px</td><td class="tnum">1024px</td><td class="tnum">1440px</td></tr>
         </tbody>
       </table>
     </div>
@@ -1150,29 +1136,29 @@ height: breu.control(lg);       // Sass</pre>
 <section class="block" id="icones">
   <div class="container">
     <div class="sec-head reveal">
-      <div><span class="overline">04 — Ícones</span><h2 class="h1">Lucide, traço de 2px</h2></div>
-      <p>Uma biblioteca só, um traço só: <a class="link" href="https://lucide.dev/icons" target="_blank" rel="noopener">Lucide</a> (gratuita, licença ISC). No React use o pacote <a class="link mono" href="https://www.npmjs.com/package/lucide-react" target="_blank" rel="noopener">lucide-react</a>. Ícones herdam a cor do texto (currentColor) e ficam a 8px do rótulo. Clique para copiar o nome.</p>
+      <div><span class="overline">04 — Icons</span><h2 class="h1">Lucide, 2px stroke</h2></div>
+      <p>One library, one stroke: <a class="link" href="https://lucide.dev/icons" target="_blank" rel="noopener">Lucide</a> (free, ISC license). In React use the package <a class="link mono" href="https://www.npmjs.com/package/lucide-react" target="_blank" rel="noopener">lucide-react</a>. Icons inherit the text color (currentColor) and sit 8px from the label. Click to copy the name.</p>
     </div>
     <div class="panel lib-card reveal">
       <span class="lib-logo"><i data-lucide="feather"></i></span>
       <div class="lib-info">
         <div class="h4">Lucide</div>
-        <div class="caption t-mute">Biblioteca de ícones gratuita e open source (licença ISC) · mais de 1.500 ícones · traço de 2px no Breu</div>
+        <div class="caption t-mute">Free, open-source icon library (ISC license) · 1,500+ icons · 2px stroke in Breu</div>
         <code class="mono t-sec">npm i lucide-react</code>
       </div>
       <div class="row lib-actions" style="gap:var(--space-xs)">
-        <a class="btn btn-primary btn-sm" href="https://lucide.dev/icons" target="_blank" rel="noopener"><i data-lucide="search"></i>Ver catálogo<i data-lucide="arrow-up-right"></i></a>
+        <a class="btn btn-primary btn-sm" href="https://lucide.dev/icons" target="_blank" rel="noopener"><i data-lucide="search"></i>Browse catalog<i data-lucide="arrow-up-right"></i></a>
         <a class="btn btn-secondary btn-sm" href="https://www.npmjs.com/package/lucide-react" target="_blank" rel="noopener"><i data-lucide="package"></i>lucide-react<i data-lucide="arrow-up-right"></i></a>
         </div>
     </div>
     <div class="icons reveal" id="iconGrid"></div>
 
-    <span class="overline sub">Tamanhos</span>
+    <span class="overline sub">Sizes</span>
     <div class="panel icon-sizes reveal">
-      <div><i data-lucide="wallet" style="width:16px;height:16px"></i><span>16 · botões, tabelas</span></div>
-      <div><i data-lucide="wallet" style="width:20px;height:20px"></i><span>20 · navegação</span></div>
-      <div><i data-lucide="wallet" style="width:24px;height:24px"></i><span>24 · destaques</span></div>
-      <div><i data-lucide="wallet" style="width:40px;height:40px;stroke-width:1.25"></i><span>40 · estado vazio</span></div>
+      <div><i data-lucide="wallet" style="width:16px;height:16px"></i><span>16 · buttons, tables</span></div>
+      <div><i data-lucide="wallet" style="width:20px;height:20px"></i><span>20 · navigation</span></div>
+      <div><i data-lucide="wallet" style="width:24px;height:24px"></i><span>24 · highlights</span></div>
+      <div><i data-lucide="wallet" style="width:40px;height:40px;stroke-width:1.25"></i><span>40 · empty state</span></div>
     </div>
   </div>
 </section>
@@ -1181,140 +1167,140 @@ height: breu.control(lg);       // Sass</pre>
 <section class="block" id="componentes">
   <div class="container">
     <div class="sec-head reveal">
-      <div><span class="overline">05 — Componentes</span><h2 class="h1">Poucas peças, bem acabadas</h2></div>
-      <p>Tudo usa só tokens, então funciona igual nos dois temas. Passe o mouse, clique e teste com o teclado (Tab).</p>
+      <div><span class="overline">05 — Components</span><h2 class="h1">Few pieces, well finished</h2></div>
+      <p>Everything uses tokens only, so it works the same in both themes. Hover, click and try the keyboard (Tab).</p>
     </div>
 
     <!-- Botões -->
-    <span class="overline sub">Botões — variantes e tamanhos</span>
+    <span class="overline sub">Buttons — variants and sizes</span>
     <div class="panel btn-matrix reveal">
       <span></span><span class="lbl">sm · 24</span><span class="lbl">md · 32</span><span class="lbl">lg · 40</span><span></span>
       <span class="lbl">primary</span>
-      <button class="btn btn-primary btn-sm">Salvar</button><button class="btn btn-primary">Salvar</button><button class="btn btn-primary btn-lg">Salvar</button><span></span>
+      <button class="btn btn-primary btn-sm">Save</button><button class="btn btn-primary">Save</button><button class="btn btn-primary btn-lg">Save</button><span></span>
       <span class="lbl">secondary</span>
-      <button class="btn btn-secondary btn-sm">Cancelar</button><button class="btn btn-secondary">Cancelar</button><button class="btn btn-secondary btn-lg">Cancelar</button><span></span>
+      <button class="btn btn-secondary btn-sm">Cancel</button><button class="btn btn-secondary">Cancel</button><button class="btn btn-secondary btn-lg">Cancel</button><span></span>
       <span class="lbl">ghost</span>
-      <button class="btn btn-ghost btn-sm">Editar</button><button class="btn btn-ghost">Editar</button><button class="btn btn-ghost btn-lg">Editar</button><span></span>
+      <button class="btn btn-ghost btn-sm">Edit</button><button class="btn btn-ghost">Edit</button><button class="btn btn-ghost btn-lg">Edit</button><span></span>
       <span class="lbl">danger</span>
-      <button class="btn btn-danger btn-sm">Excluir</button><button class="btn btn-danger">Excluir</button><button class="btn btn-danger btn-lg">Excluir</button><span></span>
+      <button class="btn btn-danger btn-sm">Delete</button><button class="btn btn-danger">Delete</button><button class="btn btn-danger btn-lg">Delete</button><span></span>
     </div>
 
-    <span class="overline sub">Botões com ícone e texto</span>
+    <span class="overline sub">Buttons with icon and text</span>
     <div class="panel reveal" style="padding:var(--space-lg);display:grid;gap:20px">
       <div class="row">
-        <button class="btn btn-primary"><i data-lucide="plus"></i>Nova vaga</button>
-        <button class="btn btn-primary"><i data-lucide="plus"></i>Nova transação<kbd>N</kbd></button>
-        <button class="btn btn-secondary"><i data-lucide="filter"></i>Filtrar</button>
-        <button class="btn btn-secondary"><i data-lucide="download"></i>Exportar CSV</button>
-        <button class="btn btn-ghost"><i data-lucide="calendar"></i>Agendar entrevista</button>
-        <button class="btn btn-ghost">Ver tudo<i data-lucide="arrow-right"></i></button>
+        <button class="btn btn-primary"><i data-lucide="plus"></i>New job</button>
+        <button class="btn btn-primary"><i data-lucide="plus"></i>New transaction<kbd>N</kbd></button>
+        <button class="btn btn-secondary"><i data-lucide="filter"></i>Filter</button>
+        <button class="btn btn-secondary"><i data-lucide="download"></i>Export CSV</button>
+        <button class="btn btn-ghost"><i data-lucide="calendar"></i>Schedule interview</button>
+        <button class="btn btn-ghost">View all<i data-lucide="arrow-right"></i></button>
       </div>
       <div class="row">
-        <button class="btn btn-secondary btn-icon btn-sm" aria-label="Editar"><i data-lucide="pencil"></i></button>
-        <button class="btn btn-secondary btn-icon" aria-label="Mais opções"><i data-lucide="more-horizontal"></i></button>
-        <button class="btn btn-ghost btn-icon" aria-label="Notificações"><i data-lucide="bell"></i></button>
-        <button class="btn btn-ghost btn-icon" aria-label="Configurações"><i data-lucide="settings"></i></button>
-        <button class="btn btn-primary btn-icon btn-lg" aria-label="Adicionar"><i data-lucide="plus"></i></button>
+        <button class="btn btn-secondary btn-icon btn-sm" aria-label="Edit"><i data-lucide="pencil"></i></button>
+        <button class="btn btn-secondary btn-icon" aria-label="More options"><i data-lucide="more-horizontal"></i></button>
+        <button class="btn btn-ghost btn-icon" aria-label="Notifications"><i data-lucide="bell"></i></button>
+        <button class="btn btn-ghost btn-icon" aria-label="Settings"><i data-lucide="settings"></i></button>
+        <button class="btn btn-primary btn-icon btn-lg" aria-label="Add"><i data-lucide="plus"></i></button>
         <span style="width:1px;height:24px;background:var(--color-border-control)"></span>
-        <button class="btn btn-primary" id="loadBtn"><i data-lucide="save"></i>Salvar alterações</button>
-        <button class="btn btn-primary" disabled><i data-lucide="lock"></i>Desabilitado</button>
-        <button class="btn btn-danger" id="openModal"><i data-lucide="trash-2"></i>Excluir vaga</button>
+        <button class="btn btn-primary" id="loadBtn"><i data-lucide="save"></i>Save changes</button>
+        <button class="btn btn-primary" disabled><i data-lucide="lock"></i>Disabled</button>
+        <button class="btn btn-danger" id="openModal"><i data-lucide="trash-2"></i>Delete job</button>
       </div>
     </div>
 
     <!-- Formulários -->
-    <span class="overline sub">Formulários</span>
+    <span class="overline sub">Forms</span>
     <div class="panel reveal">
       <div class="form-grid">
-        <div class="field"><label class="label" for="i1">Empresa</label><div class="input"><i data-lucide="building-2"></i><input id="i1" placeholder="Ex.: Nubank"></div></div>
-        <div class="field"><label class="label" for="i2">Valor</label><div class="input"><span class="prefix">R$</span><input id="i2" class="tnum" placeholder="0,00" inputmode="decimal"></div><div class="help">Use vírgula para os centavos.</div></div>
-        <div class="field"><span class="label" id="catLbl" style="display:block;margin-bottom:var(--space-2xs)">Categoria</span>
+        <div class="field"><label class="label" for="i1">Company</label><div class="input"><i data-lucide="building-2"></i><input id="i1" placeholder="e.g. Nubank"></div></div>
+        <div class="field"><label class="label" for="i2">Amount</label><div class="input"><span class="prefix">R$</span><input id="i2" class="tnum" placeholder="0.00" inputmode="decimal"></div><div class="help">Use a period for cents.</div></div>
+        <div class="field"><span class="label" id="catLbl" style="display:block;margin-bottom:var(--space-2xs)">Category</span>
           <div class="dd-wrap dd-block" data-single>
-            <button type="button" class="input select-trigger" aria-haspopup="menu" aria-expanded="false" aria-labelledby="catLbl"><span class="cat-ic" style="--c:var(--color-chart-2)"><i data-lucide="shopping-cart"></i></span><span class="val">Alimentação</span><i data-lucide="chevron-down" class="chev"></i></button>
-            <div class="menu" role="menu" style="width:100%;max-height:min(300px, var(--room, 300px));overflow-y:auto"><div class="menu-label">Despesas</div><button class="menu-item" role="menuitemradio" aria-checked="true"><span class="cat-ic" style="--c:var(--color-chart-2)"><i data-lucide="shopping-cart"></i></span>Alimentação<i data-lucide="check" class="chk"></i></button><button class="menu-item" role="menuitemradio" aria-checked="false"><span class="cat-ic" style="--c:var(--color-chart-1)"><i data-lucide="home"></i></span>Moradia<i data-lucide="check" class="chk"></i></button><button class="menu-item" role="menuitemradio" aria-checked="false"><span class="cat-ic" style="--c:var(--color-chart-3)"><i data-lucide="heart-pulse"></i></span>Saúde<i data-lucide="check" class="chk"></i></button><button class="menu-item" role="menuitemradio" aria-checked="false"><span class="cat-ic" style="--c:var(--color-chart-4)"><i data-lucide="music"></i></span>Lazer<i data-lucide="check" class="chk"></i></button><button class="menu-item" role="menuitemradio" aria-checked="false"><span class="cat-ic" style="--c:var(--color-chart-5)"><i data-lucide="graduation-cap"></i></span>Educação<i data-lucide="check" class="chk"></i></button><button class="menu-item" role="menuitemradio" aria-checked="false"><span class="cat-ic" style="--c:var(--color-chart-6)"><i data-lucide="car"></i></span>Transporte<i data-lucide="check" class="chk"></i></button><button class="menu-item" role="menuitemradio" aria-checked="false"><span class="cat-ic" style="--c:var(--color-chart-other)"><i data-lucide="repeat"></i></span>Assinaturas<i data-lucide="check" class="chk"></i></button></div>
+            <button type="button" class="input select-trigger" aria-haspopup="menu" aria-expanded="false" aria-labelledby="catLbl"><span class="cat-ic" style="--c:var(--color-chart-2)"><i data-lucide="shopping-cart"></i></span><span class="val">Food</span><i data-lucide="chevron-down" class="chev"></i></button>
+            <div class="menu" role="menu" style="width:100%;max-height:min(300px, var(--room, 300px));overflow-y:auto"><div class="menu-label">Expenses</div><button class="menu-item" role="menuitemradio" aria-checked="true"><span class="cat-ic" style="--c:var(--color-chart-2)"><i data-lucide="shopping-cart"></i></span>Food<i data-lucide="check" class="chk"></i></button><button class="menu-item" role="menuitemradio" aria-checked="false"><span class="cat-ic" style="--c:var(--color-chart-1)"><i data-lucide="home"></i></span>Housing<i data-lucide="check" class="chk"></i></button><button class="menu-item" role="menuitemradio" aria-checked="false"><span class="cat-ic" style="--c:var(--color-chart-3)"><i data-lucide="heart-pulse"></i></span>Health<i data-lucide="check" class="chk"></i></button><button class="menu-item" role="menuitemradio" aria-checked="false"><span class="cat-ic" style="--c:var(--color-chart-4)"><i data-lucide="music"></i></span>Leisure<i data-lucide="check" class="chk"></i></button><button class="menu-item" role="menuitemradio" aria-checked="false"><span class="cat-ic" style="--c:var(--color-chart-5)"><i data-lucide="graduation-cap"></i></span>Education<i data-lucide="check" class="chk"></i></button><button class="menu-item" role="menuitemradio" aria-checked="false"><span class="cat-ic" style="--c:var(--color-chart-6)"><i data-lucide="car"></i></span>Transportation<i data-lucide="check" class="chk"></i></button><button class="menu-item" role="menuitemradio" aria-checked="false"><span class="cat-ic" style="--c:var(--color-chart-other)"><i data-lucide="repeat"></i></span>Subscriptions<i data-lucide="check" class="chk"></i></button></div>
           </div></div>
-        <div class="field error"><label class="label" for="i4">Link da vaga</label><div class="input"><i data-lucide="link"></i><input id="i4" value="linkedin.com/jobs/"></div><div class="help"><i data-lucide="alert-circle"></i>Cole o link completo, começando com https://</div></div>
+        <div class="field error"><label class="label" for="i4">Job link</label><div class="input"><i data-lucide="link"></i><input id="i4" value="linkedin.com/jobs/"></div><div class="help"><i data-lucide="alert-circle"></i>Paste the full link, starting with https://</div></div>
       </div>
       <div class="controls">
-        <label class="switch"><input type="checkbox" checked><span class="track"></span>Lembretes de entrevista</label>
-        <label class="check"><input type="checkbox" checked><span class="box"><i data-lucide="check"></i></span>Despesa recorrente</label>
-        <label class="check"><input type="checkbox"><span class="box"><i data-lucide="check"></i></span>Vaga remota</label>
-        <div class="segmented" id="seg1"><button class="on"><i data-lucide="list"></i>Lista</button><button><i data-lucide="kanban"></i>Quadro</button><button><i data-lucide="calendar"></i>Agenda</button></div>
+        <label class="switch"><input type="checkbox" checked><span class="track"></span>Interview reminders</label>
+        <label class="check"><input type="checkbox" checked><span class="box"><i data-lucide="check"></i></span>Recurring expense</label>
+        <label class="check"><input type="checkbox"><span class="box"><i data-lucide="check"></i></span>Remote job</label>
+        <div class="segmented" id="seg1"><button class="on"><i data-lucide="list"></i>List</button><button><i data-lucide="kanban"></i>Board</button><button><i data-lucide="calendar"></i>Calendar</button></div>
       </div>
     </div>
 
     <!-- Status -->
-    <span class="overline sub">Etiquetas — Job Application Tracker</span>
+    <span class="overline sub">Tags — Job Application Tracker</span>
     <div class="panel reveal tag-groups">
       <div class="tag-group">
-        <div class="tg-head"><span class="tg-dot" style="background:var(--color-warning)"></span><span class="label">Aguardando</span><span class="caption t-mute">Precisa de acompanhamento</span></div>
-        <div class="row" style="gap:var(--space-xs)"><span class="badge b-warning"><i data-lucide="hourglass"></i>Espera</span></div>
+        <div class="tg-head"><span class="tg-dot" style="background:var(--color-warning)"></span><span class="label">Waiting</span><span class="caption t-mute">Needs follow-up</span></div>
+        <div class="row" style="gap:var(--space-xs)"><span class="badge b-warning"><i data-lucide="hourglass"></i>On hold</span></div>
       </div>
       <div class="tag-group">
-        <div class="tg-head"><span class="tg-dot" style="background:var(--color-info)"></span><span class="label">Em processo</span><span class="caption t-mute">Quanto mais intenso o teal, mais avançada a etapa</span></div>
+        <div class="tg-head"><span class="tg-dot" style="background:var(--color-info)"></span><span class="label">In progress</span><span class="caption t-mute">The deeper the teal, the further along the stage</span></div>
         <div class="row" style="gap:var(--space-xs)">
-          <span class="badge b-p1"><i data-lucide="heart-handshake"></i>Teste Cultural</span>
-          <span class="badge b-p2"><i data-lucide="puzzle"></i>Teste Lógico</span>
-          <span class="badge b-p3"><i data-lucide="users-round"></i>Dinâmica</span>
-          <span class="badge b-p4"><i data-lucide="messages-square"></i>Entrevista</span>
+          <span class="badge b-p1"><i data-lucide="heart-handshake"></i>Culture Test</span>
+          <span class="badge b-p2"><i data-lucide="puzzle"></i>Logic Test</span>
+          <span class="badge b-p3"><i data-lucide="users-round"></i>Group Dynamic</span>
+          <span class="badge b-p4"><i data-lucide="messages-square"></i>Interview</span>
         </div>
       </div>
       <div class="tag-group">
-        <div class="tg-head"><span class="tg-dot" style="background:var(--color-text-muted)"></span><span class="label">Fora do fluxo</span><span class="caption t-mute">Parado, sem ação agora · desistência em roxo</span></div>
+        <div class="tg-head"><span class="tg-dot" style="background:var(--color-text-muted)"></span><span class="label">Out of pipeline</span><span class="caption t-mute">Paused, no action now · withdrawal in purple</span></div>
         <div class="row" style="gap:var(--space-xs)">
-          <span class="badge b-neutral"><i data-lucide="bookmark"></i>Banco de talentos</span>
-          <span class="badge b-violet"><i data-lucide="log-out"></i>Desistência</span>
+          <span class="badge b-neutral"><i data-lucide="bookmark"></i>Talent pool</span>
+          <span class="badge b-violet"><i data-lucide="log-out"></i>Withdrawn</span>
         </div>
       </div>
       <div class="tag-group">
-        <div class="tg-head"><span class="tg-dot" style="background:var(--color-success)"></span><span class="label">Resultado</span><span class="caption t-mute">Processo encerrado</span></div>
+        <div class="tg-head"><span class="tg-dot" style="background:var(--color-success)"></span><span class="label">Outcome</span><span class="caption t-mute">Process closed</span></div>
         <div class="row" style="gap:var(--space-xs)">
-          <span class="badge b-success"><i data-lucide="circle-check"></i>Aprovado</span>
-          <span class="badge b-danger"><i data-lucide="circle-x"></i>Reprovado</span>
+          <span class="badge b-success"><i data-lucide="circle-check"></i>Hired</span>
+          <span class="badge b-danger"><i data-lucide="circle-x"></i>Rejected</span>
         </div>
       </div>
     </div>
-    <span class="overline sub">Status — Finanças</span>
+    <span class="overline sub">Status — Finance</span>
     <div class="row reveal">
-      <span class="badge b-success"><i data-lucide="check"></i>Pago</span>
-      <span class="badge b-warning"><i data-lucide="clock"></i>Pendente</span>
-      <span class="badge b-danger"><i data-lucide="alert-circle"></i>Atrasado</span>
+      <span class="badge b-success"><i data-lucide="check"></i>Paid</span>
+      <span class="badge b-warning"><i data-lucide="clock"></i>Pending</span>
+      <span class="badge b-danger"><i data-lucide="alert-circle"></i>Overdue</span>
       <span class="badge b-accent"><i data-lucide="sparkles"></i>Pro</span>
     </div>
 
-    <span class="overline sub">Alertas e toast</span>
+    <span class="overline sub">Alerts and toast</span>
     <div class="alerts reveal">
-      <div class="alert a-success"><i data-lucide="circle-check"></i><div><b>Proposta recebida</b><span class="txt">A Nubank enviou uma proposta. Você tem até sexta para responder.</span></div></div>
-      <div class="alert a-warning"><i data-lucide="triangle-alert"></i><div><b>Orçamento quase no limite</b><span class="txt">Alimentação está em 82%. Faltam 9 dias no mês.</span></div></div>
-      <div class="alert a-danger"><i data-lucide="circle-x"></i><div><b>Conta atrasada</b><span class="txt">A fatura do cartão venceu ontem.</span></div></div>
-      <div><button class="btn btn-secondary" id="toastBtn"><i data-lucide="bell-ring"></i>Mostrar toast</button></div>
+      <div class="alert a-success"><i data-lucide="circle-check"></i><div><b>Offer received</b><span class="txt">Nubank sent an offer. You have until Friday to reply.</span></div></div>
+      <div class="alert a-warning"><i data-lucide="triangle-alert"></i><div><b>Budget almost at the limit</b><span class="txt">Food is at 82%. 9 days left in the month.</span></div></div>
+      <div class="alert a-danger"><i data-lucide="circle-x"></i><div><b>Overdue bill</b><span class="txt">The credit card bill was due yesterday.</span></div></div>
+      <div><button class="btn btn-secondary" id="toastBtn"><i data-lucide="bell-ring"></i>Show toast</button></div>
     </div>
 
     <!-- Dados -->
     <span class="overline sub">Stat cards</span>
     <div class="stats reveal">
-      <div class="panel stat"><div class="lbl"><i data-lucide="wallet"></i>Saldo atual</div><div class="numeric-xl">R$ 18.420</div><div class="delta"><i data-lucide="trending-up" class="up"></i><span class="tnum">+12,4%</span>vs. novembro</div></div>
-      <div class="panel stat"><div class="lbl"><i data-lucide="arrow-down-left"></i>Receitas</div><div class="numeric-xl">R$ 9.800</div><div class="delta"><i data-lucide="trending-up" class="up"></i><span class="tnum">+4,1%</span>vs. novembro</div></div>
-      <div class="panel stat"><div class="lbl"><i data-lucide="arrow-up-right"></i>Despesas</div><div class="numeric-xl">R$ 6.215</div><div class="delta"><i data-lucide="trending-down" class="up"></i><span class="tnum">−3,2%</span>vs. novembro</div></div>
-      <div class="panel stat"><div class="lbl"><i data-lucide="send"></i>Candidaturas</div><div class="numeric-xl">24</div><div class="delta"><i data-lucide="calendar" class="t-mute"></i><span class="tnum">5</span>entrevistas marcadas</div></div>
+      <div class="panel stat"><div class="lbl"><i data-lucide="wallet"></i>Current balance</div><div class="numeric-xl">R$18,420</div><div class="delta"><i data-lucide="trending-up" class="up"></i><span class="tnum">+12.4%</span>vs. November</div></div>
+      <div class="panel stat"><div class="lbl"><i data-lucide="arrow-down-left"></i>Income</div><div class="numeric-xl">R$9,800</div><div class="delta"><i data-lucide="trending-up" class="up"></i><span class="tnum">+4.1%</span>vs. November</div></div>
+      <div class="panel stat"><div class="lbl"><i data-lucide="arrow-up-right"></i>Expenses</div><div class="numeric-xl">R$6,215</div><div class="delta"><i data-lucide="trending-down" class="up"></i><span class="tnum">−3.2%</span>vs. November</div></div>
+      <div class="panel stat"><div class="lbl"><i data-lucide="send"></i>Applications</div><div class="numeric-xl">24</div><div class="delta"><i data-lucide="calendar" class="t-mute"></i><span class="tnum">5</span>interviews scheduled</div></div>
     </div>
 
-    <span class="overline sub">Tabela — Job Tracker</span>
+    <span class="overline sub">Table — Job Tracker</span>
     <div class="panel reveal">
       <div class="table-head">
-        <div class="input search"><i data-lucide="search"></i><input placeholder="Buscar vaga ou empresa"><kbd>⌘K</kbd></div>
-        <div class="row" style="gap:var(--space-xs)"><button class="btn btn-secondary btn-sm"><i data-lucide="filter"></i>Status</button><button class="btn btn-primary btn-sm"><i data-lucide="plus"></i>Nova vaga</button></div>
+        <div class="input search"><i data-lucide="search"></i><input placeholder="Search job or company"><kbd>⌘K</kbd></div>
+        <div class="row" style="gap:var(--space-xs)"><button class="btn btn-secondary btn-sm"><i data-lucide="filter"></i>Status</button><button class="btn btn-primary btn-sm"><i data-lucide="plus"></i>New job</button></div>
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Empresa</th><th>Cargo</th><th>Status</th><th>Aplicado em</th><th class="right">Salário</th><th></th></tr></thead>
+          <thead><tr><th>Company</th><th>Role</th><th>Status</th><th>Applied on</th><th class="right">Salary</th><th></th></tr></thead>
           <tbody>
-            <tr><td><div class="company"><span class="logo-sq">NU</span>Nubank</div></td><td class="t-sec">Senior Frontend Engineer</td><td><span class="badge b-success"><i data-lucide="circle-check"></i>Aprovado</span></td><td class="t-mute tnum">28 nov</td><td class="right tnum">R$ 18.000</td><td class="right"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Mais"><i data-lucide="more-horizontal"></i></button></td></tr>
-            <tr><td><div class="company"><span class="logo-sq">IT</span>Itaú</div></td><td class="t-sec">Engenheiro Frontend</td><td><span class="badge b-warning"><i data-lucide="hourglass"></i>Espera</span></td><td class="t-mute tnum">25 nov</td><td class="right tnum">R$ 16.000</td><td class="right"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Mais"><i data-lucide="more-horizontal"></i></button></td></tr>
-            <tr><td><div class="company"><span class="logo-sq">VT</span>Vtex</div></td><td class="t-sec">Frontend Developer</td><td><span class="badge b-p4"><i data-lucide="messages-square"></i>Entrevista</span></td><td class="t-mute tnum">21 nov</td><td class="right tnum">R$ 14.500</td><td class="right"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Mais"><i data-lucide="more-horizontal"></i></button></td></tr>
-            <tr><td><div class="company"><span class="logo-sq">IF</span>iFood</div></td><td class="t-sec">Design Engineer</td><td><span class="badge b-p2"><i data-lucide="puzzle"></i>Teste Lógico</span></td><td class="t-mute tnum">19 nov</td><td class="right tnum">R$ 15.000</td><td class="right"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Mais"><i data-lucide="more-horizontal"></i></button></td></tr>
-            <tr><td><div class="company"><span class="logo-sq">QA</span>QuintoAndar</div></td><td class="t-sec">Frontend Engineer II</td><td><span class="badge b-danger"><i data-lucide="circle-x"></i>Reprovado</span></td><td class="t-mute tnum">10 nov</td><td class="right tnum t-mute">—</td><td class="right"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Mais"><i data-lucide="more-horizontal"></i></button></td></tr>
-            <tr><td><div class="company"><span class="logo-sq">ST</span>Stone</div></td><td class="t-sec">React Developer</td><td><span class="badge b-neutral"><i data-lucide="bookmark"></i>Banco de talentos</span></td><td class="t-mute tnum">02 out</td><td class="right tnum">R$ 12.000</td><td class="right"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Mais"><i data-lucide="more-horizontal"></i></button></td></tr>
+            <tr><td><div class="company"><span class="logo-sq">NU</span>Nubank</div></td><td class="t-sec">Senior Frontend Engineer</td><td><span class="badge b-success"><i data-lucide="circle-check"></i>Hired</span></td><td class="t-mute tnum">Nov 28</td><td class="right tnum">R$18,000</td><td class="right"><button class="btn btn-ghost btn-icon btn-sm" aria-label="More"><i data-lucide="more-horizontal"></i></button></td></tr>
+            <tr><td><div class="company"><span class="logo-sq">IT</span>Itaú</div></td><td class="t-sec">Frontend Engineer</td><td><span class="badge b-warning"><i data-lucide="hourglass"></i>On hold</span></td><td class="t-mute tnum">Nov 25</td><td class="right tnum">R$16,000</td><td class="right"><button class="btn btn-ghost btn-icon btn-sm" aria-label="More"><i data-lucide="more-horizontal"></i></button></td></tr>
+            <tr><td><div class="company"><span class="logo-sq">VT</span>Vtex</div></td><td class="t-sec">Frontend Developer</td><td><span class="badge b-p4"><i data-lucide="messages-square"></i>Interview</span></td><td class="t-mute tnum">Nov 21</td><td class="right tnum">R$14,500</td><td class="right"><button class="btn btn-ghost btn-icon btn-sm" aria-label="More"><i data-lucide="more-horizontal"></i></button></td></tr>
+            <tr><td><div class="company"><span class="logo-sq">IF</span>iFood</div></td><td class="t-sec">Design Engineer</td><td><span class="badge b-p2"><i data-lucide="puzzle"></i>Logic Test</span></td><td class="t-mute tnum">Nov 19</td><td class="right tnum">R$15,000</td><td class="right"><button class="btn btn-ghost btn-icon btn-sm" aria-label="More"><i data-lucide="more-horizontal"></i></button></td></tr>
+            <tr><td><div class="company"><span class="logo-sq">QA</span>QuintoAndar</div></td><td class="t-sec">Frontend Engineer II</td><td><span class="badge b-danger"><i data-lucide="circle-x"></i>Rejected</span></td><td class="t-mute tnum">Nov 10</td><td class="right tnum t-mute">—</td><td class="right"><button class="btn btn-ghost btn-icon btn-sm" aria-label="More"><i data-lucide="more-horizontal"></i></button></td></tr>
+            <tr><td><div class="company"><span class="logo-sq">ST</span>Stone</div></td><td class="t-sec">React Developer</td><td><span class="badge b-neutral"><i data-lucide="bookmark"></i>Talent pool</span></td><td class="t-mute tnum">Oct 02</td><td class="right tnum">R$12,000</td><td class="right"><button class="btn btn-ghost btn-icon btn-sm" aria-label="More"><i data-lucide="more-horizontal"></i></button></td></tr>
           </tbody>
         </table>
       </div>
@@ -1326,25 +1312,25 @@ height: breu.control(lg);       // Sass</pre>
 <section class="block" id="estados">
   <div class="container">
     <div class="sec-head reveal">
-      <div><span class="overline">06 — Estados de interação</span><h2 class="h1">Hover, foco e clique, lado a lado</h2></div>
-      <p>Cada componente em todos os estados, sem precisar do mouse. A regra geral: o hover <b>aproxima</b> (teal nos botões, fundo um degrau acima no restante), o pressionado vai um degrau além e encolhe 2%, e o foco usa sempre o anel teal. Tudo em 200ms.</p>
+      <div><span class="overline">06 — Interaction states</span><h2 class="h1">Hover, focus and press, side by side</h2></div>
+      <p>Every component in every state, no mouse needed. The general rule: hover <b>brings closer</b> (teal on buttons, background one step up elsewhere), pressed goes one step further and shrinks 2%, and focus always uses the teal ring. All in 200ms.</p>
     </div>
     <div class="states-groups reveal">
       <details class="panel state-group" open>
-        <summary><span class="sg-ico"><i data-lucide="mouse-pointer-click"></i></span><span class="h4">Botões</span><span class="caption t-mute">5 componentes</span><i data-lucide="chevron-down" class="sg-chev"></i></summary>
-        <div class="states"><div class="states-grid"><div class="sh">Componente</div><div class="sh">Padrão</div><div class="sh">Hover</div><div class="sh">Foco (Tab)</div><div class="sh">Pressionado / ativo</div><div class="sh">Desabilitado</div><div class="rl"><b>Botão primário</b><span>preenche de teal</span></div><div><button class="btn btn-primary">Salvar</button></div><div><button class="btn btn-primary is-hover">Salvar</button></div><div><button class="btn btn-primary is-focus">Salvar</button></div><div><button class="btn btn-primary is-active">Salvar</button></div><div><button class="btn btn-primary" disabled>Salvar</button></div><div class="rl"><b>Botão secundário</b><span>borda e texto teal</span></div><div><button class="btn btn-secondary">Cancelar</button></div><div><button class="btn btn-secondary is-hover">Cancelar</button></div><div><button class="btn btn-secondary is-focus">Cancelar</button></div><div><button class="btn btn-secondary is-active">Cancelar</button></div><div><button class="btn btn-secondary" disabled>Cancelar</button></div><div class="rl"><b>Botão ghost</b><span>ganha fundo</span></div><div><button class="btn btn-ghost"><i data-lucide="pencil"></i>Editar</button></div><div><button class="btn btn-ghost is-hover"><i data-lucide="pencil"></i>Editar</button></div><div><button class="btn btn-ghost is-focus"><i data-lucide="pencil"></i>Editar</button></div><div><button class="btn btn-ghost is-active"><i data-lucide="pencil"></i>Editar</button></div><div><button class="btn btn-ghost" disabled><i data-lucide="pencil"></i>Editar</button></div><div class="rl"><b>Botão perigo</b><span>vermelho mais forte</span></div><div><button class="btn btn-danger">Excluir</button></div><div><button class="btn btn-danger is-hover">Excluir</button></div><div><button class="btn btn-danger is-focus">Excluir</button></div><div><button class="btn btn-danger is-active">Excluir</button></div><div><button class="btn btn-danger" disabled>Excluir</button></div><div class="rl"><b>Botão de ícone</b><span>fundo + ícone forte</span></div><div><button class="btn btn-ghost btn-icon" aria-label="Configurações"><i data-lucide="settings"></i></button></div><div><button class="btn btn-ghost btn-icon is-hover" aria-label="Configurações"><i data-lucide="settings"></i></button></div><div><button class="btn btn-ghost btn-icon is-focus" aria-label="Configurações"><i data-lucide="settings"></i></button></div><div><button class="btn btn-ghost btn-icon is-active" aria-label="Configurações"><i data-lucide="settings"></i></button></div><div><button class="btn btn-ghost btn-icon" disabled aria-label="Configurações"><i data-lucide="settings"></i></button></div></div></div>
+        <summary><span class="sg-ico"><i data-lucide="mouse-pointer-click"></i></span><span class="h4">Buttons</span><span class="caption t-mute">5 components</span><i data-lucide="chevron-down" class="sg-chev"></i></summary>
+        <div class="states"><div class="states-grid"><div class="sh">Component</div><div class="sh">Default</div><div class="sh">Hover</div><div class="sh">Focus (Tab)</div><div class="sh">Pressed / active</div><div class="sh">Disabled</div><div class="rl"><b>Primary button</b><span>fills with teal</span></div><div><button class="btn btn-primary">Save</button></div><div><button class="btn btn-primary is-hover">Save</button></div><div><button class="btn btn-primary is-focus">Save</button></div><div><button class="btn btn-primary is-active">Save</button></div><div><button class="btn btn-primary" disabled>Save</button></div><div class="rl"><b>Secondary button</b><span>teal border and text</span></div><div><button class="btn btn-secondary">Cancel</button></div><div><button class="btn btn-secondary is-hover">Cancel</button></div><div><button class="btn btn-secondary is-focus">Cancel</button></div><div><button class="btn btn-secondary is-active">Cancel</button></div><div><button class="btn btn-secondary" disabled>Cancel</button></div><div class="rl"><b>Ghost button</b><span>gains a background</span></div><div><button class="btn btn-ghost"><i data-lucide="pencil"></i>Edit</button></div><div><button class="btn btn-ghost is-hover"><i data-lucide="pencil"></i>Edit</button></div><div><button class="btn btn-ghost is-focus"><i data-lucide="pencil"></i>Edit</button></div><div><button class="btn btn-ghost is-active"><i data-lucide="pencil"></i>Edit</button></div><div><button class="btn btn-ghost" disabled><i data-lucide="pencil"></i>Edit</button></div><div class="rl"><b>Danger button</b><span>stronger red</span></div><div><button class="btn btn-danger">Delete</button></div><div><button class="btn btn-danger is-hover">Delete</button></div><div><button class="btn btn-danger is-focus">Delete</button></div><div><button class="btn btn-danger is-active">Delete</button></div><div><button class="btn btn-danger" disabled>Delete</button></div><div class="rl"><b>Icon button</b><span>background + stronger icon</span></div><div><button class="btn btn-ghost btn-icon" aria-label="Settings"><i data-lucide="settings"></i></button></div><div><button class="btn btn-ghost btn-icon is-hover" aria-label="Settings"><i data-lucide="settings"></i></button></div><div><button class="btn btn-ghost btn-icon is-focus" aria-label="Settings"><i data-lucide="settings"></i></button></div><div><button class="btn btn-ghost btn-icon is-active" aria-label="Settings"><i data-lucide="settings"></i></button></div><div><button class="btn btn-ghost btn-icon" disabled aria-label="Settings"><i data-lucide="settings"></i></button></div></div></div>
       </details>
       <details class="panel state-group">
-        <summary><span class="sg-ico"><i data-lucide="text-cursor-input"></i></span><span class="h4">Formulário</span><span class="caption t-mute">4 componentes</span><i data-lucide="chevron-down" class="sg-chev"></i></summary>
-        <div class="states"><div class="states-grid"><div class="sh">Componente</div><div class="sh">Padrão</div><div class="sh">Hover</div><div class="sh">Foco (Tab)</div><div class="sh">Pressionado / ativo</div><div class="sh">Desabilitado</div><div class="rl"><b>Campo de texto</b><span>borda + fundo hover</span></div><div><div class="input" style="width:100%"><i data-lucide="search"></i><input placeholder="Buscar" tabindex="-1"></div></div><div><div class="input is-hover" style="width:100%"><i data-lucide="search"></i><input placeholder="Buscar" tabindex="-1"></div></div><div><div class="input is-focus" style="width:100%"><i data-lucide="search"></i><input value="Nubank" tabindex="-1"></div></div><div><span class="na">—</span></div><div><div class="input is-disabled" style="width:100%"><i data-lucide="search"></i><input placeholder="Buscar" disabled></div></div><div class="rl"><b>Checkbox</b><span>fundo de marcado, sem check</span></div><div><label class="check"><input type="checkbox"><span class="box"><i data-lucide="check"></i></span>Recorrente</label></div><div><label class="check is-hover"><input type="checkbox"><span class="box"><i data-lucide="check"></i></span>Recorrente</label></div><div><label class="check"><input type="checkbox"><span class="box is-focus"><i data-lucide="check"></i></span>Recorrente</label></div><div><label class="check"><input type="checkbox" checked><span class="box"><i data-lucide="check"></i></span>Marcado</label></div><div><label class="check" style="opacity:.45;pointer-events:none"><input type="checkbox"><span class="box"><i data-lucide="check"></i></span>Recorrente</label></div><div class="rl"><b>Segmentado</b><span>opção ganha texto forte</span></div><div><div class="segmented"><button class="on" tabindex="-1">Mês</button><button tabindex="-1">Ano</button></div></div><div><div class="segmented"><button class="on" tabindex="-1">Mês</button><button tabindex="-1" style="color:var(--color-text);background:color-mix(in srgb, var(--color-bg-raised) 50%, transparent)">Ano</button></div></div><div><div class="segmented"><button class="on" tabindex="-1">Mês</button><button tabindex="-1" class="is-focus">Ano</button></div></div><div><div class="segmented"><button tabindex="-1">Mês</button><button class="on" tabindex="-1">Ano</button></div></div><div><span class="na">—</span></div><div class="rl"><b>Switch</b><span>trilho mais escuro</span></div><div><label class="switch"><input type="checkbox"><span class="track"></span></label></div><div><label class="switch is-hover"><input type="checkbox"><span class="track"></span></label></div><div><label class="switch"><input type="checkbox"><span class="track is-focus"></span></label></div><div><label class="switch"><input type="checkbox" checked><span class="track"></span>Ligado</label></div><div><label class="switch" style="opacity:.45;pointer-events:none"><input type="checkbox"><span class="track"></span></label></div></div></div>
+        <summary><span class="sg-ico"><i data-lucide="text-cursor-input"></i></span><span class="h4">Form</span><span class="caption t-mute">4 components</span><i data-lucide="chevron-down" class="sg-chev"></i></summary>
+        <div class="states"><div class="states-grid"><div class="sh">Component</div><div class="sh">Default</div><div class="sh">Hover</div><div class="sh">Focus (Tab)</div><div class="sh">Pressed / active</div><div class="sh">Disabled</div><div class="rl"><b>Text field</b><span>border + hover background</span></div><div><div class="input" style="width:100%"><i data-lucide="search"></i><input placeholder="Search" tabindex="-1"></div></div><div><div class="input is-hover" style="width:100%"><i data-lucide="search"></i><input placeholder="Search" tabindex="-1"></div></div><div><div class="input is-focus" style="width:100%"><i data-lucide="search"></i><input value="Nubank" tabindex="-1"></div></div><div><span class="na">—</span></div><div><div class="input is-disabled" style="width:100%"><i data-lucide="search"></i><input placeholder="Search" disabled></div></div><div class="rl"><b>Checkbox</b><span>checked background, no check</span></div><div><label class="check"><input type="checkbox"><span class="box"><i data-lucide="check"></i></span>Recurring</label></div><div><label class="check is-hover"><input type="checkbox"><span class="box"><i data-lucide="check"></i></span>Recurring</label></div><div><label class="check"><input type="checkbox"><span class="box is-focus"><i data-lucide="check"></i></span>Recurring</label></div><div><label class="check"><input type="checkbox" checked><span class="box"><i data-lucide="check"></i></span>Checked</label></div><div><label class="check" style="opacity:.45;pointer-events:none"><input type="checkbox"><span class="box"><i data-lucide="check"></i></span>Recurring</label></div><div class="rl"><b>Segmented</b><span>option gets stronger text</span></div><div><div class="segmented"><button class="on" tabindex="-1">Month</button><button tabindex="-1">Year</button></div></div><div><div class="segmented"><button class="on" tabindex="-1">Month</button><button tabindex="-1" style="color:var(--color-text);background:color-mix(in srgb, var(--color-bg-raised) 50%, transparent)">Year</button></div></div><div><div class="segmented"><button class="on" tabindex="-1">Month</button><button tabindex="-1" class="is-focus">Year</button></div></div><div><div class="segmented"><button tabindex="-1">Month</button><button class="on" tabindex="-1">Year</button></div></div><div><span class="na">—</span></div><div class="rl"><b>Switch</b><span>darker track</span></div><div><label class="switch"><input type="checkbox"><span class="track"></span></label></div><div><label class="switch is-hover"><input type="checkbox"><span class="track"></span></label></div><div><label class="switch"><input type="checkbox"><span class="track is-focus"></span></label></div><div><label class="switch"><input type="checkbox" checked><span class="track"></span>On</label></div><div><label class="switch" style="opacity:.45;pointer-events:none"><input type="checkbox"><span class="track"></span></label></div></div></div>
       </details>
       <details class="panel state-group">
-        <summary><span class="sg-ico"><i data-lucide="navigation"></i></span><span class="h4">Navegação</span><span class="caption t-mute">5 componentes</span><i data-lucide="chevron-down" class="sg-chev"></i></summary>
-        <div class="states"><div class="states-grid"><div class="sh">Componente</div><div class="sh">Padrão</div><div class="sh">Hover</div><div class="sh">Foco (Tab)</div><div class="sh">Pressionado / ativo</div><div class="sh">Desabilitado</div><div class="rl"><b>Item de menu</b><span>fundo hover</span></div><div><div class="menu-item" style="pointer-events:none"><i data-lucide="pencil"></i>Editar</div></div><div><div class="menu-item is-hover" style="pointer-events:none"><i data-lucide="pencil"></i>Editar</div></div><div><div class="menu-item is-hover is-focus" style="pointer-events:none;outline-offset:-2px"><i data-lucide="pencil"></i>Editar</div></div><div><span class="na">—</span></div><div><div class="menu-item" style="pointer-events:none;color:var(--color-text-disabled)"><i data-lucide="pencil"></i>Editar</div></div><div class="rl"><b>Menu suspenso</b><span>item sobe um degrau</span></div><div><div class="menu-demo-wrap"><div class="menu-demo"><div class="menu-item" style="pointer-events:none"><i data-lucide="pencil"></i>Editar</div></div></div></div><div><div class="menu-demo-wrap"><div class="menu-demo"><div class="menu-item is-hover" style="pointer-events:none"><i data-lucide="pencil"></i>Editar</div></div></div></div><div><div class="menu-demo-wrap"><div class="menu-demo"><div class="menu-item is-hover is-focus" style="pointer-events:none;outline-offset:-2px"><i data-lucide="pencil"></i>Editar</div></div></div></div><div><span class="na">—</span></div><div><div class="menu-demo-wrap"><div class="menu-demo"><div class="menu-item" style="pointer-events:none;color:var(--color-text-disabled)"><i data-lucide="pencil"></i>Editar</div></div></div></div><div class="rl"><b>Item da sidebar</b><span>fundo + texto forte</span></div><div><div class="nav-item" style="width:100%"><i data-lucide="pie-chart"></i>Orçamentos</div></div><div><div class="nav-item is-hover" style="width:100%"><i data-lucide="pie-chart"></i>Orçamentos</div></div><div><div class="nav-item is-focus" style="width:100%"><i data-lucide="pie-chart"></i>Orçamentos</div></div><div><div class="nav-item on" style="width:100%;margin-left:var(--space-sm)"><i data-lucide="pie-chart"></i>Ativo</div></div><div><span class="na">—</span></div><div class="rl"><b>Aba</b><span>texto escurece</span></div><div><span class="tab" style="pointer-events:none">Aplicadas</span></div><div><span class="tab is-hover" style="pointer-events:none">Aplicadas</span></div><div><span class="tab is-focus" style="pointer-events:none">Aplicadas</span></div><div><span class="tab" aria-selected="true" style="pointer-events:none">Ativa</span></div><div><span class="na">—</span></div><div class="rl"><b>Link</b><span>sublinhado escurece</span></div><div><a href="#" class="link">Ver guia</a></div><div><a href="#" class="link is-hover">Ver guia</a></div><div><a href="#" class="link is-focus">Ver guia</a></div><div><span class="na">—</span></div><div><span style="color:var(--color-text-disabled)">Ver guia</span></div></div></div>
+        <summary><span class="sg-ico"><i data-lucide="navigation"></i></span><span class="h4">Navigation</span><span class="caption t-mute">5 components</span><i data-lucide="chevron-down" class="sg-chev"></i></summary>
+        <div class="states"><div class="states-grid"><div class="sh">Component</div><div class="sh">Default</div><div class="sh">Hover</div><div class="sh">Focus (Tab)</div><div class="sh">Pressed / active</div><div class="sh">Disabled</div><div class="rl"><b>Menu item</b><span>hover background</span></div><div><div class="menu-item" style="pointer-events:none"><i data-lucide="pencil"></i>Edit</div></div><div><div class="menu-item is-hover" style="pointer-events:none"><i data-lucide="pencil"></i>Edit</div></div><div><div class="menu-item is-hover is-focus" style="pointer-events:none;outline-offset:-2px"><i data-lucide="pencil"></i>Edit</div></div><div><span class="na">—</span></div><div><div class="menu-item" style="pointer-events:none;color:var(--color-text-disabled)"><i data-lucide="pencil"></i>Edit</div></div><div class="rl"><b>Dropdown menu</b><span>item moves up one step</span></div><div><div class="menu-demo-wrap"><div class="menu-demo"><div class="menu-item" style="pointer-events:none"><i data-lucide="pencil"></i>Edit</div></div></div></div><div><div class="menu-demo-wrap"><div class="menu-demo"><div class="menu-item is-hover" style="pointer-events:none"><i data-lucide="pencil"></i>Edit</div></div></div></div><div><div class="menu-demo-wrap"><div class="menu-demo"><div class="menu-item is-hover is-focus" style="pointer-events:none;outline-offset:-2px"><i data-lucide="pencil"></i>Edit</div></div></div></div><div><span class="na">—</span></div><div><div class="menu-demo-wrap"><div class="menu-demo"><div class="menu-item" style="pointer-events:none;color:var(--color-text-disabled)"><i data-lucide="pencil"></i>Edit</div></div></div></div><div class="rl"><b>Sidebar item</b><span>background + stronger text</span></div><div><div class="nav-item" style="width:100%"><i data-lucide="pie-chart"></i>Budgets</div></div><div><div class="nav-item is-hover" style="width:100%"><i data-lucide="pie-chart"></i>Budgets</div></div><div><div class="nav-item is-focus" style="width:100%"><i data-lucide="pie-chart"></i>Budgets</div></div><div><div class="nav-item on" style="width:100%;margin-left:var(--space-sm)"><i data-lucide="pie-chart"></i>Active</div></div><div><span class="na">—</span></div><div class="rl"><b>Tab</b><span>text darkens</span></div><div><span class="tab" style="pointer-events:none">Applied</span></div><div><span class="tab is-hover" style="pointer-events:none">Applied</span></div><div><span class="tab is-focus" style="pointer-events:none">Applied</span></div><div><span class="tab" aria-selected="true" style="pointer-events:none">Active</span></div><div><span class="na">—</span></div><div class="rl"><b>Link</b><span>underline darkens</span></div><div><a href="#" class="link">View guide</a></div><div><a href="#" class="link is-hover">View guide</a></div><div><a href="#" class="link is-focus">View guide</a></div><div><span class="na">—</span></div><div><span style="color:var(--color-text-disabled)">View guide</span></div></div></div>
       </details>
       <details class="panel state-group">
-        <summary><span class="sg-ico"><i data-lucide="layout-grid"></i></span><span class="h4">Conteúdo</span><span class="caption t-mute">2 componentes</span><i data-lucide="chevron-down" class="sg-chev"></i></summary>
-        <div class="states"><div class="states-grid"><div class="sh">Componente</div><div class="sh">Padrão</div><div class="sh">Hover</div><div class="sh">Foco (Tab)</div><div class="sh">Pressionado / ativo</div><div class="sh">Desabilitado</div><div class="rl"><b>Linha de tabela</b><span>fundo hover</span></div><div><div class="row-demo"><span class="logo-sq">NU</span>Nubank</div></div><div><div class="row-demo is-hover"><span class="logo-sq">NU</span>Nubank</div></div><div><span class="na">—</span></div><div><span class="na">—</span></div><div><span class="na">—</span></div><div class="rl"><b>Card clicável</b><span>fundo hover + sobe 2px</span></div><div><div class="panel card-demo"><div class="label">Job Tracker</div><div class="caption t-mute">24 vagas</div></div></div><div><div class="panel card-demo is-hover"><div class="label">Job Tracker</div><div class="caption t-mute">24 vagas</div></div></div><div><div class="panel card-demo is-focus"><div class="label">Job Tracker</div><div class="caption t-mute">24 vagas</div></div></div><div><span class="na">—</span></div><div><span class="na">—</span></div></div></div>
+        <summary><span class="sg-ico"><i data-lucide="layout-grid"></i></span><span class="h4">Content</span><span class="caption t-mute">2 components</span><i data-lucide="chevron-down" class="sg-chev"></i></summary>
+        <div class="states"><div class="states-grid"><div class="sh">Component</div><div class="sh">Default</div><div class="sh">Hover</div><div class="sh">Focus (Tab)</div><div class="sh">Pressed / active</div><div class="sh">Disabled</div><div class="rl"><b>Table row</b><span>hover background</span></div><div><div class="row-demo"><span class="logo-sq">NU</span>Nubank</div></div><div><div class="row-demo is-hover"><span class="logo-sq">NU</span>Nubank</div></div><div><span class="na">—</span></div><div><span class="na">—</span></div><div><span class="na">—</span></div><div class="rl"><b>Clickable card</b><span>hover background + lifts 2px</span></div><div><div class="panel card-demo"><div class="label">Job Tracker</div><div class="caption t-mute">24 jobs</div></div></div><div><div class="panel card-demo is-hover"><div class="label">Job Tracker</div><div class="caption t-mute">24 jobs</div></div></div><div><div class="panel card-demo is-focus"><div class="label">Job Tracker</div><div class="caption t-mute">24 jobs</div></div></div><div><span class="na">—</span></div><div><span class="na">—</span></div></div></div>
       </details>
     </div>
   </div>
@@ -1354,112 +1340,112 @@ height: breu.control(lg);       // Sass</pre>
 <section class="block" id="selecao">
   <div class="container">
     <div class="sec-head reveal">
-      <div><span class="overline">07 — Navegação e seleção</span><h2 class="h1">Abas, menus, datas e telas vazias</h2></div>
-      <p>Os componentes que todo app precisa. Funcionam com teclado: Tab para focar, setas nos menus e Esc para fechar.</p>
+      <div><span class="overline">07 — Navigation and selection</span><h2 class="h1">Tabs, menus, dates and empty screens</h2></div>
+      <p>The components every app needs. Keyboard-ready: Tab to focus, arrows in menus and Esc to close.</p>
     </div>
 
     <!-- Tabs -->
-    <span class="overline sub">Abas</span>
+    <span class="overline sub">Tabs</span>
     <div class="panel reveal" style="padding:var(--space-xs) var(--space-lg) var(--space-lg)">
       <div class="tabs" role="tablist" id="tabs1">
-        <button class="tab" role="tab" aria-selected="true" aria-controls="tp1"><i data-lucide="layers"></i>Todas<span class="count">24</span></button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="tp2"><i data-lucide="send"></i>Aplicadas<span class="count">12</span></button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="tp3"><i data-lucide="calendar"></i>Entrevistas<span class="count">5</span></button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="tp4"><i data-lucide="archive"></i>Arquivadas<span class="count">0</span></button>
+        <button class="tab" role="tab" aria-selected="true" aria-controls="tp1"><i data-lucide="layers"></i>All<span class="count">24</span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tp2"><i data-lucide="send"></i>Applied<span class="count">12</span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tp3"><i data-lucide="calendar"></i>Interviews<span class="count">5</span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tp4"><i data-lucide="archive"></i>Archived<span class="count">0</span></button>
       </div>
-      <div class="tab-panel" id="tp1" role="tabpanel"><p class="body-sm t-sec">24 candidaturas no total. Use abas para dividir a mesma lista por estado. Para trocar a forma de ver (Lista, Quadro), use o controle segmentado.</p></div>
-      <div class="tab-panel" id="tp2" role="tabpanel" hidden><p class="body-sm t-sec">12 candidaturas aguardando resposta. A mais antiga foi enviada há 21 dias.</p></div>
-      <div class="tab-panel" id="tp3" role="tabpanel" hidden><p class="body-sm t-sec">5 entrevistas marcadas. A próxima é terça, às 14h, com a Vtex.</p></div>
+      <div class="tab-panel" id="tp1" role="tabpanel"><p class="body-sm t-sec">24 applications in total. Use tabs to split the same list by state. To change the view (List, Board), use the segmented control.</p></div>
+      <div class="tab-panel" id="tp2" role="tabpanel" hidden><p class="body-sm t-sec">12 applications awaiting a reply. The oldest was sent 21 days ago.</p></div>
+      <div class="tab-panel" id="tp3" role="tabpanel" hidden><p class="body-sm t-sec">5 interviews scheduled. The next one is Tuesday at 2 PM with Vtex.</p></div>
       <div class="tab-panel" id="tp4" role="tabpanel" hidden>
-        <div class="empty compact"><div class="em-ico"><i data-lucide="archive"></i></div><div class="h4" style="margin-bottom:var(--space-2xs)">Nada arquivado</div><p style="margin-bottom:0">Vagas recusadas ou encerradas aparecem aqui.</p></div>
+        <div class="empty compact"><div class="em-ico"><i data-lucide="archive"></i></div><div class="h4" style="margin-bottom:var(--space-2xs)">Nothing archived</div><p style="margin-bottom:0">Rejected or closed jobs show up here.</p></div>
       </div>
     </div>
 
     <!-- Dropdowns -->
-    <span class="overline sub">Menus suspensos</span>
+    <span class="overline sub">Dropdown menus</span>
     <div class="panel reveal" style="padding:var(--space-lg);min-height:320px">
       <div class="row" style="align-items:flex-start;gap:var(--space-md)">
         <div class="dd-wrap">
-          <button class="btn btn-secondary" aria-haspopup="menu" aria-expanded="false">Ações<i data-lucide="chevron-down"></i></button>
+          <button class="btn btn-secondary" aria-haspopup="menu" aria-expanded="false">Actions<i data-lucide="chevron-down"></i></button>
           <div class="menu" role="menu">
-            <button class="menu-item" role="menuitem"><i data-lucide="pencil"></i>Editar<kbd>E</kbd></button>
-            <button class="menu-item" role="menuitem"><i data-lucide="copy"></i>Duplicar<kbd>D</kbd></button>
-            <button class="menu-item" role="menuitem"><i data-lucide="calendar-plus"></i>Agendar entrevista</button>
-            <button class="menu-item" role="menuitem"><i data-lucide="archive"></i>Arquivar</button>
+            <button class="menu-item" role="menuitem"><i data-lucide="pencil"></i>Edit<kbd>E</kbd></button>
+            <button class="menu-item" role="menuitem"><i data-lucide="copy"></i>Duplicate<kbd>D</kbd></button>
+            <button class="menu-item" role="menuitem"><i data-lucide="calendar-plus"></i>Schedule interview</button>
+            <button class="menu-item" role="menuitem"><i data-lucide="archive"></i>Archive</button>
             <div class="menu-sep"></div>
-            <button class="menu-item danger" role="menuitem"><i data-lucide="trash-2"></i>Excluir<kbd>⌫</kbd></button>
+            <button class="menu-item danger" role="menuitem"><i data-lucide="trash-2"></i>Delete<kbd>⌫</kbd></button>
           </div>
         </div>
 
         <div class="dd-wrap" data-multi>
-          <button class="btn btn-secondary btn-filter" aria-haspopup="menu" aria-expanded="false"><i data-lucide="filter" class="f-ico"></i>Status<span class="f-count" id="statusCount" aria-label="filtros ativos"></span></button>
+          <button class="btn btn-secondary btn-filter" aria-haspopup="menu" aria-expanded="false"><i data-lucide="filter" class="f-ico"></i>Status<span class="f-count" id="statusCount" aria-label="active filters"></span></button>
           <div class="menu" role="menu" style="min-width:240px">
-            <div class="menu-label">Aguardando</div>
-            <button class="menu-item" role="menuitemcheckbox" aria-checked="true"><i data-lucide="hourglass" style="color:var(--color-warning)"></i>Espera<i data-lucide="check" class="chk"></i></button>
-            <div class="menu-label">Em processo</div>
-            <button class="menu-item" role="menuitemcheckbox" aria-checked="false"><i data-lucide="heart-handshake" style="color:var(--process-1-fg)"></i>Teste Cultural<i data-lucide="check" class="chk"></i></button>
-            <button class="menu-item" role="menuitemcheckbox" aria-checked="true"><i data-lucide="puzzle" style="color:var(--process-2-fg)"></i>Teste Lógico<i data-lucide="check" class="chk"></i></button>
-            <button class="menu-item" role="menuitemcheckbox" aria-checked="false"><i data-lucide="users-round" style="color:var(--process-3-fg)"></i>Dinâmica<i data-lucide="check" class="chk"></i></button>
-            <button class="menu-item" role="menuitemcheckbox" aria-checked="true"><i data-lucide="messages-square" style="color:var(--process-4-bg)"></i>Entrevista<i data-lucide="check" class="chk"></i></button>
-            <div class="menu-label">Fora do fluxo</div>
-            <button class="menu-item" role="menuitemcheckbox" aria-checked="false"><i data-lucide="bookmark" style="color:var(--color-text-muted)"></i>Banco de talentos<i data-lucide="check" class="chk"></i></button>
-            <button class="menu-item" role="menuitemcheckbox" aria-checked="false"><i data-lucide="log-out" style="color:var(--violet)"></i>Desistência<i data-lucide="check" class="chk"></i></button>
-            <div class="menu-label">Resultado</div>
-            <button class="menu-item" role="menuitemcheckbox" aria-checked="false"><i data-lucide="circle-check" style="color:var(--color-success)"></i>Aprovado<i data-lucide="check" class="chk"></i></button>
-            <button class="menu-item" role="menuitemcheckbox" aria-checked="false"><i data-lucide="circle-x" style="color:var(--color-danger)"></i>Reprovado<i data-lucide="check" class="chk"></i></button>
+            <div class="menu-label">Waiting</div>
+            <button class="menu-item" role="menuitemcheckbox" aria-checked="true"><i data-lucide="hourglass" style="color:var(--color-warning)"></i>On hold<i data-lucide="check" class="chk"></i></button>
+            <div class="menu-label">In progress</div>
+            <button class="menu-item" role="menuitemcheckbox" aria-checked="false"><i data-lucide="heart-handshake" style="color:var(--process-1-fg)"></i>Culture Test<i data-lucide="check" class="chk"></i></button>
+            <button class="menu-item" role="menuitemcheckbox" aria-checked="true"><i data-lucide="puzzle" style="color:var(--process-2-fg)"></i>Logic Test<i data-lucide="check" class="chk"></i></button>
+            <button class="menu-item" role="menuitemcheckbox" aria-checked="false"><i data-lucide="users-round" style="color:var(--process-3-fg)"></i>Group Dynamic<i data-lucide="check" class="chk"></i></button>
+            <button class="menu-item" role="menuitemcheckbox" aria-checked="true"><i data-lucide="messages-square" style="color:var(--process-4-bg)"></i>Interview<i data-lucide="check" class="chk"></i></button>
+            <div class="menu-label">Out of pipeline</div>
+            <button class="menu-item" role="menuitemcheckbox" aria-checked="false"><i data-lucide="bookmark" style="color:var(--color-text-muted)"></i>Talent pool<i data-lucide="check" class="chk"></i></button>
+            <button class="menu-item" role="menuitemcheckbox" aria-checked="false"><i data-lucide="log-out" style="color:var(--violet)"></i>Withdrawn<i data-lucide="check" class="chk"></i></button>
+            <div class="menu-label">Outcome</div>
+            <button class="menu-item" role="menuitemcheckbox" aria-checked="false"><i data-lucide="circle-check" style="color:var(--color-success)"></i>Hired<i data-lucide="check" class="chk"></i></button>
+            <button class="menu-item" role="menuitemcheckbox" aria-checked="false"><i data-lucide="circle-x" style="color:var(--color-danger)"></i>Rejected<i data-lucide="check" class="chk"></i></button>
             <div class="menu-sep"></div>
-            <button class="menu-item" id="clearStatus"><i data-lucide="x"></i>Limpar filtro</button>
+            <button class="menu-item" id="clearStatus"><i data-lucide="x"></i>Clear filter</button>
           </div>
         </div>
 
         <div class="dd-wrap" data-single id="catSelect">
-          <button class="btn btn-secondary" aria-haspopup="menu" aria-expanded="false" style="min-width:200px;justify-content:flex-start"><i data-lucide="tag"></i><span class="val">Alimentação</span><i data-lucide="chevrons-up-down" style="margin-left:auto;color:var(--color-text-muted)"></i></button>
+          <button class="btn btn-secondary" aria-haspopup="menu" aria-expanded="false" style="min-width:200px;justify-content:flex-start"><i data-lucide="tag"></i><span class="val">Food</span><i data-lucide="chevrons-up-down" style="margin-left:auto;color:var(--color-text-muted)"></i></button>
           <div class="menu" role="menu" style="min-width:200px">
-            <button class="menu-item" role="menuitemradio" aria-checked="false"><i data-lucide="home"></i>Moradia<i data-lucide="check" class="chk"></i></button>
-            <button class="menu-item" role="menuitemradio" aria-checked="true"><i data-lucide="shopping-cart"></i>Alimentação<i data-lucide="check" class="chk"></i></button>
-            <button class="menu-item" role="menuitemradio" aria-checked="false"><i data-lucide="car"></i>Transporte<i data-lucide="check" class="chk"></i></button>
-            <button class="menu-item" role="menuitemradio" aria-checked="false"><i data-lucide="music"></i>Lazer<i data-lucide="check" class="chk"></i></button>
+            <button class="menu-item" role="menuitemradio" aria-checked="false"><i data-lucide="home"></i>Housing<i data-lucide="check" class="chk"></i></button>
+            <button class="menu-item" role="menuitemradio" aria-checked="true"><i data-lucide="shopping-cart"></i>Food<i data-lucide="check" class="chk"></i></button>
+            <button class="menu-item" role="menuitemradio" aria-checked="false"><i data-lucide="car"></i>Transportation<i data-lucide="check" class="chk"></i></button>
+            <button class="menu-item" role="menuitemradio" aria-checked="false"><i data-lucide="music"></i>Leisure<i data-lucide="check" class="chk"></i></button>
           </div>
         </div>
 
         <div class="dd-wrap" style="margin-left:auto">
-          <button class="btn btn-ghost btn-icon" aria-label="Mais opções" aria-haspopup="menu" aria-expanded="false"><i data-lucide="more-horizontal"></i></button>
+          <button class="btn btn-ghost btn-icon" aria-label="More options" aria-haspopup="menu" aria-expanded="false"><i data-lucide="more-horizontal"></i></button>
           <div class="menu right" role="menu">
-            <button class="menu-item" role="menuitem"><i data-lucide="download"></i>Exportar CSV</button>
-            <button class="menu-item" role="menuitem"><i data-lucide="printer"></i>Imprimir</button>
+            <button class="menu-item" role="menuitem"><i data-lucide="download"></i>Export CSV</button>
+            <button class="menu-item" role="menuitem"><i data-lucide="printer"></i>Print</button>
             <div class="menu-sep"></div>
-            <button class="menu-item" role="menuitem"><i data-lucide="settings"></i>Configurações<kbd>,</kbd></button>
+            <button class="menu-item" role="menuitem"><i data-lucide="settings"></i>Settings<kbd>,</kbd></button>
           </div>
         </div>
       </div>
     </div>
 
     <!-- Date picker -->
-    <span class="overline sub">Seletor de período</span>
+    <span class="overline sub">Date range picker</span>
     <div class="panel reveal" style="padding:var(--space-lg);min-height:460px">
       <div class="dd-wrap" id="dp">
-        <button class="btn btn-secondary dp-trigger" aria-haspopup="dialog" aria-expanded="false"><i data-lucide="calendar"></i><span class="val tnum">01 dez — 31 dez 2026</span><i data-lucide="chevron-down" class="chev"></i></button>
-        <div class="menu datepicker" role="dialog" aria-label="Escolher período">
+        <button class="btn btn-secondary dp-trigger" aria-haspopup="dialog" aria-expanded="false"><i data-lucide="calendar"></i><span class="val tnum">Dec 01 — Dec 31 2026</span><i data-lucide="chevron-down" class="chev"></i></button>
+        <div class="menu datepicker" role="dialog" aria-label="Choose date range">
           <div class="dp-presets" id="dpPresets">
-            <button data-p="today">Hoje</button>
-            <button data-p="7">Últimos 7 dias</button>
-            <button data-p="30">Últimos 30 dias</button>
-            <button data-p="month" class="on">Este mês</button>
-            <button data-p="prev">Mês passado</button>
-            <button data-p="year">Este ano</button>
+            <button data-p="today">Today</button>
+            <button data-p="7">Last 7 days</button>
+            <button data-p="30">Last 30 days</button>
+            <button data-p="month" class="on">This month</button>
+            <button data-p="prev">Last month</button>
+            <button data-p="year">This year</button>
           </div>
           <div class="dp-body">
             <div class="dp-cal">
               <div class="dp-head">
-                <button class="btn btn-ghost btn-icon btn-sm" id="dpPrev" aria-label="Mês anterior"><i data-lucide="chevron-left"></i></button>
+                <button class="btn btn-ghost btn-icon btn-sm" id="dpPrev" aria-label="Previous month"><i data-lucide="chevron-left"></i></button>
                 <span class="label" id="dpTitle"></span>
-                <button class="btn btn-ghost btn-icon btn-sm" id="dpNext" aria-label="Próximo mês"><i data-lucide="chevron-right"></i></button>
+                <button class="btn btn-ghost btn-icon btn-sm" id="dpNext" aria-label="Next month"><i data-lucide="chevron-right"></i></button>
               </div>
               <div class="dp-grid" id="dpGrid"></div>
             </div>
             <div class="dp-foot">
               <span class="caption t-mute tnum" id="dpInfo"></span>
-              <div class="row" style="gap:var(--space-xs)"><button class="btn btn-ghost btn-sm" id="dpCancel">Cancelar</button><button class="btn btn-primary btn-sm" id="dpApply">Aplicar</button></div>
+              <div class="row" style="gap:var(--space-xs)"><button class="btn btn-ghost btn-sm" id="dpCancel">Cancel</button><button class="btn btn-primary btn-sm" id="dpApply">Apply</button></div>
             </div>
           </div>
         </div>
@@ -1467,19 +1453,19 @@ height: breu.control(lg);       // Sass</pre>
     </div>
 
     <!-- Empty states -->
-    <span class="overline sub">Estados vazios</span>
+    <span class="overline sub">Empty states</span>
     <div class="empty-grid reveal">
       <div class="panel empty">
         <div class="em-ico"><i data-lucide="briefcase"></i></div>
-        <div class="h3">Nenhuma candidatura ainda</div>
-        <p>Adicione a primeira vaga para começar a acompanhar envios, entrevistas e propostas em um só lugar.</p>
-        <div class="row" style="justify-content:center"><button class="btn btn-primary"><i data-lucide="plus"></i>Nova vaga</button><button class="btn btn-ghost"><i data-lucide="upload"></i>Importar CSV</button></div>
+        <div class="h3">No applications yet</div>
+        <p>Add your first job to start tracking submissions, interviews and offers in one place.</p>
+        <div class="row" style="justify-content:center"><button class="btn btn-primary"><i data-lucide="plus"></i>New job</button><button class="btn btn-ghost"><i data-lucide="upload"></i>Import CSV</button></div>
       </div>
       <div class="panel empty compact">
         <div class="em-ico"><i data-lucide="search-x"></i></div>
-        <div class="h4" style="margin-bottom:var(--space-2xs)">Nenhum resultado para “uber”</div>
-        <p>Confira a ortografia ou limpe os filtros.</p>
-        <button class="btn btn-secondary btn-sm"><i data-lucide="x"></i>Limpar filtros</button>
+        <div class="h4" style="margin-bottom:var(--space-2xs)">No results for “uber”</div>
+        <p>Check the spelling or clear the filters.</p>
+        <button class="btn btn-secondary btn-sm"><i data-lucide="x"></i>Clear filters</button>
       </div>
     </div>
   </div>
@@ -1489,17 +1475,17 @@ height: breu.control(lg);       // Sass</pre>
 <section class="block" id="graficos">
   <div class="container">
     <div class="sec-head reveal">
-      <div><span class="overline">08 — Gráficos</span><h2 class="h1">Números que se leem rápido</h2></div>
-      <p>Paleta própria de 6 cores, validada para daltonismo nos dois temas, usada sempre na mesma ordem. Linhas finas, grade discreta, rótulos diretos e detalhes ao passar o mouse. Os dados são de exemplo.</p>
+      <div><span class="overline">08 — Charts</span><h2 class="h1">Numbers you can read at a glance</h2></div>
+      <p>A dedicated 6-color palette, validated for color blindness in both themes, always used in the same order. Thin lines, quiet grid, direct labels and details on hover. Sample data.</p>
     </div>
 
-    <div class="overline sub">Paleta de gráficos (ordem fixa)</div>
+    <div class="overline sub">Chart palette (fixed order)</div>
     <div class="row reveal" style="gap:var(--space-xs);margin-bottom:var(--space-xl)" id="chartPalette"></div>
 
     <div class="charts reveal">
       <div class="panel chart-card wide">
         <div class="chart-head">
-          <div><div class="caption">Saldo ao longo de 2026</div><div class="hero-num"><span class="numeric-xl">R$ 18.420</span><span class="badge b-success"><i data-lucide="trending-up"></i>+42% no ano</span></div></div>
+          <div><div class="caption">Balance over 2026</div><div class="hero-num"><span class="numeric-xl">R$18,420</span><span class="badge b-success"><i data-lucide="trending-up"></i>+42% this year</span></div></div>
           <div class="segmented"><button>6M</button><button class="on">12M</button></div>
         </div>
         <div class="chart" id="chLine"></div>
@@ -1507,16 +1493,16 @@ height: breu.control(lg);       // Sass</pre>
 
       <div class="panel chart-card">
         <div class="chart-head">
-          <div><div class="h4">Receitas x despesas</div><div class="caption">Últimos 6 meses</div></div>
-          <div class="legend"><span><i style="background:var(--color-chart-income)"></i>Receitas</span><span><i style="background:var(--color-chart-expense)"></i>Despesas</span></div>
+          <div><div class="h4">Income vs. expenses</div><div class="caption">Last 6 months</div></div>
+          <div class="legend"><span><i style="background:var(--color-chart-income)"></i>Income</span><span><i style="background:var(--color-chart-expense)"></i>Expenses</span></div>
         </div>
         <div class="chart" id="chBars"></div>
-        <details class="data-table"><summary><i data-lucide="table-2"></i>Ver como tabela</summary><div id="barsTable"></div></details>
+        <details class="data-table"><summary><i data-lucide="table-2"></i>View as table</summary><div id="barsTable"></div></details>
       </div>
 
       <div class="panel chart-card">
         <div class="chart-head">
-          <div><div class="h4">Despesas por categoria</div><div class="caption">Dezembro · R$ 6.215 no total</div></div>
+          <div><div class="h4">Expenses by category</div><div class="caption">December · R$6,215 total</div></div>
         </div>
         <div class="chart" id="chCat"></div>
       </div>
@@ -1528,69 +1514,69 @@ height: breu.control(lg);       // Sass</pre>
 <section class="block" id="navegacao">
   <div class="container">
     <div class="sec-head reveal">
-      <div><span class="overline">09 — Navegação</span><h2 class="h1">Saber onde está e para onde ir</h2></div>
-      <p>A navegação muda de forma com a largura da tela, mas os destinos e a ordem são sempre os mesmos. O item ativo é marcado em teal.</p>
+      <div><span class="overline">09 — Navigation</span><h2 class="h1">Know where you are and where to go</h2></div>
+      <p>Navigation changes shape with screen width, but destinations and order stay the same. The active item is marked in teal.</p>
     </div>
 
-    <span class="overline sub">Header · a partir de lg</span>
+    <span class="overline sub">Header · from lg</span>
     <div class="panel nv-header reveal">
       <span class="brand"><span class="mark">B</span>Breu</span>
-      <span class="nv-link on">Visão geral</span><span class="nv-link">Transações</span><span class="nv-link">Metas</span>
-      <button class="btn btn-ghost btn-icon btn-sm nv-end" aria-label="Notificações"><i data-lucide="bell"></i></button>
-      <button class="btn btn-primary btn-sm"><i data-lucide="plus"></i>Nova</button>
+      <span class="nv-link on">Overview</span><span class="nv-link">Transactions</span><span class="nv-link">Goals</span>
+      <button class="btn btn-ghost btn-icon btn-sm nv-end" aria-label="Notifications"><i data-lucide="bell"></i></button>
+      <button class="btn btn-primary btn-sm"><i data-lucide="plus"></i>New</button>
     </div>
 
     <div class="nv-screens reveal">
       <div>
-        <span class="overline sub">Sidebar · lg e xl</span>
+        <span class="overline sub">Sidebar · lg and xl</span>
         <div class="panel nv-side">
-          <span class="nav-item on"><i data-lucide="layout-dashboard"></i>Visão geral</span>
-          <span class="nav-item"><i data-lucide="arrow-left-right"></i>Transações</span>
-          <span class="nav-item"><i data-lucide="piggy-bank"></i>Metas</span>
-          <span class="nav-item"><i data-lucide="settings"></i>Configurações</span>
+          <span class="nav-item on"><i data-lucide="layout-dashboard"></i>Overview</span>
+          <span class="nav-item"><i data-lucide="arrow-left-right"></i>Transactions</span>
+          <span class="nav-item"><i data-lucide="piggy-bank"></i>Goals</span>
+          <span class="nav-item"><i data-lucide="settings"></i>Settings</span>
         </div>
-        <p class="why">240px, ícone e texto.</p>
+        <p class="why">240px, icon and text.</p>
       </div>
       <div>
-        <span class="overline sub">Trilho · md</span>
+        <span class="overline sub">Rail · md</span>
         <div class="panel nv-rail">
-          <button class="btn btn-ghost btn-icon on" aria-label="Visão geral"><i data-lucide="layout-dashboard"></i></button>
-          <button class="btn btn-ghost btn-icon" aria-label="Transações"><i data-lucide="arrow-left-right"></i></button>
-          <button class="btn btn-ghost btn-icon" aria-label="Metas"><i data-lucide="piggy-bank"></i></button>
-          <button class="btn btn-ghost btn-icon" aria-label="Configurações"><i data-lucide="settings"></i></button>
+          <button class="btn btn-ghost btn-icon on" aria-label="Overview"><i data-lucide="layout-dashboard"></i></button>
+          <button class="btn btn-ghost btn-icon" aria-label="Transactions"><i data-lucide="arrow-left-right"></i></button>
+          <button class="btn btn-ghost btn-icon" aria-label="Goals"><i data-lucide="piggy-bank"></i></button>
+          <button class="btn btn-ghost btn-icon" aria-label="Settings"><i data-lucide="settings"></i></button>
         </div>
-        <p class="why">64px, só ícones com tooltip.</p>
+        <p class="why">64px, icons only with tooltips.</p>
       </div>
       <div>
-        <span class="overline sub">Barra inferior · base e sm</span>
+        <span class="overline sub">Bottom bar · base and sm</span>
         <div class="nv-phone">
-          <div class="nv-top"><i data-lucide="chevron-left"></i><b>Transações</b><i data-lucide="search"></i></div>
+          <div class="nv-top"><i data-lucide="chevron-left"></i><b>Transactions</b><i data-lucide="search"></i></div>
           <div class="nv-body"><span></span><span></span><span></span><span></span></div>
           <div class="nv-bottom">
-            <span><i data-lucide="layout-dashboard"></i>Início</span>
-            <span class="on"><i data-lucide="arrow-left-right"></i>Extrato</span>
-            <span class="nv-fab" aria-label="Nova"><i data-lucide="plus"></i></span>
-            <span><i data-lucide="piggy-bank"></i>Metas</span>
-            <span><i data-lucide="user"></i>Perfil</span>
+            <span><i data-lucide="layout-dashboard"></i>Home</span>
+            <span class="on"><i data-lucide="arrow-left-right"></i>Activity</span>
+            <span class="nv-fab" aria-label="New"><i data-lucide="plus"></i></span>
+            <span><i data-lucide="piggy-bank"></i>Goals</span>
+            <span><i data-lucide="user"></i>Profile</span>
           </div>
         </div>
-        <p class="why">Até 5 itens, com a ação principal no centro.</p>
+        <p class="why">Up to 5 items, with the main action in the center.</p>
       </div>
     </div>
 
     <div class="nv-screens two reveal">
       <div>
-        <span class="overline sub">Trilha de navegação</span>
-        <div class="panel nv-box nv-crumbs"><span>Início</span><i data-lucide="chevron-right"></i><span>Transações</span><i data-lucide="chevron-right"></i><b>Detalhe</b></div>
+        <span class="overline sub">Breadcrumbs</span>
+        <div class="panel nv-box nv-crumbs"><span>Home</span><i data-lucide="chevron-right"></i><span>Transactions</span><i data-lucide="chevron-right"></i><b>Detail</b></div>
       </div>
       <div>
-        <span class="overline sub">Paginação</span>
+        <span class="overline sub">Pagination</span>
         <div class="panel nv-box">
-          <button class="btn btn-ghost btn-icon btn-sm" aria-label="Página anterior"><i data-lucide="chevron-left"></i></button>
+          <button class="btn btn-ghost btn-icon btn-sm" aria-label="Previous page"><i data-lucide="chevron-left"></i></button>
           <button class="btn btn-primary btn-icon btn-sm">1</button>
           <button class="btn btn-ghost btn-icon btn-sm">2</button>
           <button class="btn btn-ghost btn-icon btn-sm">3</button>
-          <button class="btn btn-ghost btn-icon btn-sm" aria-label="Próxima página"><i data-lucide="chevron-right"></i></button>
+          <button class="btn btn-ghost btn-icon btn-sm" aria-label="Next page"><i data-lucide="chevron-right"></i></button>
         </div>
       </div>
     </div>
@@ -1601,52 +1587,52 @@ height: breu.control(lg);       // Sass</pre>
 <section class="block" id="exemplo">
   <div class="container">
     <div class="sec-head reveal">
-      <div><span class="overline">10 — Exemplo</span><h2 class="h1">Sistema de Finanças, montado com o Breu</h2></div>
-      <p>Sidebar, cabeçalho, stat cards, lista e orçamentos. Os números são de exemplo. Troque o tema para ver a tela nos dois modos.</p>
+      <div><span class="overline">10 — Example</span><h2 class="h1">Finance System, built with Breu</h2></div>
+      <p>Sidebar, header, stat cards, list and budgets. Sample numbers. Switch the theme to see the screen in both modes.</p>
     </div>
     <div class="window reveal">
       <div class="window-bar"><i></i><i></i><i></i><span class="url"><i data-lucide="lock" style="width:12px;height:12px"></i>financas.pontes.dev</span></div>
       <div class="app">
         <aside class="sidebar" style="display:flex">
-          <div class="brand"><span class="mark">B</span>Finanças</div>
-          <a class="nav-item on" href="#exemplo"><i data-lucide="layout-dashboard"></i>Visão geral</a>
-          <a class="nav-item" href="#exemplo"><i data-lucide="arrow-left-right"></i>Transações<span class="count">128</span></a>
-          <a class="nav-item" href="#exemplo"><i data-lucide="pie-chart"></i>Orçamentos</a>
-          <a class="nav-item" href="#exemplo"><i data-lucide="piggy-bank"></i>Metas</a>
-          <a class="nav-item" href="#exemplo"><i data-lucide="credit-card"></i>Cartões</a>
-          <div class="grp">Projetos</div>
+          <div class="brand"><span class="mark">B</span>Finance</div>
+          <a class="nav-item on" href="#exemplo"><i data-lucide="layout-dashboard"></i>Overview</a>
+          <a class="nav-item" href="#exemplo"><i data-lucide="arrow-left-right"></i>Transactions<span class="count">128</span></a>
+          <a class="nav-item" href="#exemplo"><i data-lucide="pie-chart"></i>Budgets</a>
+          <a class="nav-item" href="#exemplo"><i data-lucide="piggy-bank"></i>Goals</a>
+          <a class="nav-item" href="#exemplo"><i data-lucide="credit-card"></i>Cards</a>
+          <div class="grp">Projects</div>
           <a class="nav-item" href="#exemplo"><i data-lucide="briefcase"></i>Job Tracker</a>
-          <a class="nav-item" href="#exemplo"><i data-lucide="settings"></i>Configurações</a>
-          <div class="user"><span class="avatar">P</span><div><div class="label">Meu perfil</div><div class="caption t-mute">Plano pessoal</div></div></div>
+          <a class="nav-item" href="#exemplo"><i data-lucide="settings"></i>Settings</a>
+          <div class="user"><span class="avatar">P</span><div><div class="label">My profile</div><div class="caption t-mute">Personal plan</div></div></div>
         </aside>
         <div class="main">
           <div class="page-head">
-            <div><div class="caption t-mute">Dezembro de 2026</div><div class="h1">Visão geral</div></div>
+            <div><div class="caption t-mute">December 2026</div><div class="h1">Overview</div></div>
             <div class="row" style="gap:var(--space-xs)">
-              <div class="segmented" id="seg2"><button class="on">Mês</button><button>Trimestre</button><button>Ano</button></div>
-              <button class="btn btn-primary"><i data-lucide="plus"></i>Nova transação</button>
+              <div class="segmented" id="seg2"><button class="on">Month</button><button>Quarter</button><button>Year</button></div>
+              <button class="btn btn-primary"><i data-lucide="plus"></i>New transaction</button>
             </div>
           </div>
           <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
-            <div class="panel stat"><div class="lbl"><i data-lucide="wallet"></i>Saldo</div><div class="numeric-xl">R$ 18.420</div><div class="delta"><i data-lucide="trending-up" class="up"></i><span class="tnum">+12,4%</span>no mês</div></div>
-            <div class="panel stat"><div class="lbl"><i data-lucide="arrow-down-left"></i>Receitas</div><div class="numeric-xl">R$ 9.800</div><div class="delta"><i data-lucide="trending-up" class="up"></i><span class="tnum">+4,1%</span>no mês</div></div>
-            <div class="panel stat"><div class="lbl"><i data-lucide="arrow-up-right"></i>Despesas</div><div class="numeric-xl">R$ 6.215</div><div class="delta"><i data-lucide="trending-down" class="up"></i><span class="tnum">−3,2%</span>no mês</div></div>
+            <div class="panel stat"><div class="lbl"><i data-lucide="wallet"></i>Balance</div><div class="numeric-xl">R$18,420</div><div class="delta"><i data-lucide="trending-up" class="up"></i><span class="tnum">+12.4%</span>this month</div></div>
+            <div class="panel stat"><div class="lbl"><i data-lucide="arrow-down-left"></i>Income</div><div class="numeric-xl">R$9,800</div><div class="delta"><i data-lucide="trending-up" class="up"></i><span class="tnum">+4.1%</span>this month</div></div>
+            <div class="panel stat"><div class="lbl"><i data-lucide="arrow-up-right"></i>Expenses</div><div class="numeric-xl">R$6,215</div><div class="delta"><i data-lucide="trending-down" class="up"></i><span class="tnum">−3.2%</span>this month</div></div>
           </div>
           <div class="two-col">
             <div class="panel">
-              <div class="card-head"><span class="h4">Últimas transações</span><button class="btn btn-ghost btn-sm">Ver todas<i data-lucide="arrow-right"></i></button></div>
-              <div class="tx"><span class="ic" style="--c:var(--color-chart-income)"><i data-lucide="briefcase"></i></span><div class="d"><div class="label">Salário</div><div class="caption t-mute">Receita · 05 dez</div></div><span class="amt in">+ R$ 9.800,00</span></div>
-              <div class="tx"><span class="ic" style="--c:var(--color-chart-1)"><i data-lucide="home"></i></span><div class="d"><div class="label">Aluguel</div><div class="caption t-mute">Moradia · 05 dez</div></div><span class="amt out">− R$ 2.400,00</span></div>
-              <div class="tx"><span class="ic" style="--c:var(--color-chart-2)"><i data-lucide="shopping-cart"></i></span><div class="d"><div class="label">Supermercado</div><div class="caption t-mute">Alimentação · 04 dez</div></div><span class="amt out">− R$ 486,30</span></div>
-              <div class="tx"><span class="ic" style="--c:var(--color-chart-6)"><i data-lucide="car"></i></span><div class="d"><div class="label">Combustível</div><div class="caption t-mute">Transporte · 03 dez</div></div><span class="amt out">− R$ 220,00</span></div>
-              <div class="tx"><span class="ic" style="--c:var(--color-chart-other)"><i data-lucide="music"></i></span><div class="d"><div class="label">Spotify</div><div class="caption t-mute">Assinaturas · 02 dez</div></div><span class="amt out">− R$ 21,90</span></div>
+              <div class="card-head"><span class="h4">Recent transactions</span><button class="btn btn-ghost btn-sm">View all<i data-lucide="arrow-right"></i></button></div>
+              <div class="tx"><span class="ic" style="--c:var(--color-chart-income)"><i data-lucide="briefcase"></i></span><div class="d"><div class="label">Salary</div><div class="caption t-mute">Income · Dec 05</div></div><span class="amt in">+ R$9,800.00</span></div>
+              <div class="tx"><span class="ic" style="--c:var(--color-chart-1)"><i data-lucide="home"></i></span><div class="d"><div class="label">Rent</div><div class="caption t-mute">Housing · Dec 05</div></div><span class="amt out">− R$2,400.00</span></div>
+              <div class="tx"><span class="ic" style="--c:var(--color-chart-2)"><i data-lucide="shopping-cart"></i></span><div class="d"><div class="label">Groceries</div><div class="caption t-mute">Food · Dec 04</div></div><span class="amt out">− R$486.30</span></div>
+              <div class="tx"><span class="ic" style="--c:var(--color-chart-6)"><i data-lucide="car"></i></span><div class="d"><div class="label">Fuel</div><div class="caption t-mute">Transportation · Dec 03</div></div><span class="amt out">− R$220.00</span></div>
+              <div class="tx"><span class="ic" style="--c:var(--color-chart-other)"><i data-lucide="music"></i></span><div class="d"><div class="label">Spotify</div><div class="caption t-mute">Subscriptions · Dec 02</div></div><span class="amt out">− R$21.90</span></div>
             </div>
             <div class="panel">
-              <div class="card-head"><span class="h4">Orçamentos</span><span class="caption t-mute">9 dias restantes</span></div>
-              <div class="budget"><div class="top"><span class="label">Moradia</span><span class="badge b-success"><i data-lucide="check"></i>No limite</span></div><div class="bar"><div style="width:100%"></div></div><div class="foot tnum"><span>R$ 2.400 de R$ 2.400</span><span>100%</span></div></div>
-              <div class="budget warn"><div class="top"><span class="label">Alimentação</span><span class="badge b-warning"><i data-lucide="triangle-alert"></i>Atenção</span></div><div class="bar"><div style="width:82%"></div></div><div class="foot tnum"><span>R$ 984 de R$ 1.200</span><span>82%</span></div></div>
-              <div class="budget"><div class="top"><span class="label">Transporte</span></div><div class="bar"><div style="width:44%"></div></div><div class="foot tnum"><span>R$ 352 de R$ 800</span><span>44%</span></div></div>
-              <div class="budget over"><div class="top"><span class="label">Lazer</span><span class="badge b-danger"><i data-lucide="alert-circle"></i>Estourou</span></div><div class="bar"><div style="width:100%"></div></div><div class="foot tnum"><span>R$ 640 de R$ 500</span><span>128%</span></div></div>
+              <div class="card-head"><span class="h4">Budgets</span><span class="caption t-mute">9 days left</span></div>
+              <div class="budget"><div class="top"><span class="label">Housing</span><span class="badge b-success"><i data-lucide="check"></i>At limit</span></div><div class="bar"><div style="width:100%"></div></div><div class="foot tnum"><span>R$2,400 of R$2,400</span><span>100%</span></div></div>
+              <div class="budget warn"><div class="top"><span class="label">Food</span><span class="badge b-warning"><i data-lucide="triangle-alert"></i>Warning</span></div><div class="bar"><div style="width:82%"></div></div><div class="foot tnum"><span>R$984 of R$1,200</span><span>82%</span></div></div>
+              <div class="budget"><div class="top"><span class="label">Transportation</span></div><div class="bar"><div style="width:44%"></div></div><div class="foot tnum"><span>R$352 of R$800</span><span>44%</span></div></div>
+              <div class="budget over"><div class="top"><span class="label">Leisure</span><span class="badge b-danger"><i data-lucide="alert-circle"></i>Over budget</span></div><div class="bar"><div style="width:100%"></div></div><div class="foot tnum"><span>R$640 of R$500</span><span>128%</span></div></div>
             </div>
           </div>
         </div>
@@ -1659,25 +1645,25 @@ height: breu.control(lg);       // Sass</pre>
 <section class="block" id="responsivo">
   <div class="container">
     <div class="sec-head reveal">
-      <div><span class="overline">11 — Responsivo</span><h2 class="h1">Uma interface, três tamanhos</h2></div>
-      <p>Desenhe primeiro para o desktop, onde os apps são mais usados, e garanta que tudo funcione no celular. O conteúdo nunca some: ele muda de forma. A sidebar vira trilho de ícones e depois barra inferior, e tabelas viram listas.</p>
+      <div><span class="overline">11 — Responsive</span><h2 class="h1">One interface, three sizes</h2></div>
+      <p>Design for desktop first, where the apps are used most, and make sure everything works on mobile. Content never disappears, it changes shape: the sidebar becomes an icon rail, then a bottom bar, and tables become lists.</p>
     </div>
 
     <span class="overline sub">Breakpoints</span>
     <div class="panel reveal table-wrap">
       <table class="bp-table">
-        <thead><tr><th>Nome</th><th>A partir de</th><th>Aparelho</th><th>Colunas</th><th>Margem lateral</th><th>Tailwind · Sass</th></tr></thead>
+        <thead><tr><th>Name</th><th>From</th><th>Device</th><th>Columns</th><th>Side margin</th><th>Tailwind · Sass</th></tr></thead>
         <tbody>
-          <tr><td><b>base</b></td><td class="mono">0px</td><td>Celular em pé</td><td class="tnum">4</td><td class="tnum">16px</td><td class="mono" data-no-i18n>p-4</td></tr>
-          <tr><td><b>sm</b></td><td class="mono">640px</td><td>Celular deitado</td><td class="tnum">4</td><td class="tnum">16px</td><td class="mono" data-no-i18n>sm: · above(sm)</td></tr>
-          <tr><td><b>md</b></td><td class="mono">768px</td><td>Tablet</td><td class="tnum">8</td><td class="tnum">24px</td><td class="mono" data-no-i18n>md: · above(md)</td></tr>
-          <tr><td><b>lg</b></td><td class="mono">1024px</td><td>Notebook</td><td class="tnum">12</td><td class="tnum">28px</td><td class="mono" data-no-i18n>lg: · above(lg)</td></tr>
-          <tr><td><b>xl</b></td><td class="mono">1440px</td><td>Monitor grande</td><td class="tnum">12</td><td class="caption t-mute">conteúdo fixo em 1080px</td><td class="mono" data-no-i18n>xl: · above(xl)</td></tr>
+          <tr><td><b>base</b></td><td class="mono">0px</td><td>Phone, portrait</td><td class="tnum">4</td><td class="tnum">16px</td><td class="mono">p-4</td></tr>
+          <tr><td><b>sm</b></td><td class="mono">640px</td><td>Phone, landscape</td><td class="tnum">4</td><td class="tnum">16px</td><td class="mono">sm: · above(sm)</td></tr>
+          <tr><td><b>md</b></td><td class="mono">768px</td><td>Tablet</td><td class="tnum">8</td><td class="tnum">24px</td><td class="mono">md: · above(md)</td></tr>
+          <tr><td><b>lg</b></td><td class="mono">1024px</td><td>Notebook</td><td class="tnum">12</td><td class="tnum">28px</td><td class="mono">lg: · above(lg)</td></tr>
+          <tr><td><b>xl</b></td><td class="mono">1440px</td><td>Large monitor</td><td class="tnum">12</td><td class="caption t-mute">content capped at 1080px</td><td class="mono">xl: · above(xl)</td></tr>
         </tbody>
       </table>
     </div>
 
-    <span class="overline sub">O mesmo app nos três tamanhos</span>
+    <span class="overline sub">The same app at three sizes</span>
     <div class="devices reveal"><div class="dev"><div class="dev-frame desk"><div class="wf-top"><i style="width:12px"></i><i style="width:40px"></i><i style="width:20px;margin-left:auto"></i></div>
 <div class="wf-body"><div class="wf-side" style="width:20%"><i style="width:60%"></i><i class="on"></i><i></i><i></i><i></i></div>
 <div class="wf-main"><div class="wf-btn" style="width:18%"></div><div class="wf-row" style="grid-template-columns:repeat(3,1fr)"><div class="wf-card"></div><div class="wf-card"></div><div class="wf-card"></div></div>
@@ -1686,23 +1672,23 @@ height: breu.control(lg);       // Sass</pre>
 <div class="wf-main"><div class="wf-btn"></div><div class="wf-row" style="grid-template-columns:1fr 1fr"><div class="wf-card"></div><div class="wf-card"></div></div><div class="wf-card"></div>
 <div class="wf-card tall"></div><div class="wf-card tall"></div></div></div></div><div class="dev-meta"><span class="label">Tablet</span><span class="caption t-mute mono">768 – 1023px</span></div></div><div class="dev"><div class="dev-frame mob"><div class="wf-top"><i style="width:8px"></i><i style="width:8px;margin-left:auto"></i></div>
 <div class="wf-body"><div class="wf-main" style="padding:var(--space-2xs)"><div class="wf-card"></div><div class="wf-card"></div><div class="wf-card"></div><div class="wf-card tall"></div></div></div>
-<div class="wf-tabbar"><i class="on"></i><i></i><i style="background:var(--color-primary);border-radius:50%"></i><i></i><i></i></div></div><div class="dev-meta"><span class="label">Celular</span><span class="caption t-mute mono">≤ 767px</span></div></div></div>
-    <p class="caption t-mute" style="margin-top:var(--space-sm)">Redimensione esta janela para ver o exemplo do Sistema de Finanças (Exemplo) mudar de verdade: abaixo de 1024px a sidebar vira trilho de ícones e abaixo de 768px ela sai.</p>
+<div class="wf-tabbar"><i class="on"></i><i></i><i style="background:var(--color-primary);border-radius:50%"></i><i></i><i></i></div></div><div class="dev-meta"><span class="label">Mobile</span><span class="caption t-mute mono">≤ 767px</span></div></div></div>
+    <p class="caption t-mute" style="margin-top:var(--space-sm)">Resize this window to see the Finance System in the Example section change: below 1024px the sidebar becomes an icon rail and below 768px it goes away.</p>
 
-    <span class="overline sub">Como cada componente se adapta</span>
+    <span class="overline sub">How each component adapts</span>
     <div class="resp-rules reveal">
-      <div class="panel dd"><div class="h4"><i data-lucide="layout-panel-left"></i>Estrutura</div><ul>
-        <li><b>Sidebar:</b> 240px no desktop → trilho de 64px só com ícones no tablet → barra inferior com 5 itens no celular (ação principal no centro).</li>
-        <li><b>Header:</b> 64px no desktop e no tablet → 56px no celular. A busca vira ícone que abre em tela cheia.</li>
-        <li><b>Cabeçalho da página:</b> ações à direita do título → abaixo do título no celular, e o botão primário ocupa a largura toda.</li>
-        <li><b>Grades:</b> stat cards 4 → 2 → 1 coluna; duas colunas assimétricas (1.5fr + 1fr) empilham no tablet.</li>
+      <div class="panel dd"><div class="h4"><i data-lucide="layout-panel-left"></i>Structure</div><ul>
+        <li><b>Sidebar:</b> 240px on desktop → 64px icon-only rail on tablet → 5-item bottom bar on mobile (main action in the center).</li>
+        <li><b>Header:</b> 64px on desktop and tablet → 56px on mobile. Search becomes an icon that opens full screen.</li>
+        <li><b>Page header:</b> actions to the right of the title → below the title on mobile, with a full-width primary button.</li>
+        <li><b>Grids:</b> stat cards 4 → 2 → 1 column; asymmetric two-column layouts (1.5fr + 1fr) stack on tablet.</li>
       </ul></div>
-      <div class="panel dd"><div class="h4"><i data-lucide="smartphone"></i>Componentes</div><ul>
-        <li><b>Tabela:</b> no celular vira lista de cards (empresa + etiqueta em cima, cargo e data embaixo). Nunca rolagem horizontal com dados.</li>
-        <li><b>Menu suspenso e seletor de período:</b> viram painel que sobe de baixo (bottom sheet). O seletor esconde os atalhos e mostra só o calendário.</li>
-        <li><b>Modal:</b> ocupa a largura toda com 16px de margem, e as ações ficam empilhadas (primária em cima).</li>
-        <li><b>Abas:</b> rolam na horizontal sem barra visível. Gráficos mantêm a proporção e reduzem os rótulos do eixo.</li>
-        <li><b>Toque:</b> alvos de no mínimo 44px no celular; botões e campos sobem para 44px.</li>
+      <div class="panel dd"><div class="h4"><i data-lucide="smartphone"></i>Components</div><ul>
+        <li><b>Table:</b> on mobile it becomes a list of cards (company + tag on top, role and date below). Never horizontal scrolling with data.</li>
+        <li><b>Dropdown menu and date range picker:</b> become a panel that slides up from the bottom (bottom sheet). The picker hides the presets and shows only the calendar.</li>
+        <li><b>Modal:</b> takes the full width with a 16px margin, and actions stack (primary on top).</li>
+        <li><b>Tabs:</b> scroll horizontally with no visible bar. Charts keep their ratio and thin out axis labels.</li>
+        <li><b>Touch:</b> targets of at least 44px on mobile; buttons and fields grow to 44px.</li>
       </ul></div>
     </div>
   </div>
@@ -1712,23 +1698,23 @@ height: breu.control(lg);       // Sass</pre>
 <section class="block" id="tokens">
   <div class="container">
     <div class="sec-head reveal">
-      <div><span class="overline">12 — Tokens</span><h2 class="h1">Espaço, forma e profundidade</h2></div>
-      <p>Base de 4px, cantos de 4px, botões em pílula e linhas de 1px no lugar de sombras.</p>
+      <div><span class="overline">12 — Tokens</span><h2 class="h1">Space, shape and depth</h2></div>
+      <p>4px base, 4px corners, pill buttons and 1px lines instead of shadows.</p>
     </div>
-        <span class="overline sub">Como ler um token</span>
+        <span class="overline sub">How to read a token</span>
     <div class="why-grid reveal">
-      <div class="panel"><div class="mono tk" data-no-i18n>--color-bg-hover</div><p>Categoria (cor), papel (fundo) e estado (hover).</p></div>
-      <div class="panel"><div class="mono tk" data-no-i18n>--space-md</div><p>Categoria (espaço) e degrau da escala.</p></div>
-      <div class="panel"><div class="mono tk" data-no-i18n>--palette-teal-600</div><p>Primitivo: só o valor. Quem usa é o token semântico, não o componente.</p></div>
+      <div class="panel"><div class="mono tk">--color-bg-hover</div><p>Category (color), role (background) and state (hover).</p></div>
+      <div class="panel"><div class="mono tk">--space-md</div><p>Category (space) and scale step.</p></div>
+      <div class="panel"><div class="mono tk">--palette-teal-600</div><p>Primitive: just the value. The semantic token uses it, not the component.</p></div>
     </div>
-    <pre class="code" data-no-i18n>.button--primary {
+    <pre class="code">.button--primary {
   height: var(--control-md);
   padding: 0 var(--space-lg);
   border-radius: var(--radius-full);
   background: var(--color-primary);
   color: var(--color-on-primary);
 }</pre>
-    <span class="overline sub">Espaço, forma e linhas</span>
+    <span class="overline sub">Space, shape and lines</span>
 
     <div class="tok-grid reveal">
       <div class="panel"><div class="space-list" id="spaceList"></div></div>
@@ -1736,26 +1722,26 @@ height: breu.control(lg);       // Sass</pre>
         <div class="radius-list">
           <div><div class="sq" style="border-radius:2px"></div>sm · 2<br>checkbox</div>
           <div><div class="sq" style="border-radius:4px"></div>md · 4<br>card, input</div>
-          <div><div class="sq" style="border-radius:999px"></div>full<br>botão, selo</div>
+          <div><div class="sq" style="border-radius:999px"></div>full<br>button, badge</div>
         </div>
         <div style="padding:0 var(--space-lg) var(--space-lg);margin-top:auto">
           <div class="elev">
-            <div style="background:transparent;border:1px dashed var(--color-border-control)">plano</div>
-            <div style="border:1px solid var(--color-border);background:var(--color-bg-subtle)">elevado</div>
-            <div style="border:1px solid var(--color-border-control)">flutuante</div>
+            <div style="background:transparent;border:1px dashed var(--color-border-control)">flat</div>
+            <div style="border:1px solid var(--color-border);background:var(--color-bg-subtle)">raised</div>
+            <div style="border:1px solid var(--color-border-control)">floating</div>
           </div>
         </div>
       </div>
     </div>
 
-    <span class="overline sub">Faça e não faça</span>
+    <span class="overline sub">Do's and don'ts</span>
     <div class="dd-pairs reveal">
-      <div class="dd-pair-wrap"><div class="label dd-pair-title">Hierarquia de botões</div><div class="dd-pair"><div class="dd-ex do"><div class="dd-stage"><button class="btn btn-secondary" tabindex="-1">Cancelar</button><button class="btn btn-primary" tabindex="-1">Salvar vaga</button></div><div class="dd-verdict"><i data-lucide="circle-check"></i><div><b>Faça</b><span>Um primário por área de ação. O resto fica secundário ou ghost.</span></div></div></div><div class="dd-ex dont"><div class="dd-stage"><button class="btn btn-primary btn-sm" tabindex="-1">Salvar</button><button class="btn btn-primary btn-sm" tabindex="-1">Enviar</button><button class="btn btn-primary btn-sm" tabindex="-1">Exportar</button></div><div class="dd-verdict"><i data-lucide="circle-x"></i><div><b>Não faça</b><span>Três primários competem, e ninguém sabe qual é a ação principal.</span></div></div></div></div></div>
-      <div class="dd-pair-wrap"><div class="label dd-pair-title">Status</div><div class="dd-pair"><div class="dd-ex do"><div class="dd-stage"><span class="badge b-success"><i data-lucide="circle-check"></i>Aprovado</span><span class="badge b-danger"><i data-lucide="circle-x"></i>Reprovado</span></div><div class="dd-verdict"><i data-lucide="circle-check"></i><div><b>Faça</b><span>Cor + ícone + texto. Funciona para daltônicos e até impresso em preto e branco.</span></div></div></div><div class="dd-ex dont"><div class="dd-stage"><span class="dd-dot" style="background:var(--color-success)"></span><span class="dd-dot" style="background:var(--color-danger)"></span><span class="dd-dot" style="background:var(--color-warning)"></span></div><div class="dd-verdict"><i data-lucide="circle-x"></i><div><b>Não faça</b><span>Só a cor não diz nada para quem não distingue verde e vermelho.</span></div></div></div></div></div>
-      <div class="dd-pair-wrap"><div class="label dd-pair-title">Valores de dinheiro</div><div class="dd-pair"><div class="dd-ex do"><div class="dd-stage"><div class="dd-money"><span style="color:var(--color-success)">+ R$ 9.800,00</span><span style="color:var(--color-danger)">− R$ 2.400,00</span><span style="color:var(--color-danger)">− R$ 21,90</span></div></div><div class="dd-verdict"><i data-lucide="circle-check"></i><div><b>Faça</b><span>Sinal + cor, números tabulares e alinhados à direita: as casas se alinham.</span></div></div></div><div class="dd-ex dont"><div class="dd-stage"><div class="dd-money bad"><span style="color:var(--color-success)">R$ 9.800,00</span><span style="color:var(--color-danger)">R$ 2.400,00</span><span style="color:var(--color-danger)">R$ 21,90</span></div></div><div class="dd-verdict"><i data-lucide="circle-x"></i><div><b>Não faça</b><span>Sem sinal e alinhado à esquerda: sem enxergar a cor, a despesa parece receita.</span></div></div></div></div></div>
-      <div class="dd-pair-wrap"><div class="label dd-pair-title">Uso do teal</div><div class="dd-pair"><div class="dd-ex do"><div class="dd-stage"><div class="dd-nav"><div class="nav-item on"><i data-lucide="layout-dashboard"></i>Visão geral</div><div class="nav-item"><i data-lucide="arrow-left-right"></i>Transações</div></div></div><div class="dd-verdict"><i data-lucide="circle-check"></i><div><b>Faça</b><span>Teal em detalhes: item ativo, foco, link e seleção.</span></div></div></div><div class="dd-ex dont"><div class="dd-stage"><button class="btn btn-lg" tabindex="-1" style="background:var(--color-accent);color:#fff">Assinar agora</button></div><div class="dd-verdict"><i data-lucide="circle-x"></i><div><b>Não faça</b><span>Como botão principal, o teal disputa com o near-black e deixa de destacar.</span></div></div></div></div></div>
-      <div class="dd-pair-wrap"><div class="label dd-pair-title">Ícones</div><div class="dd-pair"><div class="dd-ex do"><div class="dd-stage"><div class="dd-icons"><i data-lucide="wallet"></i><i data-lucide="briefcase"></i><i data-lucide="calendar"></i><i data-lucide="settings"></i></div></div><div class="dd-verdict"><i data-lucide="circle-check"></i><div><b>Faça</b><span>Uma biblioteca (Lucide), traço de 2px e o mesmo tamanho.</span></div></div></div><div class="dd-ex dont"><div class="dd-stage"><div class="dd-icons mixed"><i data-lucide="wallet" style="stroke-width:3;width:24px;height:24px"></i><span style="font-size: var(--font-size-xl)">💼</span><i data-lucide="calendar" style="stroke-width:1;width:12px;height:12px"></i><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="9" fill="currentColor"/></svg></div></div><div class="dd-verdict"><i data-lucide="circle-x"></i><div><b>Não faça</b><span>Emoji, ícone preenchido e traços diferentes deixam a interface com cara de amadora.</span></div></div></div></div></div>
-      <div class="dd-pair-wrap"><div class="label dd-pair-title">Contraste e preto</div><div class="dd-pair"><div class="dd-ex do"><div class="dd-stage"><div class="dd-card-sample" style="background:var(--color-bg-raised);color:var(--color-text)"><b>Saldo atual</b><span style="color:var(--color-text-muted)">Atualizado agora</span></div></div><div class="dd-verdict"><i data-lucide="circle-check"></i><div><b>Faça</b><span>Use os tokens <code>text</code> e <code>bg</code>. O near-black do sistema é #0C0C0B.</span></div></div></div><div class="dd-ex dont"><div class="dd-stage"><div class="dd-card-sample" style="background:#000;color:#fff;border-color:#000"><b>Saldo atual</b><span style="color:#777">Atualizado agora</span></div></div><div class="dd-verdict"><i data-lucide="circle-x"></i><div><b>Não faça</b><span>#000 puro e cinza sem token: frio, duro e fora do tema escuro.</span></div></div></div></div></div>
+      <div class="dd-pair-wrap"><div class="label dd-pair-title">Button hierarchy</div><div class="dd-pair"><div class="dd-ex do"><div class="dd-stage"><button class="btn btn-secondary" tabindex="-1">Cancel</button><button class="btn btn-primary" tabindex="-1">Save job</button></div><div class="dd-verdict"><i data-lucide="circle-check"></i><div><b>Do</b><span>One primary per action area. Everything else is secondary or ghost.</span></div></div></div><div class="dd-ex dont"><div class="dd-stage"><button class="btn btn-primary btn-sm" tabindex="-1">Save</button><button class="btn btn-primary btn-sm" tabindex="-1">Send</button><button class="btn btn-primary btn-sm" tabindex="-1">Export</button></div><div class="dd-verdict"><i data-lucide="circle-x"></i><div><b>Don't</b><span>Three primaries compete, and nobody knows which action matters.</span></div></div></div></div></div>
+      <div class="dd-pair-wrap"><div class="label dd-pair-title">Status</div><div class="dd-pair"><div class="dd-ex do"><div class="dd-stage"><span class="badge b-success"><i data-lucide="circle-check"></i>Hired</span><span class="badge b-danger"><i data-lucide="circle-x"></i>Rejected</span></div><div class="dd-verdict"><i data-lucide="circle-check"></i><div><b>Do</b><span>Color + icon + text. Works for color-blind users and even in black-and-white print.</span></div></div></div><div class="dd-ex dont"><div class="dd-stage"><span class="dd-dot" style="background:var(--color-success)"></span><span class="dd-dot" style="background:var(--color-danger)"></span><span class="dd-dot" style="background:var(--color-warning)"></span></div><div class="dd-verdict"><i data-lucide="circle-x"></i><div><b>Don't</b><span>Color alone says nothing to people who can't tell green from red.</span></div></div></div></div></div>
+      <div class="dd-pair-wrap"><div class="label dd-pair-title">Money values</div><div class="dd-pair"><div class="dd-ex do"><div class="dd-stage"><div class="dd-money"><span style="color:var(--color-success)">+ R$9,800.00</span><span style="color:var(--color-danger)">− R$2,400.00</span><span style="color:var(--color-danger)">− R$21.90</span></div></div><div class="dd-verdict"><i data-lucide="circle-check"></i><div><b>Do</b><span>Sign + color, tabular numbers, right-aligned: the digits line up.</span></div></div></div><div class="dd-ex dont"><div class="dd-stage"><div class="dd-money bad"><span style="color:var(--color-success)">R$9,800.00</span><span style="color:var(--color-danger)">R$2,400.00</span><span style="color:var(--color-danger)">R$21.90</span></div></div><div class="dd-verdict"><i data-lucide="circle-x"></i><div><b>Don't</b><span>No sign and left-aligned: without seeing the color, an expense looks like income.</span></div></div></div></div></div>
+      <div class="dd-pair-wrap"><div class="label dd-pair-title">Using teal</div><div class="dd-pair"><div class="dd-ex do"><div class="dd-stage"><div class="dd-nav"><div class="nav-item on"><i data-lucide="layout-dashboard"></i>Overview</div><div class="nav-item"><i data-lucide="arrow-left-right"></i>Transactions</div></div></div><div class="dd-verdict"><i data-lucide="circle-check"></i><div><b>Do</b><span>Teal in details: active item, focus, link and selection.</span></div></div></div><div class="dd-ex dont"><div class="dd-stage"><button class="btn btn-lg" tabindex="-1" style="background:var(--color-accent);color:#fff">Subscribe now</button></div><div class="dd-verdict"><i data-lucide="circle-x"></i><div><b>Don't</b><span>As a primary button, teal competes with near-black and stops standing out.</span></div></div></div></div></div>
+      <div class="dd-pair-wrap"><div class="label dd-pair-title">Icons</div><div class="dd-pair"><div class="dd-ex do"><div class="dd-stage"><div class="dd-icons"><i data-lucide="wallet"></i><i data-lucide="briefcase"></i><i data-lucide="calendar"></i><i data-lucide="settings"></i></div></div><div class="dd-verdict"><i data-lucide="circle-check"></i><div><b>Do</b><span>One library (Lucide), 2px stroke and the same size.</span></div></div></div><div class="dd-ex dont"><div class="dd-stage"><div class="dd-icons mixed"><i data-lucide="wallet" style="stroke-width:3;width:24px;height:24px"></i><span style="font-size: var(--font-size-xl)">💼</span><i data-lucide="calendar" style="stroke-width:1;width:12px;height:12px"></i><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="9" fill="currentColor"/></svg></div></div><div class="dd-verdict"><i data-lucide="circle-x"></i><div><b>Don't</b><span>Emoji, filled icons and mixed strokes make the interface look amateur.</span></div></div></div></div></div>
+      <div class="dd-pair-wrap"><div class="label dd-pair-title">Contrast and black</div><div class="dd-pair"><div class="dd-ex do"><div class="dd-stage"><div class="dd-card-sample" style="background:var(--color-bg-raised);color:var(--color-text)"><b>Current balance</b><span style="color:var(--color-text-muted)">Updated just now</span></div></div><div class="dd-verdict"><i data-lucide="circle-check"></i><div><b>Do</b><span>Use the tokens <code>text</code> and <code>bg</code>. The system near-black is #0C0C0B.</span></div></div></div><div class="dd-ex dont"><div class="dd-stage"><div class="dd-card-sample" style="background:#000;color:#fff;border-color:#000"><b>Current balance</b><span style="color:#777">Updated just now</span></div></div><div class="dd-verdict"><i data-lucide="circle-x"></i><div><b>Don't</b><span>Pure #000 and an untokenized gray: cold, harsh and off the dark theme.</span></div></div></div></div></div>
     </div>
   </div>
 </section>
@@ -1773,11 +1759,11 @@ height: breu.control(lg);       // Sass</pre>
 <div class="overlay" id="overlay" aria-hidden="true">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
     <div class="ico-danger"><i data-lucide="trash-2"></i></div>
-    <div class="h3" id="mTitle">Excluir esta vaga?</div>
-    <p>A candidatura para Senior Frontend Engineer na Nubank e todo o histórico de entrevistas serão apagados. Não dá para desfazer.</p>
+    <div class="h3" id="mTitle">Delete this job?</div>
+    <p>The Senior Frontend Engineer application at Nubank and its entire interview history will be deleted. This can't be undone.</p>
     <div class="actions">
-      <button class="btn btn-secondary" data-close>Cancelar</button>
-      <button class="btn btn-danger" data-close data-toast="Vaga excluída"><i data-lucide="trash-2"></i>Excluir</button>
+      <button class="btn btn-secondary" data-close>Cancel</button>
+      <button class="btn btn-danger" data-close data-toast="Job deleted"><i data-lucide="trash-2"></i>Delete</button>
     </div>
   </div>
 </div>
@@ -1813,13 +1799,13 @@ height: breu.control(lg);       // Sass</pre>
 
   /* ---------- Cores ---------- */
   const palette = {
-    bg: [["bg", "página"], ["bg-subtle", "áreas de apoio"], ["bg-raised", "cards e campos"], ["bg-hover", "hover"], ["bg-press", "pressionado"]],
-    text: [["text", "texto principal"], ["text-secondary", "texto de apoio"], ["text-muted", "legendas"], ["text-disabled", "desabilitado"]],
-    border: [["border", "divisórias e cards"], ["border-control", "campos"]],
-    primary: [["primary", "botão principal"], ["primary-hover", "hover"], ["primary-press", "pressionado"], ["on-primary", "texto sobre ele"]],
-    accent: [["accent", "link, foco, ativo"], ["accent-hover", "hover"], ["accent-subtle", "fundo de seleção"], ["on-accent", "texto sobre ele"]],
-    feedback: [["success", "deu certo"], ["success-subtle", "fundo"], ["warning", "atenção"], ["warning-subtle", "fundo"], ["danger", "erro, excluir"], ["danger-hover", "hover do excluir"], ["danger-subtle", "fundo"], ["info", "informação"], ["info-subtle", "fundo"]],
-    chart: [["chart-1", "série 1"], ["chart-2", "série 2"], ["chart-3", "série 3"], ["chart-4", "série 4"], ["chart-5", "série 5"], ["chart-6", "série 6"], ["chart-income", "receitas"], ["chart-expense", "despesas"]]
+    bg: [["bg", "page"], ["bg-subtle", "supporting areas"], ["bg-raised", "cards and fields"], ["bg-hover", "hover"], ["bg-press", "pressed"]],
+    text: [["text", "main text"], ["text-secondary", "supporting text"], ["text-muted", "captions"], ["text-disabled", "disabled"]],
+    border: [["border", "dividers and cards"], ["border-control", "fields"]],
+    primary: [["primary", "primary button"], ["primary-hover", "hover"], ["primary-press", "pressed"], ["on-primary", "text on top"]],
+    accent: [["accent", "link, focus, active"], ["accent-hover", "hover"], ["accent-subtle", "selection background"], ["on-accent", "text on top"]],
+    feedback: [["success", "success"], ["success-subtle", "background"], ["warning", "warning"], ["warning-subtle", "background"], ["danger", "error, delete"], ["danger-hover", "delete hover"], ["danger-subtle", "background"], ["info", "information"], ["info-subtle", "background"]],
+    chart: [["chart-1", "series 1"], ["chart-2", "series 2"], ["chart-3", "series 3"], ["chart-4", "series 4"], ["chart-5", "series 5"], ["chart-6", "series 6"], ["chart-income", "income"], ["chart-expense", "expenses"]]
   };
   /* Lê o valor real de cada token nos dois temas */
   function tokenValue(name, theme) {
@@ -1836,8 +1822,8 @@ height: breu.control(lg);       // Sass</pre>
       const light = tokenValue("--color-" + tok, "light"), dark = tokenValue("--color-" + tok, "dark");
       const b = document.createElement("button");
       b.className = "panel swatch";
-      b.innerHTML = `<div class="chip" style="background:var(--color-${tok})"><span>copiado</span></div>
-        <div class="info"><div class="name" data-no-i18n>${tok}</div><div class="use">${use}</div>
+      b.innerHTML = `<div class="chip" style="background:var(--color-${tok})"><span>copied</span></div>
+        <div class="info"><div class="name">${tok}</div><div class="use">${use}</div>
         <div class="vals"><b data-m="light"><i style="background:${light}"></i>${light}</b><b data-m="dark"><i style="background:${dark}"></i>${dark}</b></div></div>`;
       b.onclick = () => {
         navigator.clipboard?.writeText("var(--color-" + tok + ")");
@@ -1859,10 +1845,10 @@ height: breu.control(lg);       // Sass</pre>
    "arrow-up-right","arrow-down-left","piggy-bank","credit-card","receipt","tag","filter","search","plus","settings",
    "bell","check","x","more-horizontal","pencil","trash-2","download","link","bookmark","clock","pie-chart","sparkles"]
   .forEach(n => $("#iconGrid").insertAdjacentHTML("beforeend",
-    `<button class="icon-cell" data-n="${n}" title="Copiar nome"><i data-lucide="${n}"></i><span>${n}</span></button>`));
+    `<button class="icon-cell" data-n="${n}" title="Copy name"><i data-lucide="${n}"></i><span>${n}</span></button>`));
   $$("#iconGrid .icon-cell").forEach(c => c.onclick = () => {
     navigator.clipboard?.writeText(c.dataset.n);
-    const s = $("span", c), old = s.textContent; s.textContent = "copiado"; setTimeout(() => s.textContent = old, 900);
+    const s = $("span", c), old = s.textContent; s.textContent = "copied"; setTimeout(() => s.textContent = old, 900);
   });
 
   /* ---------- Espaçamento ---------- */
@@ -1879,20 +1865,20 @@ height: breu.control(lg);       // Sass</pre>
   $("#loadBtn").onclick = function () {
     const html = this.innerHTML, w = this.offsetWidth;
     this.style.width = w + "px"; this.disabled = true;
-    this.innerHTML = `<span class="spinner"></span>Salvando…`;
-    setTimeout(() => { this.innerHTML = html; this.disabled = false; this.style.width = ""; icons(); toast("Alterações salvas"); }, 1400);
+    this.innerHTML = `<span class="spinner"></span>Saving…`;
+    setTimeout(() => { this.innerHTML = html; this.disabled = false; this.style.width = ""; icons(); toast("Changes saved"); }, 1400);
   };
 
   /* ---------- Toast ---------- */
   function toast(msg) {
     const t = document.createElement("div");
     t.className = "toast";
-    t.innerHTML = `<span class="ok"><i data-lucide="check"></i></span>${msg}<button class="undo"><i data-lucide="undo-2"></i>Desfazer</button>`;
+    t.innerHTML = `<span class="ok"><i data-lucide="check"></i></span>${msg}<button class="undo"><i data-lucide="undo-2"></i>Undo</button>`;
     $("#toasts").appendChild(t); icons();
     const kill = () => { t.classList.add("out"); setTimeout(() => t.remove(), 200); };
     $(".undo", t).onclick = kill; setTimeout(kill, 4000);
   }
-  $("#toastBtn").onclick = () => toast("Transação adicionada");
+  $("#toastBtn").onclick = () => toast("Transaction added");
 
   /* ---------- Modal ---------- */
   const ov = $("#overlay");
@@ -1928,7 +1914,7 @@ height: breu.control(lg);       // Sass</pre>
     const n = $$('[role="menuitemcheckbox"][aria-checked="true"]', wrap).length;
     btn.classList.toggle("is-filtered", n > 0);
     $(".f-count", btn).textContent = n || "";
-    btn.setAttribute("aria-label", n ? `Status, ${n} filtros ativos` : "Status, sem filtro");
+    btn.setAttribute("aria-label", n ? `Status, ${n} active filters` : "Status, no filter");
     const clear = $("#clearStatus", wrap); if (clear) clear.disabled = !n;
   }
   $$(".dd-wrap[data-multi]").forEach(syncFilter);
@@ -1942,7 +1928,7 @@ height: breu.control(lg);       // Sass</pre>
     const place = () => {
       wrap.classList.remove("up");
       menu.style.removeProperty("--room");
-      if (wrap.classList.contains("lang-dd") || innerWidth < 768) return;
+      if (innerWidth < 768) return;
       const head = $(".topbar").getBoundingClientRect().bottom, gap = 16, need = menu.scrollHeight + 2;
       let t = trigger.getBoundingClientRect();
       if (need > innerHeight - t.bottom - gap && need > t.top - head - gap) {
@@ -1987,18 +1973,18 @@ height: breu.control(lg);       // Sass</pre>
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
 
   /* ---------- Seletor de período ---------- */
-  const MES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
-  const MES_LONGO = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const MONTHS_LONG = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   const TODAY = new Date(2026, 11, 5);
   const sameDay = (a, b) => a && b && a.toDateString() === b.toDateString();
-  const fmtD = d => `${String(d.getDate()).padStart(2, "0")} ${MES[d.getMonth()]}`;
+  const fmtD = d => `${MONTHS[d.getMonth()]} ${String(d.getDate()).padStart(2, "0")}`;
   const dp = { start: new Date(2026, 11, 1), end: new Date(2026, 11, 31), view: new Date(2026, 11, 1), saved: null, preset: "month" };
   function dpOpen() { dp.saved = { start: dp.start, end: dp.end, preset: dp.preset }; dp.view = new Date(dp.start.getFullYear(), dp.start.getMonth(), 1); dpRender(); }
   function dpRender() {
     const y = dp.view.getFullYear(), m = dp.view.getMonth();
-    $("#dpTitle").textContent = `${MES_LONGO[m]} ${y}`;
+    $("#dpTitle").textContent = `${MONTHS_LONG[m]} ${y}`;
     const first = new Date(y, m, 1), startOffset = first.getDay();
-    const WD = document.documentElement.lang === "en-US" ? ["S","M","T","W","T","F","S"] : ["D","S","T","Q","Q","S","S"];
+    const WD = ["S","M","T","W","T","F","S"];
     let html = WD.map(w => `<span class="wd">${w}</span>`).join("");
     for (let i = 0; i < 42; i++) {
       const d = new Date(y, m, 1 - startOffset + i);
@@ -2008,7 +1994,7 @@ height: breu.control(lg);       // Sass</pre>
       if (sameDay(d, dp.start)) cls.push("start");
       if (sameDay(d, dp.end)) cls.push("end");
       if (dp.start && dp.end && d > dp.start && d < dp.end) cls.push("in-range");
-      html += `<button class="${cls.join(" ")}" data-t="${d.getTime()}" aria-label="${d.toLocaleDateString("pt-BR")}">${d.getDate()}</button>`;
+      html += `<button class="${cls.join(" ")}" data-t="${d.getTime()}" aria-label="${d.toLocaleDateString("en-US")}">${d.getDate()}</button>`;
     }
     $("#dpGrid").innerHTML = html;
     $$("#dpGrid .day").forEach(b => b.onclick = () => {
@@ -2020,7 +2006,7 @@ height: breu.control(lg);       // Sass</pre>
     });
     $$("#dpPresets button").forEach(b => b.classList.toggle("on", b.dataset.p === dp.preset));
     const days = dp.end ? Math.round((dp.end - dp.start) / 864e5) + 1 : 1;
-    $("#dpInfo").textContent = dp.end ? `${fmtD(dp.start)} — ${fmtD(dp.end)} · ${days} dias` : `${fmtD(dp.start)} · escolha o fim`;
+    $("#dpInfo").textContent = dp.end ? `${fmtD(dp.start)} — ${fmtD(dp.end)} · ${days} days` : `${fmtD(dp.start)} · pick an end date`;
   }
   $("#dpPrev").onclick = () => { dp.view = new Date(dp.view.getFullYear(), dp.view.getMonth() - 1, 1); dpRender(); };
   $("#dpNext").onclick = () => { dp.view = new Date(dp.view.getFullYear(), dp.view.getMonth() + 1, 1); dpRender(); };
@@ -2042,12 +2028,12 @@ height: breu.control(lg);       // Sass</pre>
     if (!dp.end) dp.end = dp.start;
     const y1 = dp.start.getFullYear(), y2 = dp.end.getFullYear();
     $("#dp .val").textContent = sameDay(dp.start, dp.end) ? `${fmtD(dp.start)} ${y1}` : `${fmtD(dp.start)}${y1 !== y2 ? " " + y1 : ""} — ${fmtD(dp.end)} ${y2}`;
-    $("#dp")._close(); toast("Período aplicado");
+    $("#dp")._close(); toast("Date range applied");
   };
 
   /* ---------- Gráficos ---------- */
-  const brl = v => "R$ " + v.toLocaleString("pt-BR");
-  const kfmt = v => v === 0 ? "0" : (v / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "k";
+  const brl = v => "R$" + v.toLocaleString("en-US");
+  const kfmt = v => v === 0 ? "0" : (v / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 }) + "k";
   const roundTop = (x, y, w, h, r) => { r = Math.min(r, w / 2, h); return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`; };
   const roundRight = (x, y, w, h, r) => { r = Math.min(r, h / 2, w); return `M${x},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x}Z`; };
   function tipFor(chart) {
@@ -2066,16 +2052,16 @@ height: breu.control(lg);       // Sass</pre>
   }
 
   // Paleta
-  ["Azul","Laranja","Água","Amarelo","Rosa","Violeta"].forEach((n, i) =>
+  ["Blue","Orange","Aqua","Yellow","Pink","Violet"].forEach((n, i) =>
     $("#chartPalette").insertAdjacentHTML("beforeend",
       `<span class="badge b-neutral" style="height:28px;padding:0 var(--space-xs)"><i style="width:8px;height:8px;border-radius:3px;display:inline-block;background:var(--color-chart-${i + 1})"></i>${i + 1} · ${n}</span>`));
 
   // 1. Linha — saldo
-  const saldo = { labels: MES, values: [12980, 13420, 13100, 14050, 14800, 14520, 15300, 15950, 16400, 16880, 17520, 18420] };
+  const balance = { labels: MONTHS, values: [12980, 13420, 13100, 14050, 14800, 14520, 15300, 15950, 16400, 16880, 17520, 18420] };
   let lineRange = 12;
   function drawLine() {
     const el = $("#chLine"), W = el.clientWidth, H = 240, P = { l: 44, r: 12, t: 12, b: 28 };
-    const labels = saldo.labels.slice(-lineRange), vals = saldo.values.slice(-lineRange);
+    const labels = balance.labels.slice(-lineRange), vals = balance.values.slice(-lineRange);
     const yMin = Math.floor(Math.min(...vals) / 2500) * 2500, yMax = Math.ceil(Math.max(...vals) / 2500) * 2500;
     const iw = W - P.l - P.r, ih = H - P.t - P.b;
     const x = i => P.l + (vals.length === 1 ? iw / 2 : i * iw / (vals.length - 1));
@@ -2085,7 +2071,7 @@ height: breu.control(lg);       // Sass</pre>
     labels.forEach((l, i) => g += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${l}</text>`);
     const line = vals.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join("");
     const area = `${line}L${x(vals.length - 1)},${P.t + ih}L${x(0)},${P.t + ih}Z`;
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Linha do saldo mensal em 2026, de ${brl(vals[0])} a ${brl(vals[vals.length - 1])}">
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Monthly balance line in 2026, from ${brl(vals[0])} to ${brl(vals[vals.length - 1])}">
       <defs><linearGradient id="gradArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="stop1" stop-opacity="0.16"/><stop offset="1" class="stop1" stop-opacity="0"/></linearGradient></defs>
       ${g}<line class="axis" x1="${P.l}" x2="${W - P.r}" y1="${P.t + ih}" y2="${P.t + ih}"/>
       <path class="area1" d="${area}"/><path class="l1" d="${line}"/>
@@ -2098,15 +2084,15 @@ height: breu.control(lg);       // Sass</pre>
       xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.style.opacity = 1;
       dot.setAttribute("cx", x(i)); dot.setAttribute("cy", y(vals[i])); dot.style.opacity = 1;
       const prev = i ? vals[i] - vals[i - 1] : null;
-      tip.show(`<div class="t">${labels[i]} 2026</div><div class="r"><span><i style="background:var(--color-chart-1)"></i>Saldo</span><b>${brl(vals[i])}</b></div>` +
-        (prev !== null ? `<div class="r"><span>vs. mês anterior</span><b>${prev >= 0 ? "+" : "−"} ${brl(Math.abs(prev))}</b></div>` : ""), x(i), y(vals[i]));
+      tip.show(`<div class="t">${labels[i]} 2026</div><div class="r"><span><i style="background:var(--color-chart-1)"></i>Balance</span><b>${brl(vals[i])}</b></div>` +
+        (prev !== null ? `<div class="r"><span>vs. previous month</span><b>${prev >= 0 ? "+" : "−"} ${brl(Math.abs(prev))}</b></div>` : ""), x(i), y(vals[i]));
     };
     hit.onmouseleave = () => { tip.hide(); xh.style.opacity = 0; dot.style.opacity = 0; };
   }
   $$("#graficos .segmented button").forEach(b => b.addEventListener("click", () => { lineRange = b.textContent === "6M" ? 6 : 12; drawLine(); }));
 
   // 2. Barras agrupadas — receitas x despesas
-  const rx = { labels: ["jul","ago","set","out","nov","dez"], rec: [9200, 9200, 9400, 9400, 9400, 9800], des: [7100, 6650, 6980, 6420, 6420, 6215] };
+  const rx = { labels: ["Jul","Aug","Sep","Oct","Nov","Dec"], rec: [9200, 9200, 9400, 9400, 9400, 9800], des: [7100, 6650, 6980, 6420, 6420, 6215] };
   function drawBars() {
     const el = $("#chBars"), W = el.clientWidth, H = 240, P = { l: 36, r: 4, t: 22, b: 28 };
     const iw = W - P.l - P.r, ih = H - P.t - P.b, yMax = 10000, n = rx.labels.length;
@@ -2124,31 +2110,31 @@ height: breu.control(lg);       // Sass</pre>
     });
     const last = n - 1, cxl = P.l + gw * last + gw / 2;
     const direct = `<text class="val" x="${cxl - GAP / 2}" y="${y(rx.rec[last]) - 10}" text-anchor="end">${kfmt(rx.rec[last])}</text><text class="val" x="${cxl + GAP / 2}" y="${y(rx.des[last]) - 10}" text-anchor="start">${kfmt(rx.des[last])}</text>`;
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Receitas e despesas de julho a dezembro">${g}${bands}<line class="axis" x1="${P.l}" x2="${W - P.r}" y1="${P.t + ih}" y2="${P.t + ih}"/>${bars}${direct}${hits}</svg>`;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Income and expenses from July to December">${g}${bands}<line class="axis" x1="${P.l}" x2="${W - P.r}" y1="${P.t + ih}" y2="${P.t + ih}"/>${bars}${direct}${hits}</svg>`;
     const tip = tipFor(el);
     $$(".hit", el).forEach(h => {
       const i = +h.dataset.i, band = $(`.hover-band[data-i="${i}"]`, el);
       h.onmouseenter = () => {
         band.classList.add("on");
-        const saldoM = rx.rec[i] - rx.des[i];
+        const left = rx.rec[i] - rx.des[i];
         tip.show(`<div class="t">${rx.labels[i]} 2026</div>
-          <div class="r"><span><i style="background:var(--color-chart-income)"></i>Receitas</span><b>${brl(rx.rec[i])}</b></div>
-          <div class="r"><span><i style="background:var(--color-chart-expense)"></i>Despesas</span><b>${brl(rx.des[i])}</b></div>
-          <div class="r" style="border-top:1px solid var(--color-border);padding-top:var(--space-2xs);margin-top:var(--space-2xs)"><span>Sobrou</span><b>${brl(saldoM)}</b></div>`,
+          <div class="r"><span><i style="background:var(--color-chart-income)"></i>Income</span><b>${brl(rx.rec[i])}</b></div>
+          <div class="r"><span><i style="background:var(--color-chart-expense)"></i>Expenses</span><b>${brl(rx.des[i])}</b></div>
+          <div class="r" style="border-top:1px solid var(--color-border);padding-top:var(--space-2xs);margin-top:var(--space-2xs)"><span>Left over</span><b>${brl(left)}</b></div>`,
           P.l + gw * i + gw / 2, y(rx.rec[i]));
       };
       h.onmouseleave = () => { band.classList.remove("on"); tip.hide(); };
     });
   }
-  $("#barsTable").innerHTML = `<table><thead><tr><th>Mês</th><th class="right">Receitas</th><th class="right">Despesas</th></tr></thead><tbody>${rx.labels.map((l, i) => `<tr><td>${l}</td><td class="right tnum">${brl(rx.rec[i])}</td><td class="right tnum">${brl(rx.des[i])}</td></tr>`).join("")}</tbody></table>`;
+  $("#barsTable").innerHTML = `<table><thead><tr><th>Month</th><th class="right">Income</th><th class="right">Expenses</th></tr></thead><tbody>${rx.labels.map((l, i) => `<tr><td>${l}</td><td class="right tnum">${brl(rx.rec[i])}</td><td class="right tnum">${brl(rx.des[i])}</td></tr>`).join("")}</tbody></table>`;
 
   // 3. Barras horizontais — categorias
   // Cor fixa por categoria (segue a categoria, nunca a posição no ranking). Máx. 6 cores; o resto vira "Outros".
-  const CAT_COLOR = { "Moradia": "var(--color-chart-1)", "Alimentação": "var(--color-chart-2)", "Saúde": "var(--color-chart-3)", "Lazer": "var(--color-chart-4)", "Educação": "var(--color-chart-5)", "Transporte": "var(--color-chart-6)" };
-  const rawCats = [["Moradia", 2400], ["Alimentação", 984], ["Saúde", 780], ["Lazer", 640], ["Educação", 639], ["Assinaturas", 420], ["Transporte", 352]];
+  const CAT_COLOR = { "Housing": "var(--color-chart-1)", "Food": "var(--color-chart-2)", "Health": "var(--color-chart-3)", "Leisure": "var(--color-chart-4)", "Education": "var(--color-chart-5)", "Transportation": "var(--color-chart-6)" };
+  const rawCats = [["Housing", 2400], ["Food", 984], ["Health", 780], ["Leisure", 640], ["Education", 639], ["Subscriptions", 420], ["Transportation", 352]];
   const named = rawCats.filter(c => CAT_COLOR[c[0]]), rest = rawCats.filter(c => !CAT_COLOR[c[0]]);
-  // Sem cor própria: se for só uma, mantém o nome (em cinza); se forem várias, viram "Outros"
-  const cats = [...named.sort((a, b) => b[1] - a[1]), ...(rest.length === 1 ? rest : rest.length ? [["Outros", rest.reduce((s, c) => s + c[1], 0), rest.map(c => c[0])]] : [])];
+  // Sem cor própria: se for só uma, mantém o nome (em cinza); se forem várias, viram "Other"
+  const cats = [...named.sort((a, b) => b[1] - a[1]), ...(rest.length === 1 ? rest : rest.length ? [["Other", rest.reduce((s, c) => s + c[1], 0), rest.map(c => c[0])]] : [])];
   const catTotal = cats.reduce((s, c) => s + c[1], 0);
   function drawCat() {
     const el = $("#chCat"), W = el.clientWidth, row = 34, H = cats.length * row, L = 96, R = 64;
@@ -2162,11 +2148,11 @@ height: breu.control(lg);       // Sass</pre>
         <text class="val" x="${L + w + 8}" y="${yy + row / 2 + 4}">${brl(v)}</text>
         <rect class="hit" data-i="${i}" x="0" y="${yy}" width="${W}" height="${row}"/>`;
     });
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Despesas de dezembro por categoria">${s}</svg>`;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="December expenses by category">${s}</svg>`;
     const tip = tipFor(el);
     $$(".hit", el).forEach(h => {
       const i = +h.dataset.i, band = $(`.hover-band[data-i="${i}"]`, el), [n, v, parts] = cats[i];
-      h.onmouseenter = () => { band.classList.add("on"); tip.show(`<div class="t">${n}</div>${parts ? `<div class="r"><span>Inclui</span><b>${parts.join(", ")}</b></div>` : ""}<div class="r"><span>Gasto</span><b>${brl(v)}</b></div><div class="r"><span>Do total</span><b>${(v / catTotal * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%</b></div>`, L + v / max * bw, i * row + 6); };
+      h.onmouseenter = () => { band.classList.add("on"); tip.show(`<div class="t">${n}</div>${parts ? `<div class="r"><span>Includes</span><b>${parts.join(", ")}</b></div>` : ""}<div class="r"><span>Spent</span><b>${brl(v)}</b></div><div class="r"><span>Of total</span><b>${(v / catTotal * 100).toLocaleString("en-US", { maximumFractionDigits: 1 })}%</b></div>`, L + v / max * bw, i * row + 6); };
       h.onmouseleave = () => { band.classList.remove("on"); tip.hide(); };
     });
   }
@@ -2175,8 +2161,6 @@ height: breu.control(lg);       // Sass</pre>
   new ResizeObserver(() => requestAnimationFrame(drawAll)).observe($("#graficos .charts"));
 
   setTheme(root.dataset.theme);
-  // Troca de idioma: o calendário recria os dias da semana; o resto é traduzido pelo i18n.js
-  document.addEventListener("pontes:lang", () => { if ($("#dp").classList.contains("open")) dpRender(); });
 </script>
 <script>
   /* Marca no menu a seção que está na tela */
@@ -2205,8 +2189,6 @@ height: breu.control(lg);       // Sass</pre>
     update();
   })();
 </script>
-<script src="i18n/en.js"></script>
-<script src="i18n/i18n.js"></script>
 <script>
   // posiciona o destaque do controle segmentado sob a opção ativa
   document.querySelectorAll(".segmented").forEach(seg => {

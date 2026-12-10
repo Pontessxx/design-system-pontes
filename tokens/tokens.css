@@ -12,7 +12,7 @@
      1. Primitivos (--palette-*)  só os valores. Não use em componente.
      2. Semânticos (--color-*)    o papel de cada cor. Use estes.
 
-   Marcado como [provisório] = ainda não confirmado no DESIGN.md.
+   Fontes (carregadas pelo app): Archivo e Geist Mono.
    ============================================================= */
 
 /* ---------- 1. Primitivos ---------- */
@@ -96,7 +96,7 @@
   --color-accent-subtle: var(--palette-teal-100);
   --color-on-accent: var(--palette-neutral-0);
 
-  /* Feedback [provisório] */
+  /* Feedback */
   --color-success: var(--palette-green-700);
   --color-success-subtle: var(--palette-green-100);
   --color-warning: var(--palette-amber-700);
@@ -108,7 +108,7 @@
   --color-info: var(--palette-blue-700);
   --color-info-subtle: var(--palette-blue-100);
 
-  /* Gráficos [provisório] — ordem fixa */
+  /* Gráficos — ordem fixa */
   --color-chart-1: #2F6FD0;
   --color-chart-2: #DF6F2E;
   --color-chart-3: #0FA58A;
@@ -185,14 +185,14 @@
 :root {
   /* Tipografia */
   --font-sans: "Archivo", system-ui, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace; /* [provisório] */
+  --font-mono: "Geist Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
   --font-stretch: 118%;
 
   --font-weight-regular: 400;
   --font-weight-strong: 600;
   --font-weight-heavy: 800;
 
-  /* Tamanhos de texto [provisório] */
+  /* Tamanhos de texto */
   --font-size-xs: 0.625rem;                          /* 10 · rótulo em caixa alta */
   --font-size-sm: 0.75rem;                           /* 12 · legendas */
   --font-size-md: 0.875rem;                          /* 14 · texto, tabelas, campos */
@@ -202,7 +202,7 @@
   --font-size-3xl: clamp(2rem, 1.5rem + 2vw, 2.75rem);     /* h1 */
   --font-size-4xl: clamp(2.5rem, 1rem + 5vw, 4.5rem);       /* display */
 
-  /* Espaçamento, base 4px [provisório] */
+  /* Espaçamento, base 4px */
 
   /* Altura de linha: sempre múltiplos de 4 */
   --line-height-xs: 12px;
@@ -228,7 +228,7 @@
   --radius-full: 999px;  /* botões e etiquetas */
   --line-width: 1px;
 
-  /* Tamanhos de componente [provisório] */
+  /* Tamanhos de componente */
   --control-sm: 24px;
   --control-md: 32px;
   --control-lg: 40px;
@@ -239,7 +239,7 @@
   --icon-lg: 24px;
   --icon-xl: 40px;
 
-  /* Layout [provisório]
+  /* Layout
      Media query não lê variável CSS: estes valores servem de
      referência e para o JavaScript. */
   --breakpoint-sm: 640px;
@@ -248,7 +248,7 @@
   --breakpoint-xl: 1440px;
   --container-max: 1080px;
 
-  /* Movimento [provisório] */
+  /* Movimento */
   --duration-fast: 200ms;
   --duration-base: 320ms;
   --duration-slow: 560ms;
