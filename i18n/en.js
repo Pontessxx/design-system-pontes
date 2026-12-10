@@ -572,7 +572,7 @@ Object.assign(window.PONTES_EN, {
 Object.assign(window.PONTES_EN, {
   "Projeto pessoal.": "Personal project.",
   "Padrão de elite.": "Elite standard.",
-  "O Breu é o meu design system. Com ele, um painel de finanças, um rastreador de vagas e o que vier depois saem com o mesmo acabamento de produto pago. Peso nos títulos, calma nos dados e um teal que vem do mar.": "Breu is my design system. With it, a finance dashboard, a job tracker and whatever comes next ship with the same finish as a paid product. Weight in the headlines, calm in the data and a teal that comes from the sea.",
+  "O Breu é o meu design system. Ele não pede atenção. Ele toma.": "Breu is my design system. It doesn’t ask for attention. It takes it.",
   "Presença": "Presence",
   "Chega e se impõe.": "Walks in and owns the room.",
   "Títulos pesados e largos, botões em pílula e nada de enfeite.": "Heavy wide headlines, pill buttons and no ornament.",
