@@ -174,7 +174,9 @@
   .principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); }
   @media (max-width: 1023px) { .principles { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 599px) { .principles { grid-template-columns: 1fr; } }
-  .principle { padding: var(--space-lg); }
+  .principle { padding: var(--space-lg); transition: background var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard); }
+  .principle:hover { background: var(--color-bg-hover); border-color: var(--color-border-control); transform: translateY(-2px); }
+  @media (prefers-reduced-motion: reduce) { .principle:hover { transform: none; } }
   .principle .num { font-family: var(--font-mono); font-size: var(--font-size-sm); color: var(--color-text-muted); margin-bottom: var(--space-xl); display: block; }
   .principle .h4 { margin-bottom: var(--space-xs); }
   .principle p { color: var(--color-text-secondary); font-size: var(--font-size-md); }
