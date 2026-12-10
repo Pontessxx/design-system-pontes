@@ -130,7 +130,7 @@ Trilha de navegação para hierarquia e paginação para listas longas.
 
 ## Ícones
 
-**[Provisório]** Lucide, traço de 1.5px, cor herdada do texto, 8px até o rótulo. Ícone sozinho leva `aria-label`. No React: `lucide-react`.
+**[Provisório]** Lucide, traço de 2px, mínimo de 16px (abaixo disso borra em telas comuns), cor herdada do texto, 8px até o rótulo. Ícone sozinho leva `aria-label`. No React: `lucide-react`.
 
 ## Gráficos
 

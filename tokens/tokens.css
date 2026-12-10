@@ -49,9 +49,12 @@
   --palette-amber-700: #8F4106;
   --palette-amber-950: #2A2012;
 
-  --palette-red-100: #FADEDE;
-  --palette-red-300: #F07F76;
-  --palette-red-700: #A91B1B;
+  --palette-red-100: #FDE2E2;
+  --palette-red-200: #FFA8A8;
+  --palette-red-300: #FF6B6B;
+  --palette-red-700: #C81E1E;
+  --palette-red-800: #931212;
+  --palette-red-900: #6E0D0D;
   --palette-red-950: #2D1816;
 
   --palette-blue-100: #DCE6FD;
@@ -79,6 +82,7 @@
   /* Bordas */
   --color-border: var(--palette-neutral-200);
   --color-border-control: var(--palette-neutral-450);
+  --color-track: var(--palette-neutral-300);
 
   /* Ação principal */
   --color-primary: var(--palette-neutral-950);
@@ -98,6 +102,8 @@
   --color-warning: var(--palette-amber-700);
   --color-warning-subtle: var(--palette-amber-100);
   --color-danger: var(--palette-red-700);
+  --color-danger-hover: var(--palette-red-800);
+  --color-danger-press: var(--palette-red-900);
   --color-danger-subtle: var(--palette-red-100);
   --color-info: var(--palette-blue-700);
   --color-info-subtle: var(--palette-blue-100);
@@ -135,6 +141,7 @@
 
   --color-border: var(--palette-neutral-800);
   --color-border-control: var(--palette-neutral-500);
+  --color-track: var(--palette-neutral-700);
 
   --color-primary: var(--palette-neutral-0);
   --color-primary-hover: var(--palette-teal-300);
@@ -151,6 +158,8 @@
   --color-warning: var(--palette-amber-300);
   --color-warning-subtle: var(--palette-amber-950);
   --color-danger: var(--palette-red-300);
+  --color-danger-hover: var(--palette-red-200);
+  --color-danger-press: #FFC9C9;
   --color-danger-subtle: var(--palette-red-950);
   --color-info: var(--palette-blue-300);
   --color-info-subtle: var(--palette-blue-950);

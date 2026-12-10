@@ -34,6 +34,7 @@
 
   --color-border: var(--color-border);
   --color-border-control: var(--color-border-control);
+  --color-track: var(--color-track);
 
   --color-primary: var(--color-primary);
   --color-primary-hover: var(--color-primary-hover);
@@ -50,6 +51,8 @@
   --color-warning: var(--color-warning);
   --color-warning-subtle: var(--color-warning-subtle);
   --color-danger: var(--color-danger);
+  --color-danger-hover: var(--color-danger-hover);
+  --color-danger-press: var(--color-danger-press);
   --color-danger-subtle: var(--color-danger-subtle);
   --color-info: var(--color-info);
   --color-info-subtle: var(--color-info-subtle);
