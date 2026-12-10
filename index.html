@@ -894,6 +894,13 @@
   .segmented.is-ready::before { transition: transform var(--duration-base) var(--ease-standard), width var(--duration-base) var(--ease-standard); }
   .segmented.has-thumb button.on { background: none; box-shadow: none; }
   @media (prefers-reduced-motion: reduce) { .segmented.is-ready::before { transition: none; } }
+
+  /* Pantera atrás do nome: os olhos ficam acima da palavra. Escura à noite,
+     branca de dia; o modo de mistura faz o fundo da foto virar o da página. */
+  .hero-panther { display: block; width: 100%; height: auto; mix-blend-mode: lighten; }
+  .hero-panther + .giant { position: relative; margin-top: -26cqi; }
+  .hero-panther.on-light, [data-theme="light"] .hero-panther.on-dark { display: none; }
+  [data-theme="light"] .hero-panther.on-light { display: block; mix-blend-mode: darken; }
 </style>
 </head>
 <body>
@@ -936,7 +943,9 @@
 
 <!-- ================= SOBRE ================= -->
 <section class="hero" id="sobre">
-  <div class="container hero-poster reveal">
+  <div class="container hero-poster">
+    <img class="hero-panther on-dark" src="assets/pantera-escura.webp" width="1672" height="941" alt="">
+    <img class="hero-panther on-light" src="assets/pantera-clara.webp" width="1672" height="941" alt="">
     <div class="giant" data-no-i18n aria-hidden="true">BREU</div>
     <div class="horizon"></div>
     <div class="hero-foot">

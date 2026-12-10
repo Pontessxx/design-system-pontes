@@ -141,6 +141,10 @@ Trilha de navegação para hierarquia e paginação para listas longas.
 - **[Provisório]** pt-BR como fonte e en-US como segunda língua na página de teste.
 - **[Pendente]** Idioma dos textos internos dos componentes React e tom de voz.
 
+## Mascote
+
+**[Decidido]** A pantera negra, com os olhos em teal. No topo da página ela fica atrás do nome: "Do breu, só o essencial aparece". No tema escuro, a pantera negra (`assets/pantera-escura.webp`); no claro, a branca (`assets/pantera-clara.webp`).
+
 ## 10. Pendências
 
 - Fonte mono.
