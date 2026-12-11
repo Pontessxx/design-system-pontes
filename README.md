@@ -1,3 +1,5 @@
+<img src="assets/logo.svg" width="96" alt="Logo do Breu: cabeça de pantera com olhos teal">
+
 # Breu
 
 **Do breu, só o essencial aparece**
@@ -106,7 +108,6 @@ Tudo isso está detalhado no [DESIGN.md](DESIGN.md), que separa o que está deci
 
 ## Próximos passos
 
-- Logo
 - Componentes em React + TypeScript
 - Storybook, distribuição e versionamento
 - Testar Sass e Tailwind num app real

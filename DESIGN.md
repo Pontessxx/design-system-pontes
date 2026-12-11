@@ -146,8 +146,16 @@ Trilha de navegação para hierarquia e paginação para listas longas.
 
 **[Decidido]** A pantera negra, com os olhos em teal. No topo da página ela fica atrás do nome: "Do breu, só o essencial aparece". No tema escuro, a pantera negra (`assets/pantera-escura.webp`); no claro, a branca (`assets/pantera-clara.webp`).
 
+## Logo
+
+**[Decidido]** Cabeça de pantera de frente, geométrica, com as manchas e os olhos em teal. Cabeça na cor do texto (preta no claro, branca no escuro).
+
+| Arquivo | Quando usar |
+|---|---|
+| `assets/logo.svg` | A partir de 64px: capa, README, materiais |
+| `assets/logo-small.svg` | Abaixo disso: topo e favicon (sem as manchas, que viram borrão) |
+
 ## 10. Pendências
 
-- Logo: pantera com as manchas, a gerar pelo autor.
 - Montar o pacote React e o Storybook (a cargo do autor).
 - Compilar e testar o Sass e o Tailwind num app real.
